@@ -36,7 +36,7 @@
        Stundenplan
       </span>
      </a>
-     <a class="navlink active" href="abgaben.html">
+     <a class="navlink active" href="abgaben.html" aria-current="page">
       <span class="navicon" aria-hidden="true">
        ✓
       </span>
@@ -156,24 +156,37 @@
        </p>
       </div>
      </div>
+     <!-- Übersicht der offiziellen Abgaben -->
+     <div class="grid three abgaben-uebersicht">
+      <article class="card peach">
+       <h2>Ausstehend</h2>
+       <p class="abgaben-anzahl">2</p>
+      </article>
+      <article class="card lavender">
+       <h2>In Bearbeitung</h2>
+       <p class="abgaben-anzahl">1</p>
+      </article>
+      <article class="card mint">
+       <h2>Abgegeben</h2>
+       <p class="abgaben-anzahl">1</p>
+      </article>
+     </div>
      <article class="card">
-      <h2>
-       Alle Abgaben
-      </h2>
+      <h2>Offizielle Abgaben</h2>
       <div class="tablewrap">
        <table>
         <thead>
          <tr>
-          <th>
+          <th scope="col">
            Aufgabe
           </th>
-          <th>
+          <th scope="col">
            Abgabe bis
           </th>
-          <th>
-           Lehrperson
+          <th scope="col">
+           Dozent/in
           </th>
-          <th>
+          <th scope="col">
            Status
           </th>
          </tr>
@@ -181,9 +194,10 @@
         <tbody>
          <tr>
           <td>
-           <span class="dot red">
-           </span>
-           Präsentation Wirtschaftsinformatik
+           <details class="abgaben-details">
+            <summary>Präsentation Wirtschaftsinformatik</summary>
+            <p>Eine Präsentation zu einem Thema der Wirtschaftsinformatik vorbereiten.</p>
+           </details>
           </td>
           <td>
            12.11.2026
@@ -192,16 +206,17 @@
            Dr. Zwicker
           </td>
           <td>
-           <span class="pill danger">
+           <span class="pill peach abgaben-status">
             Offen
            </span>
           </td>
          </tr>
          <tr>
           <td>
-           <span class="dot red">
-           </span>
-           Präsentationstechniken
+           <details class="abgaben-details">
+            <summary>Präsentationstechniken</summary>
+            <p>Eine Präsentation vorbereiten und Präsentationstechniken anwenden.</p>
+           </details>
           </td>
           <td>
            18.11.2026
@@ -210,14 +225,17 @@
            Prof. Maier
           </td>
           <td>
-           <span class="pill warning">
+           <span class="pill lavender abgaben-status">
             In Bearbeitung
            </span>
           </td>
          </tr>
          <tr>
           <td>
-           Projektentwurf
+           <details class="abgaben-details">
+            <summary>Projektentwurf</summary>
+            <p>Einen Entwurf mit Zielsetzung und geplantem Vorgehen erstellen.</p>
+           </details>
           </td>
           <td>
            25.11.2026
@@ -226,14 +244,17 @@
            Prof. Weber
           </td>
           <td>
-           <span class="pill">
+           <span class="pill peach abgaben-status">
             Geplant
            </span>
           </td>
          </tr>
          <tr>
           <td>
-           Übungsblatt Investitionsrechnung
+           <details class="abgaben-details">
+            <summary>Übungsblatt Investitionsrechnung</summary>
+            <p>Die Aufgaben des Übungsblatts zur Investitionsrechnung bearbeiten.</p>
+           </details>
           </td>
           <td>
            03.12.2026
@@ -242,7 +263,7 @@
            Prof. Fischer
           </td>
           <td>
-           <span class="pill success">
+           <span class="pill mint abgaben-status">
             Abgegeben
            </span>
           </td>
@@ -251,19 +272,73 @@
        </table>
       </div>
      </article>
-     <div class="grid two">
+     <!-- Persönliche Aufgaben -->
+     <article class="card">
+      <h2>Meine persönlichen Aufgaben</h2>
+      <div class="tablewrap">
+       <table class="persoenliche-tabelle">
+        <colgroup>
+         <col class="aufgabe-spalte">
+         <col class="modul-spalte">
+         <col class="frist-spalte">
+         <col class="status-spalte">
+        </colgroup>
+        <thead>
+         <tr>
+          <th scope="col">Aufgabe</th>
+          <th scope="col">Modul</th>
+          <th scope="col">Abgabe bis</th>
+          <th scope="col">Status</th>
+         </tr>
+        </thead>
+        <tbody>
+         <tr>
+          <td>Mathematik – Übungsblatt bearbeiten</td>
+          <td>Mathematik I</td>
+          <td>30.11.2026</td>
+          <td>
+           <div class="persoenliche-aufgabe">
+            <input type="checkbox" id="todo-mathe" aria-label="Mathematik – Übungsblatt bearbeiten, erledigt">
+            <label for="todo-mathe">
+             <span class="status-offen">Offen</span>
+             <span class="status-erledigt">Erledigt</span>
+            </label>
+           </div>
+          </td>
+         </tr>
+         <tr>
+          <td>BWL – Zusammenfassung erstellen</td>
+          <td>Einführung BWL</td>
+          <td>27.11.2026</td>
+          <td>
+           <div class="persoenliche-aufgabe">
+            <input type="checkbox" id="todo-bwl" aria-label="BWL – Zusammenfassung erstellen, erledigt" checked>
+            <label for="todo-bwl">
+             <span class="status-offen">Offen</span>
+             <span class="status-erledigt">Erledigt</span>
+            </label>
+           </div>
+          </td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+     </article>
+     <!-- Formular und Hinweise -->
+     <div class="grid two abgaben-formular">
       <article class="card">
        <h2>
         Meine persönliche Aufgabe ergänzen
        </h2>
+       <p>* Pflichtfelder</p>
        <form action="#demo-hinweis" class="demo-form">
         <div class="form-grid">
          <label>
-          Aufgabe
+          Aufgabe *
           <input placeholder="z. B. Mathe-Übungsblatt" required="" type="text"/>
          </label>
          <label>
-          Fällig am
+          Fällig am *
           <input required="" type="date"/>
          </label>
          <label>

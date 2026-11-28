@@ -991,3 +991,100 @@ input[type=range] {
     border-radius:15px;
     margin-top:20px;
 }
+
+/* ABGABENSEITE */
+
+.abgaben-uebersicht .card {
+    padding: 8px 16px;
+}
+
+.abgaben-uebersicht h2 {
+    margin-bottom: 0;
+}
+
+.abgaben-uebersicht .abgaben-anzahl {
+    font-size: 26px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.abgaben-details summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.abgaben-details p {
+    margin-top: 8px;
+}
+
+.persoenliche-tabelle {
+    table-layout: fixed;
+    min-width: 660px;
+}
+
+.persoenliche-tabelle .aufgabe-spalte {
+    width: 39%;
+}
+
+.persoenliche-tabelle .modul-spalte {
+    width: 25%;
+}
+
+.persoenliche-tabelle .frist-spalte {
+    width: 18%;
+}
+
+.persoenliche-tabelle .status-spalte {
+    width: 18%;
+}
+
+.persoenliche-aufgabe {
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.persoenliche-aufgabe input {
+    accent-color: #29b1af;
+}
+
+.persoenliche-aufgabe label {
+    cursor: pointer;
+}
+
+.persoenliche-aufgabe .status-erledigt,
+.persoenliche-aufgabe input:checked + label .status-offen {
+    display: none;
+}
+
+.persoenliche-aufgabe input:checked + label .status-erledigt {
+    display: inline;
+}
+
+.persoenliche-tabelle tr:has(input:checked) td:first-child {
+    text-decoration: line-through;
+}
+
+@media (max-width: 1100px) {
+    .abgaben-formular {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Statusfarben der offiziellen Abgaben */
+.abgaben-status.peach {
+    background: #fff1e8;
+    color: var(--ink);
+}
+
+.abgaben-status.lavender {
+    background: #f1edf9;
+    color: var(--ink);
+}
+
+.abgaben-status.mint {
+    background: #ddf6ef;
+    color: var(--ink);
+}
