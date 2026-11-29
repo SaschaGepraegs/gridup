@@ -156,112 +156,86 @@
        </p>
       </div>
      </div>
+     <!-- Übersicht der Krankmeldungen -->
+     <div class="grid three krank-uebersicht">
+      <article class="card peach"><h2>Ausstehend</h2><p class="krank-anzahl">2</p></article>
+      <article class="card lavender"><h2>In Prüfung</h2><p class="krank-anzahl">1</p></article>
+      <article class="card mint"><h2>Bestätigt</h2><p class="krank-anzahl">1</p></article>
+     </div>
+     <!-- Krankmeldeformular und Ablauf -->
+     <div class="grid two krank-bereich">
+      <article class="card">
+       <h2>Krankmeldung erfassen</h2>
+       <p class="demo-note" id="krank-hinweis">Demo: Es werden keine Daten gespeichert oder übermittelt. Bitte keine echten Gesundheitsdaten oder Nachweise eingeben.</p>
+       <p>* Pflichtfelder</p>
+       <form action="#krank-hinweis" method="get" class="demo-form krank-form">
+        <div class="form-grid">
+         <label>Krank von *<input type="date" required></label>
+         <label>Voraussichtlich krank bis *<input type="date" required></label>
+        </div>
+        <fieldset class="krank-auswahl">
+         <legend>Betroffene Veranstaltungen</legend>
+         <p>Mehrfachauswahl möglich. Wählen Sie entweder alle Veranstaltungen oder einzelne Module.</p>
+         <label><input type="checkbox" id="krank-alle"> Alle Veranstaltungen</label>
+         <div class="krank-module">
+          <label><input type="checkbox"> Grundlagen der Informatik</label>
+          <label><input type="checkbox"> Einführung BWL</label>
+          <label><input type="checkbox"> Mathematik I</label>
+          <label><input type="checkbox"> Programmierung</label>
+          <label><input type="checkbox"> Präsentationstechniken</label>
+          <label><input type="checkbox"> Wirtschaftsinformatik</label>
+         </div>
+        </fieldset>
+        <fieldset class="krank-auswahl krank-klausur">
+         <legend>Ist eine Klausur betroffen?</legend>
+         <input type="radio" name="klausur" value="" id="krank-nein" checked><label for="krank-nein">Nein</label>
+         <input type="radio" name="klausur" value="" id="krank-ja"><label for="krank-ja">Ja</label>
+         <p class="krank-klausurhinweis">Bitte beachten Sie die gesonderten Prüfungsregelungen Ihrer Hochschule.</p>
+        </fieldset>
+        <label>Ärztlichen Nachweis auswählen (optional)
+         <input type="file" accept=".pdf,.png,.jpg,.jpeg" aria-describedby="krank-formate">
+        </label>
+        <p id="krank-formate">Unterstützte Formate: PDF, PNG, JPG, JPEG</p>
+        <label>Mitteilung an das Studiensekretariat (optional)
+         <textarea placeholder="Weitere organisatorische Informationen …" rows="4"></textarea>
+        </label>
+        <button class="btn dark" type="submit">Krankmeldung einreichen</button>
+       </form>
+      </article>
+      <article class="card mint krank-ablauf">
+       <h2>So funktioniert die Krankmeldung</h2>
+       <ol>
+        <li><h3>Zeitraum angeben</h3><p>Beginn und voraussichtliches Ende der Erkrankung auswählen.</p></li>
+        <li><h3>Nachweis hinzufügen</h3><p>Falls erforderlich, einen ärztlichen Nachweis auswählen.</p></li>
+        <li><h3>Krankmeldung einreichen</h3><p>Die Meldung würde an das Studiensekretariat weitergeleitet.</p></li>
+        <li><h3>Bestätigung erhalten</h3><p>Den Bearbeitungsstand unter „Meine Krankmeldungen“ einsehen.</p></li>
+       </ol>
+       <p class="demo-note">Dieser Ablauf beschreibt die geplante Funktion der Plattform.</p>
+      </article>
+     </div>
+     <!-- Bisherige Krankmeldungen -->
      <article class="card">
-      <h2>
-       Krankmeldung erfassen
-      </h2>
-      <form action="#krank-hinweis" class="demo-form">
-       <div class="form-grid">
-        <label>
-         Von
-         <input required="" type="date"/>
-        </label>
-        <label>
-         Bis
-         <input required="" type="date"/>
-        </label>
-        <label>
-         Betroffenes Modul
-         <select>
-          <option>
-           Alle Veranstaltungen
-          </option>
-          <option>
-           Grundlagen der Informatik
-          </option>
-          <option>
-           Einführung BWL
-          </option>
-          <option>
-           Mathematik I
-          </option>
-          <option>
-           Programmierung
-          </option>
-          <option>
-           Präsentationstechniken
-          </option>
-          <option>
-           Wirtschaftsinformatik
-          </option>
-         </select>
-        </label>
-        <label>
-         Nachweis auswählen
-         <input accept=".pdf,.png,.jpg,.jpeg" type="file"/>
-        </label>
-       </div>
-       <label>
-        Optionale Mitteilung
-        <textarea placeholder="Kurze Nachricht an das Studiensekretariat …" rows="4"></textarea>
-       </label>
-       <button class="btn dark" type="submit">
-        Krankmeldung vorbereiten (Demo)
-       </button>
-      </form>
-      <p class="demo-note" id="krank-hinweis">
-       Es wird nichts übermittelt. Gesundheitsdaten werden in dieser Demo nicht gespeichert.
-      </p>
-     </article>
-     <article class="card mint">
-      <h2>
-       Status meiner Meldungen
-      </h2>
+      <h2>Meine Krankmeldungen</h2>
       <div class="tablewrap">
-       <table>
-        <thead>
-         <tr>
-          <th>
-           Zeitraum
-          </th>
-          <th>
-           Status
-          </th>
-          <th>
-           Hinweis
-          </th>
-         </tr>
-        </thead>
+       <table class="krank-tabelle">
+        <thead><tr><th scope="col">Zeitraum</th><th scope="col">Betroffene Module</th><th scope="col">Nachweis</th><th scope="col">Status</th></tr></thead>
         <tbody>
-         <tr>
-          <td>
-           04.–05.11.2026
-          </td>
-          <td>
-           <span class="pill warning">
-            Beispiel: Eingereicht
-           </span>
-          </td>
-          <td>
-           Wartet auf Prüfung
-          </td>
-         </tr>
-         <tr>
-          <td>
-           15.10.2026
-          </td>
-          <td>
-           <span class="pill success">
-            Beispiel: Bestätigt
-           </span>
-          </td>
-          <td>
-           Bearbeitet
-          </td>
-         </tr>
+         <tr><td>04.–05.11.2026</td><td>Mathematik I, Programmierung</td><td>Vorhanden</td><td><span class="pill krank-status peach">Eingereicht</span></td></tr>
+         <tr><td>15.10.2026</td><td>Alle Veranstaltungen</td><td>Vorhanden</td><td><span class="pill krank-status mint">Bestätigt</span></td></tr>
+         <tr><td>02.10.2026</td><td>Einführung BWL</td><td>Fehlt</td><td><span class="pill krank-status danger">Nachweis fehlt</span></td></tr>
+         <tr><td>01.10.2026</td><td>Wirtschaftsinformatik</td><td>Vorhanden</td><td><span class="pill krank-status lavender">In Prüfung</span></td></tr>
         </tbody>
        </table>
       </div>
+     </article>
+     <!-- Häufig gestellte Fragen -->
+     <article class="card krank-faq">
+      <h2>Häufig gestellte Fragen</h2>
+      <details><summary>Was mache ich, wenn ich länger krank bin als angegeben?</summary><p>Der verlängerte Zeitraum müsste dem Studiensekretariat entsprechend den Vorgaben der Hochschule mitgeteilt werden.</p></details>
+      <details><summary>Muss ich einen ärztlichen Nachweis einreichen?</summary><p>Das richtet sich nach den Regelungen Ihrer Hochschule und der jeweiligen Veranstaltung.</p></details>
+      <details><summary>Was passiert, wenn ich eine Klausur verpasse?</summary><p>Bei Prüfungen sind die gesonderten Prüfungsregelungen Ihrer Hochschule zu beachten.</p></details>
+      <details><summary>Muss ich meine Diagnose angeben?</summary><p>Das Formular ist für organisatorische Informationen vorgesehen. Eine Diagnose sollte hier nicht eingetragen werden.</p></details>
+      <details><summary>Wo sehe ich den Status meiner Krankmeldung?</summary><p>Unter „Meine Krankmeldungen“ wird der vorgesehene Bearbeitungsstatus angezeigt.</p></details>
      </article>
      <footer class="footer">
       NOODLE · HTML/CSS-Demoprojekt · Alle Namen, Daten und Statuswerte sind Beispiele. Keine echte Anmeldung, Speicherung oder Dateiübertragung.

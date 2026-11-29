@@ -1256,3 +1256,126 @@ input[type=range] {
     font-weight: 700;
     text-align: left;
 }
+
+
+/* KRANKMELDESEITE */
+.krank-uebersicht .card {
+    padding: 8px 16px;
+}
+
+.krank-uebersicht h2 {
+    margin-bottom: 0;
+}
+
+.krank-uebersicht .krank-anzahl {
+    font-size: 26px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.krank-bereich {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.krank-auswahl {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 12px;
+    margin: 0 0 14px;
+}
+
+.krank-auswahl legend {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.krank-auswahl label {
+    flex-direction: row;
+    align-items: center;
+    font-weight: 400;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.krank-auswahl input[type="checkbox"],
+.krank-auswahl input[type="radio"] {
+    width: auto;
+    flex: none;
+    accent-color: #29b1af;
+}
+
+.krank-module {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 12px;
+}
+
+.krank-klausur label {
+    display: inline-block;
+    margin-right: 16px;
+}
+
+.krank-klausurhinweis {
+    display: none;
+    background: #fff1e8;
+    padding: 10px;
+    border-radius: 9px;
+}
+
+#krank-ja:checked ~ .krank-klausurhinweis {
+    display: block;
+}
+
+.krank-form input[type="file"] {
+    max-width: 100%;
+    font-size: 12px;
+}
+
+.krank-ablauf ol {
+    padding-left: 24px;
+}
+
+.krank-ablauf li {
+    margin-bottom: 18px;
+}
+
+.krank-status {
+    color: var(--ink);
+}
+
+.krank-status.peach { background: #fff1e8; }
+.krank-status.lavender { background: #f1edf9; }
+.krank-status.mint { background: #ddf6ef; }
+.krank-status.danger { background: #ffe1e1; color: var(--ink); }
+
+.krank-tabelle {
+    min-width: 620px;
+}
+
+.krank-faq details {
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0;
+}
+
+.krank-faq summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.krank-faq details p {
+    margin: 10px 0 0;
+}
+
+@media (max-width: 1100px) {
+    .krank-bereich {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    .krank-uebersicht, .krank-module {
+        grid-template-columns: 1fr;
+    }
+}
