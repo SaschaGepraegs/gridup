@@ -1088,3 +1088,170 @@ input[type=range] {
     background: #ddf6ef;
     color: var(--ink);
 }
+
+
+/* TARIFSEITE */
+.tarif-karten .plan {
+    gap: 16px;
+}
+
+.tarif-kopf {
+    padding: 16px;
+    border-radius: 12px;
+    min-height: 120px;
+}
+
+.tarif-kopf h2 {
+    margin-bottom: 6px;
+}
+
+.tarif-karten .tarif-preis {
+    color: var(--ink);
+    font-weight: 700;
+    margin: 0;
+}
+
+.tarif-leistungen {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
+}
+
+.tarif-leistungen li {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.tarif-leistungen span,
+.tarif-haken {
+    color: #24775d;
+    font-weight: 700;
+}
+
+.tarif-abschluss {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.tarif-tabelle {
+    min-width: 620px;
+}
+
+.tarif-tabelle td,
+.tarif-tabelle thead th:not(:first-child) {
+    text-align: center;
+}
+
+.tarif-tabelle tbody th {
+    background: white;
+    color: var(--ink);
+    font-size: 13px;
+    text-transform: none;
+    letter-spacing: normal;
+    font-weight: normal;
+}
+
+.tarif-tabelle thead th {
+    color: var(--ink);
+}
+
+.tarif-tabelle .peach { background: #fff1e8; }
+.tarif-tabelle .lavender { background: #f1edf9; }
+.tarif-tabelle .mint { background: #ddf6ef; }
+
+.tarif-haken {
+    font-size: 18px;
+}
+
+@media (max-width: 1100px) {
+    .tarif-karten .featured {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 760px) {
+    .tarif-karten {
+        grid-template-columns: 1fr;
+    }
+
+    .tarif-kopf {
+        min-height: 0;
+    }
+}
+
+/* Inhaltliche Erweiterungen der Tarifseite */
+.tarif-vorteile .grid {
+    margin-bottom: 0;
+}
+
+.tarif-vorteil {
+    background: #f7f9fa;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.tarif-kosten tbody th {
+    background: white;
+    color: var(--ink);
+    text-transform: none;
+    letter-spacing: normal;
+    font-weight: normal;
+    font-size: 16px;
+}
+
+.tarif-kosten td {
+    font-size: 15px;
+}
+
+.tarif-kosten-bereich h2 {
+    font-size: 24px;
+}
+
+.tarif-kosten-einleitung {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink);
+}
+
+.tarif-faq details {
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0;
+}
+
+.tarif-faq summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.tarif-faq details p {
+    margin: 10px 0 0;
+}
+
+.tarif-anfrage-hinweis {
+    display: none;
+}
+
+.tarif-anfrage-hinweis:target {
+    display: block;
+    margin-top: 16px;
+    padding: 12px;
+    background: #ddf6ef;
+    border-radius: 9px;
+}
+
+@media (max-width: 760px) {
+    #lizenzanfrage .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Gruppen im Lizenzvergleich */
+.tarif-tabelle .tarif-gruppe th {
+    background: #f7f9fa;
+    font-weight: 700;
+    text-align: left;
+}
