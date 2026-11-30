@@ -1546,6 +1546,7 @@ input[type=range] {
     font-size: 1rem;
     line-height: 1.35;
     color: inherit;
+    hyphens: manual;
 }
 
 .sp-event p {
@@ -1766,35 +1767,6 @@ input[type=range] {
     top: 8px;
 }
 
-.noodle-schedule-page .muted,
-.noodle-schedule-page .footer,
-.noodle-schedule-page .brand-caption,
-.noodle-schedule-page .sidebar-bottom small {
-    color: #475569;
-}
-
-.noodle-schedule-page .eyebrow,
-.noodle-schedule-page .search-link,
-.noodle-schedule-page .footer-link {
-    color: #00675d;
-}
-
-.noodle-schedule-page .search-link,
-.noodle-schedule-page .footer-link {
-    text-decoration: underline;
-}
-
-.noodle-schedule-page .content,
-.noodle-schedule-page .mainwrap {
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
-
-.noodle-schedule-page .brand img {
-    max-width: 100%;
-    height: auto;
-}
-
 
 /* Responsive Darstellung */
 
@@ -1828,76 +1800,6 @@ input[type=range] {
         display: none;
     }
 
-    .noodle-schedule-page .app {
-        display: block;
-    }
-
-    .noodle-schedule-page .sidebar,
-    .noodle-schedule-page .mainwrap,
-    .noodle-schedule-page .topbar {
-        position: static;
-        width: auto;
-        max-width: 100%;
-        min-width: 0;
-        height: auto;
-        margin: 0;
-    }
-
-    .noodle-schedule-page .sidebar {
-        display: block;
-        padding: 16px;
-    }
-
-    .noodle-schedule-page .sidebar nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 4px;
-    }
-
-    .noodle-schedule-page .navlink {
-        width: auto;
-        max-width: 100%;
-        white-space: normal;
-        min-height: 44px;
-    }
-
-    .noodle-schedule-page .sidebar-bottom {
-        position: static;
-        margin-top: 16px;
-    }
-
-    .noodle-schedule-page .mobile-brand {
-        display: none;
-    }
-
-    .noodle-schedule-page .topbar,
-    .noodle-schedule-page .search-area,
-    .noodle-schedule-page .top-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        min-width: 0;
-        max-width: 100%;
-    }
-
-    .noodle-schedule-page .search-area input {
-        width: 100%;
-        min-width: 0;
-        max-width: 100%;
-    }
-
-    .noodle-schedule-page .term {
-        white-space: normal;
-    }
-
-    .noodle-schedule-page .content {
-        width: auto;
-        padding: 16px;
-    }
-
-    .noodle-schedule-page .sp-calendar {
-        padding: 12px;
-    }
 }
       
 
