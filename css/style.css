@@ -1379,3 +1379,526 @@ input[type=range] {
         grid-template-columns: 1fr;
     }
 }
+
+
+
+
+/* NOODLE – Stundenplan */
+
+.sp-calendar {
+    width: 100%;
+    min-width: 0;
+    background: white;
+    color: #192032;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.sp-calendar * {
+    box-sizing: border-box;
+}
+
+.sp-header,
+.sp-week-nav,
+.sp-popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sp-header h2,
+.sp-header p {
+    margin: 0;
+}
+
+.sp-header p,
+.sp-demo {
+    color: #475569;
+}
+
+.sp-demo {
+    font-size: 0.875rem;
+    margin: 16px 0;
+}
+
+.sp-week-nav {
+    text-align: center;
+}
+
+.sp-week-nav button,
+.sp-popup-header button {
+    width: 40px;
+    min-height: 40px;
+    padding: 0;
+    border: 1px solid #64748b;
+    border-radius: 8px;
+    background: white;
+    color: #192032;
+    font-size: 1.5rem;
+}
+
+.sp-week-nav button:disabled {
+    background: #f1f3f5;
+    color: #475569;
+    opacity: 1;
+}
+
+
+/* Wochenübersicht */
+
+.sp-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.8rem repeat(5, minmax(0, 1fr));
+    gap: 0.4rem;
+}
+
+.sp-day {
+    min-width: 0;
+}
+
+.sp-day-title {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 3.5rem;
+    margin: 0 0 0.5rem;
+    padding: 6px;
+    border-radius: 8px;
+    background: #edf1f3;
+    color: #192032;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.sp-day-title small {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: normal;
+}
+
+.sp-past-day .sp-day-title {
+    background: #f1f3f5;
+    color: #475569;
+}
+
+.sp-today .sp-day-title {
+    background: #c9f0e7;
+    color: #14544b;
+}
+
+.sp-day-events {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(36, 1.5rem);
+    padding: 0 3px;
+    border-left: 1px solid #d5dbe0;
+    border-bottom: 1px solid #d5dbe0;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        #d5dbe0 0,
+        #d5dbe0 1px,
+        transparent 1px,
+        transparent 6rem
+    );
+}
+
+.sp-today .sp-day-events {
+    background-color: #f5fcfa;
+}
+
+.sp-time-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 4rem;
+    text-align: right;
+    color: #475569;
+    font-size: 0.8rem;
+}
+
+.sp-time-axis span {
+    height: 0;
+    line-height: 1;
+    transform: translateY(-0.5em);
+}
+
+
+/* Veranstaltungen */
+
+.sp-event {
+    position: relative;
+    grid-column: 1;
+    min-width: 0;
+    margin-bottom: 6px;
+    padding: 10px;
+    border: 1px solid #08786d;
+    border-radius: 10px;
+    background: #dff7f0;
+    color: #192032;
+    font-size: 0.9rem;
+}
+
+.sp-event h4 {
+    margin: 6px 0;
+    font-size: 1rem;
+    line-height: 1.35;
+    color: inherit;
+}
+
+.sp-event p {
+    margin: 3px 0;
+    font-size: inherit;
+    color: inherit;
+}
+
+.sp-event .sp-time {
+    padding-right: 2rem;
+    font-weight: 500;
+}
+
+.sp-past {
+    background: #f1f3f5;
+    border-color: #727d89;
+    color: #475569;
+}
+
+.sp-exam {
+    background: #ffe4e4;
+    border-color: #b42323;
+    color: #8b2020;
+}
+
+.sp-online {
+    background: #e0f2ff;
+    border-color: #1768a6;
+    color: #174d80;
+}
+
+.sp-tag {
+    display: inline-block;
+    margin-right: 2rem;
+    padding: 2px 8px;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+
+/* Infofenster */
+
+.sp-info {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #14544b;
+    border-radius: 50%;
+    background: white;
+    color: #14544b;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.sp-info:hover {
+    background: #c9f0e7;
+}
+
+.sp-popup[popover] {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 21rem;
+    max-width: calc(100vw - 32px);
+    max-height: 85vh;
+    overflow: auto;
+    padding: 16px;
+    border: 1px solid #64748b;
+    border-radius: 12px;
+    background: white;
+    color: #192032;
+    font-size: 0.95rem;
+    box-shadow: 0 6px 24px #0003;
+}
+
+.sp-popup-header {
+    flex-wrap: nowrap;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #cbd5e1;
+}
+
+.sp-popup-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.sp-popup-header button {
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.sp-popup p {
+    margin: 7px 0;
+    color: #192032;
+}
+
+.sp-module-link {
+    display: block;
+    margin-top: 12px;
+    padding: 10px 0;
+    border-top: 1px solid #cbd5e1;
+    color: #00675d;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+
+/* Aktuelle Uhrzeit */
+
+.sp-now {
+    position: absolute;
+    top: 18.4rem;
+    left: 4.2rem;
+    right: 0;
+    height: 2px;
+    background: #b45309;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.sp-now::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #b45309;
+}
+
+.sp-now span {
+    position: absolute;
+    right: 100%;
+    top: -0.75rem;
+    padding: 2px 5px;
+    border-radius: 5px;
+    background: #b45309;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+/* Legende */
+
+.sp-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.875rem;
+}
+
+.sp-legend > span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sp-key {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border: 1px solid;
+    border-radius: 5px;
+}
+
+.sp-normal {
+    background: #dff7f0;
+    border-color: #08786d;
+}
+
+.sp-key.sp-online {
+    border-color: #1768a6;
+}
+
+.sp-key.sp-exam {
+    border-color: #b42323;
+}
+
+.sp-key.sp-past {
+    border-color: #727d89;
+}
+
+
+/* Barrierefreiheit */
+
+.noodle-schedule-page :focus-visible {
+    outline: 3px solid #075985;
+    outline-offset: 3px;
+}
+
+.sp-skip {
+    position: absolute;
+    top: -10rem;
+    left: 8px;
+    padding: 12px;
+    background: white;
+    color: #064e46;
+    z-index: 1000;
+}
+
+.sp-skip:focus {
+    top: 8px;
+}
+
+.noodle-schedule-page .muted,
+.noodle-schedule-page .footer,
+.noodle-schedule-page .brand-caption,
+.noodle-schedule-page .sidebar-bottom small {
+    color: #475569;
+}
+
+.noodle-schedule-page .eyebrow,
+.noodle-schedule-page .search-link,
+.noodle-schedule-page .footer-link {
+    color: #00675d;
+}
+
+.noodle-schedule-page .search-link,
+.noodle-schedule-page .footer-link {
+    text-decoration: underline;
+}
+
+.noodle-schedule-page .content,
+.noodle-schedule-page .mainwrap {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.noodle-schedule-page .brand img {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* Responsive Darstellung */
+
+@media (max-width: 79.99rem) {
+
+    .sp-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .sp-day-title {
+        height: auto;
+        padding: 10px;
+    }
+
+    .sp-day-events {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 0;
+        border: none;
+        background-image: none;
+    }
+
+    .sp-event {
+        margin: 0;
+    }
+
+    .sp-time-axis,
+    .sp-now {
+        display: none;
+    }
+
+    .noodle-schedule-page .app {
+        display: block;
+    }
+
+    .noodle-schedule-page .sidebar,
+    .noodle-schedule-page .mainwrap,
+    .noodle-schedule-page .topbar {
+        position: static;
+        width: auto;
+        max-width: 100%;
+        min-width: 0;
+        height: auto;
+        margin: 0;
+    }
+
+    .noodle-schedule-page .sidebar {
+        display: block;
+        padding: 16px;
+    }
+
+    .noodle-schedule-page .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .noodle-schedule-page .navlink {
+        width: auto;
+        max-width: 100%;
+        white-space: normal;
+        min-height: 44px;
+    }
+
+    .noodle-schedule-page .sidebar-bottom {
+        position: static;
+        margin-top: 16px;
+    }
+
+    .noodle-schedule-page .mobile-brand {
+        display: none;
+    }
+
+    .noodle-schedule-page .topbar,
+    .noodle-schedule-page .search-area,
+    .noodle-schedule-page .top-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .noodle-schedule-page .search-area input {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .noodle-schedule-page .term {
+        white-space: normal;
+    }
+
+    .noodle-schedule-page .content {
+        width: auto;
+        padding: 16px;
+    }
+
+    .noodle-schedule-page .sp-calendar {
+        padding: 12px;
+    }
+}
+      
+
+   

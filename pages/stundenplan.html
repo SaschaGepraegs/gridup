@@ -10,7 +10,7 @@
   <link href="../css/style.css" rel="stylesheet"/>
   <link href="../img/noodle_icon.png" rel="icon" type="image/png"/>
  </head>
- <body>
+ <body class="noodle-schedule-page">
   <div class="app">
    <aside class="sidebar">
     <a class="brand" href="../index.html">
@@ -156,141 +156,537 @@
        </p>
       </div>
      </div>
-     <article class="card">
-      <h2>
-       Wochenübersicht · Wintersemester 2026/27
-      </h2>
-      <p class="muted">
-       Beispielstundenplan – nach Wochentagen sortiert.
-      </p>
-      <div class="tablewrap">
-       <table>
-        <thead>
-         <tr>
-          <th>
-           Tag
-          </th>
-          <th>
-           Uhrzeit
-          </th>
-          <th>
-           Modul
-          </th>
-          <th>
-           Lehrperson
-          </th>
-          <th>
-           Raum
-          </th>
-         </tr>
-        </thead>
-        <tbody>
-         <tr>
-          <td>
-           Montag
-          </td>
-          <td>
-           08:15–11:30
-          </td>
-          <td>
-           Grundlagen der Informatik
-          </td>
-          <td>
-           Prof. Frei
-          </td>
-          <td>
-           B204
-          </td>
-         </tr>
-         <tr>
-          <td>
-           Montag
-          </td>
-          <td>
-           13:00–16:15
-          </td>
-          <td>
-           Programmierung
-          </td>
-          <td>
-           Prof. Weber
-          </td>
-          <td>
-           PC12
-          </td>
-         </tr>
-         <tr>
-          <td>
-           Dienstag
-          </td>
-          <td>
-           08:15–11:30
-          </td>
-          <td>
-           Einführung BWL
-          </td>
-          <td>
-           Prof. Fischer
-          </td>
-          <td>
-           C105
-          </td>
-         </tr>
-         <tr>
-          <td>
-           Mittwoch
-          </td>
-          <td>
-           09:00–12:15
-          </td>
-          <td>
-           Mathematik I
-          </td>
-          <td>
-           Prof. Schill
-          </td>
-          <td>
-           A201
-          </td>
-         </tr>
-         <tr>
-          <td>
-           Donnerstag
-          </td>
-          <td>
-           10:00–13:15
-          </td>
-          <td>
-           Wirtschaftsinformatik
-          </td>
-          <td>
-           Dr. Zwicker
-          </td>
-          <td>
-           B204
-          </td>
-         </tr>
-         <tr>
-          <td>
-           Freitag
-          </td>
-          <td>
-           08:15–11:30
-          </td>
-          <td>
-           Präsentationstechniken
-          </td>
-          <td>
-           Prof. Maier
-          </td>
-          <td>
-           D102
-          </td>
-         </tr>
-        </tbody>
-       </table>
-      </div>
-     </article>
+     
+        <!-- Wochenplan -->
+    <article class="card sp-calendar">
+
+    <div class="sp-header">
+        <div>
+            <h2>Wochenplan · KW 42</h2>
+            <p>Mo, 12. Okt. – Fr. 16. Okt. 2026</p>
+        </div>
+
+        <div class="sp-week-nav">
+            <button type="button" disabled
+                    aria-label="Vorherige Woche">
+                &#10094;
+            </button>
+
+            <div>
+                <strong>KW 42</strong><br>
+                <small>12.10. – 16.10.2026</small>
+            </div>
+
+            <button type="button" disabled
+                    aria-label="Nächste Woche">
+                &#10095;
+            </button>
+        </div>
+    </div>
+
+    <p class="sp-demo">
+        Beispielwoche · Mittwoch, 14.10.2026 · 10:24 Uhr
+    </p>
+
+    <div class="sp-grid">
+
+        <div class="sp-time-axis" aria-hidden="true">
+            <span>08:00</span>
+            <span>09:00</span>
+            <span>10:00</span>
+            <span>11:00</span>
+            <span>12:00</span>
+            <span>13:00</span>
+            <span>14:00</span>
+            <span>15:00</span>
+            <span>16:00</span>
+            <span>17:00</span>
+        </div>
+
+        <!-- Montag -->
+        <section class="sp-day sp-past-day">
+
+            <h3 class="sp-day-title">
+                Mo, 12.10.
+                <small>Vergangen</small>
+            </h3>
+
+            <div class="sp-day-events">
+
+                <div class="sp-event sp-past"
+                     style="grid-row: 2 / 15;">
+
+                    <p class="sp-time">08:15 – 11:30</p>
+                    <h4>Grundlagen der Informatik</h4>
+                    <p>Prof. Frei</p>
+                    <p>Raum B204</p>
+
+                    <button class="sp-info"
+                            type="button"
+                            popovertarget="info-informatik"
+                            aria-label="Informationen zu Grundlagen der Informatik">
+                        i
+                    </button>
+
+                    <div class="sp-popup"
+                         id="info-informatik"
+                         popover
+                         role="dialog"
+                         aria-labelledby="titel-informatik">
+
+                        <div class="sp-popup-header">
+                            <h3 id="titel-informatik">
+                                Grundlagen der Informatik
+                            </h3>
+
+                            <button type="button"
+                                    popovertarget="info-informatik"
+                                    popovertargetaction="hide"
+                                    aria-label="Infofenster schließen">
+                                &times;
+                            </button>
+                        </div>
+
+                        <p><strong>Art:</strong> Vorlesung</p>
+                        <p><strong>Lehrperson:</strong> Prof. Frei</p>
+                        <p><strong>ECTS:</strong> 5</p>
+                        <p><strong>Zeit:</strong> Mo, 08:15 – 11:30</p>
+                        <p><strong>Raum:</strong> B204</p>
+                        <p><strong>Gebäude:</strong> B, 2. OG</p>
+                        <p><strong>Inhalte:</strong> Grundlagen der IT</p>
+                        <p><strong>Hinweise:</strong> Skript mitbringen.</p>
+
+                        <a class="sp-module-link" href="module.html">
+                            Zur Modulübersicht ↗
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="sp-event sp-past"
+                     style="grid-row: 21 / 34;">
+
+                    <p class="sp-time">13:00 – 16:15</p>
+                    <h4>Programmierung</h4>
+                    <p>Prof. Weber</p>
+                    <p>Raum PC12</p>
+
+                    <button class="sp-info"
+                            type="button"
+                            popovertarget="info-programmierung"
+                            aria-label="Informationen zu Programmierung">
+                        i
+                    </button>
+
+                    <div class="sp-popup"
+                         id="info-programmierung"
+                         popover
+                         role="dialog"
+                         aria-labelledby="titel-programmierung">
+
+                        <div class="sp-popup-header">
+                            <h3 id="titel-programmierung">
+                                Programmierung
+                            </h3>
+
+                            <button type="button"
+                                    popovertarget="info-programmierung"
+                                    popovertargetaction="hide"
+                                    aria-label="Infofenster schließen">
+                                &times;
+                            </button>
+                        </div>
+
+                        <p><strong>Art:</strong> Praktische Übung</p>
+                        <p><strong>Lehrperson:</strong> Prof. Weber</p>
+                        <p><strong>ECTS:</strong> 5</p>
+                        <p><strong>Zeit:</strong> Mo, 13:00 – 16:15</p>
+                        <p><strong>Raum:</strong> PC12</p>
+                        <p><strong>Inhalte:</strong> Grundlagen der Programmierung</p>
+                        <p><strong>Hinweise:</strong> Laptop mitbringen.</p>
+
+                        <a class="sp-module-link" href="module.html">
+                            Zur Modulübersicht ↗
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Dienstag -->
+        <section class="sp-day sp-past-day">
+
+            <h3 class="sp-day-title">
+                Di, 13.10.
+                <small>Vergangen</small>
+            </h3>
+
+            <div class="sp-day-events">
+
+                <div class="sp-event sp-past"
+                     style="grid-row: 2 / 15;">
+
+                    <p class="sp-time">08:15 – 11:30</p>
+                    <h4>Einführung BWL</h4>
+                    <p>Prof. Fischer</p>
+                    <p>Raum C105</p>
+
+                    <button class="sp-info"
+                            type="button"
+                            popovertarget="info-bwl"
+                            aria-label="Informationen zu Einführung BWL">
+                        i
+                    </button>
+
+                    <div class="sp-popup"
+                         id="info-bwl"
+                         popover
+                         role="dialog"
+                         aria-labelledby="titel-bwl">
+
+                        <div class="sp-popup-header">
+                            <h3 id="titel-bwl">Einführung BWL</h3>
+
+                            <button type="button"
+                                    popovertarget="info-bwl"
+                                    popovertargetaction="hide"
+                                    aria-label="Infofenster schließen">
+                                &times;
+                            </button>
+                        </div>
+
+                        <p><strong>Art:</strong> Vorlesung</p>
+                        <p><strong>Lehrperson:</strong> Prof. Fischer</p>
+                        <p><strong>ECTS:</strong> 5</p>
+                        <p><strong>Zeit:</strong> Di, 08:15 – 11:30</p>
+                        <p><strong>Raum:</strong> C105</p>
+                        <p><strong>Gebäude:</strong> C, 1. OG</p>
+                        <p><strong>Inhalte:</strong> Betriebswirtschaftliche Grundlagen</p>
+                        <p><strong>Hinweise:</strong> Skript vorbereiten.</p>
+
+                        <a class="sp-module-link" href="module.html">
+                            Zur Modulübersicht ↗
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Mittwoch -->
+        <section class="sp-day sp-today">
+
+            <h3 class="sp-day-title">
+                Mi, 14.10.
+                <small>Heute</small>
+            </h3>
+
+            <div class="sp-day-events">
+
+                <div class="sp-event"
+                     style="grid-row: 5 / 18;">
+
+                    <p class="sp-time">09:00 – 12:15</p>
+                    <h4>Mathematik I</h4>
+                    <p>Prof. Schill</p>
+                    <p>Raum A201</p>
+
+                    <button class="sp-info"
+                            type="button"
+                            popovertarget="info-mathe"
+                            aria-label="Informationen zu Mathematik I">
+                        i
+                    </button>
+
+                    <div class="sp-popup"
+                         id="info-mathe"
+                         popover
+                         role="dialog"
+                         aria-labelledby="titel-mathe">
+
+                        <div class="sp-popup-header">
+                            <h3 id="titel-mathe">Mathematik I</h3>
+
+                            <button type="button"
+                                    popovertarget="info-mathe"
+                                    popovertargetaction="hide"
+                                    aria-label="Infofenster schließen">
+                                &times;
+                            </button>
+                        </div>
+
+                        <p><strong>Art:</strong> Vorlesung</p>
+                        <p><strong>Lehrperson:</strong> Prof. Schill</p>
+                        <p><strong>ECTS:</strong> 5</p>
+                        <p><strong>Zeit:</strong> Mi, 09:00 – 12:15</p>
+                        <p><strong>Raum:</strong> A201</p>
+                        <p><strong>Gebäude:</strong> A, 2. OG</p>
+                        <p><strong>Inhalte:</strong> Analysis und lineare Algebra</p>
+                        <p><strong>Hinweise:</strong> Übungsblatt 3 vorbereiten.</p>
+
+                        <a class="sp-module-link" href="module.html">
+                            Zur Modulübersicht ↗
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Donnerstag -->
+        <section class="sp-day">
+
+            <h3 class="sp-day-title">Do, 15.10.</h3>
+
+            <div class="sp-day-events">
+
+                <div class="sp-event"
+                     style="grid-row: 9 / 22;">
+
+                    <p class="sp-time">10:00 – 13:15</p>
+                    <h4>Wirtschaftsinformatik</h4>
+                    <p>Dr. Zwicker</p>
+                    <p>Raum B204</p>
+
+                    <button class="sp-info"
+                            type="button"
+                            popovertarget="info-wi"
+                            aria-label="Informationen zu Wirtschaftsinformatik">
+                        i
+                    </button>
+
+                    <div class="sp-popup"
+                         id="info-wi"
+                         popover
+                         role="dialog"
+                         aria-labelledby="titel-wi">
+
+                        <div class="sp-popup-header">
+                            <h3 id="titel-wi">Wirtschaftsinformatik</h3>
+
+                            <button type="button"
+                                    popovertarget="info-wi"
+                                    popovertargetaction="hide"
+                                    aria-label="Infofenster schließen">
+                                &times;
+                            </button>
+                        </div>
+
+                        <p><strong>Art:</strong> Vorlesung</p>
+                        <p><strong>Lehrperson:</strong> Dr. Zwicker</p>
+                        <p><strong>ECTS:</strong> 5</p>
+                        <p><strong>Zeit:</strong> Do, 10:00 – 13:15</p>
+                        <p><strong>Raum:</strong> B204</p>
+                        <p><strong>Gebäude:</strong> B, 2. OG</p>
+                        <p><strong>Inhalte:</strong> Betriebliche Informationssysteme</p>
+
+                        <a class="sp-module-link" href="module.html">
+                            Zur Modulübersicht ↗
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="sp-event sp-exam"
+                     style="grid-row: 25 / 33;">
+
+                    <span class="sp-tag">Klausur</span>
+                    <p class="sp-time">14:00 – 16:00</p>
+                    <h4>Einführung BWL</h4>
+                    <p>Prof. Fischer</p>
+                    <p>Raum C105</p>
+
+                    <button class="sp-info"
+                            type="button"
+                            popovertarget="info-klausur"
+                            aria-label="Informationen zur BWL-Klausur">
+                        i
+                    </button>
+
+                    <div class="sp-popup"
+                         id="info-klausur"
+                         popover
+                         role="dialog"
+                         aria-labelledby="titel-klausur">
+
+                        <div class="sp-popup-header">
+                            <h3 id="titel-klausur">Klausur · BWL</h3>
+
+                            <button type="button"
+                                    popovertarget="info-klausur"
+                                    popovertargetaction="hide"
+                                    aria-label="Infofenster schließen">
+                                &times;
+                            </button>
+                        </div>
+
+                        <p><strong>Art:</strong> Schriftliche Prüfung</p>
+                        <p><strong>Lehrperson:</strong> Prof. Fischer</p>
+                        <p><strong>Modul:</strong> Einführung BWL</p>
+                        <p><strong>Zeit:</strong> Do, 14:00 – 16:00</p>
+                        <p><strong>Dauer:</strong> 120 Minuten</p>
+                        <p><strong>Raum:</strong> C105</p>
+                        <p><strong>Hinweise:</strong> Studierendenausweis mitbringen.</p>
+
+                        <a class="sp-module-link" href="module.html">
+                            Zur Modulübersicht ↗
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Freitag -->
+        <section class="sp-day">
+
+            <h3 class="sp-day-title">Fr, 16.10.</h3>
+
+            <div class="sp-day-events">
+
+                <div class="sp-event"
+                     style="grid-row: 2 / 15;">
+
+                    <p class="sp-time">08:15 – 11:30</p>
+                    <h4>Präsentationstechniken</h4>
+                    <p>Prof. Maier</p>
+                    <p>Raum D102</p>
+
+                    <button class="sp-info"
+                            type="button"
+                            popovertarget="info-praesentation"
+                            aria-label="Informationen zu Präsentationstechniken">
+                        i
+                    </button>
+
+                    <div class="sp-popup"
+                         id="info-praesentation"
+                         popover
+                         role="dialog"
+                         aria-labelledby="titel-praesentation">
+
+                        <div class="sp-popup-header">
+                            <h3 id="titel-praesentation">
+                                Präsentationstechniken
+                            </h3>
+
+                            <button type="button"
+                                    popovertarget="info-praesentation"
+                                    popovertargetaction="hide"
+                                    aria-label="Infofenster schließen">
+                                &times;
+                            </button>
+                        </div>
+
+                        <p><strong>Art:</strong> Seminar</p>
+                        <p><strong>Lehrperson:</strong> Prof. Maier</p>
+                        <p><strong>ECTS:</strong> 3</p>
+                        <p><strong>Zeit:</strong> Fr, 08:15 – 11:30</p>
+                        <p><strong>Raum:</strong> D102</p>
+                        <p><strong>Gebäude:</strong> D, 1. OG</p>
+                        <p><strong>Inhalte:</strong> Präsentation und Kommunikation</p>
+
+                        <a class="sp-module-link" href="module.html">
+                            Zur Modulübersicht ↗
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="sp-event sp-online"
+                     style="grid-row: 21 / 29;">
+
+                    <span class="sp-tag">Online</span>
+                    <p class="sp-time">13:00 – 15:00</p>
+                    <h4>Programmierung</h4>
+                    <p>Prof. Weber</p>
+                    <p>Microsoft Teams</p>
+
+                    <button class="sp-info"
+                            type="button"
+                            popovertarget="info-online"
+                            aria-label="Informationen zur Online-Vorlesung">
+                        i
+                    </button>
+
+                    <div class="sp-popup"
+                         id="info-online"
+                         popover
+                         role="dialog"
+                         aria-labelledby="titel-online">
+
+                        <div class="sp-popup-header">
+                            <h3 id="titel-online">
+                                Programmierung · Online
+                            </h3>
+
+                            <button type="button"
+                                    popovertarget="info-online"
+                                    popovertargetaction="hide"
+                                    aria-label="Infofenster schließen">
+                                &times;
+                            </button>
+                        </div>
+
+                        <p><strong>Art:</strong> Online-Vorlesung</p>
+                        <p><strong>Lehrperson:</strong> Prof. Weber</p>
+                        <p><strong>Zeit:</strong> Fr, 13:00 – 15:00</p>
+                        <p><strong>Plattform:</strong> Microsoft Teams</p>
+                        <p><strong>Hinweise:</strong> Laptop und Headset bereithalten.</p>
+                        <p><strong>Meeting-Link:</strong> Noch nicht hinterlegt.</p>
+
+                        <a class="sp-module-link" href="module.html">
+                            Zur Modulübersicht ↗
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="sp-now" aria-hidden="true">
+            <span>10:24</span>
+        </div>
+
+    </div>
+
+    <!-- Legende -->
+    <div class="sp-legend">
+
+        <span>
+            <span class="sp-key sp-normal" aria-hidden="true"></span>
+            Vorlesung / Veranstaltung
+        </span>
+
+        <span>
+            <span class="sp-key sp-online" aria-hidden="true"></span>
+            Online-Veranstaltung
+        </span>
+
+        <span>
+            <span class="sp-key sp-exam" aria-hidden="true"></span>
+            Klausur / Prüfung
+        </span>
+
+        <span>
+            <span class="sp-key sp-past" aria-hidden="true"></span>
+            Bereits vergangen
+        </span>
+
+        <span>
+            ⓘ Weitere Informationen über das Info-Symbol.
+        </span>
+
+    </div>
+
+    </article>
+          
      <article class="card mint">
       <h2>
        Dein Vorteil
