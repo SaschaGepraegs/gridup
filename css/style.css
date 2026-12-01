@@ -1802,5 +1802,29 @@ input[type=range] {
 
 }
       
+/* NOTENSEITE */
 
+.noten-tabelle th {
+    background: var(--page);
+    color: var(--ink);
+}
+
+.noten-tabelle td:nth-child(3) {
+    font-weight: 700;
+}
+
+.noten-tabelle td:nth-child(1),
+.noten-tabelle td:nth-child(4),
+.noten-tabelle th:nth-child(1),
+.noten-tabelle th:nth-child(4) {
+    text-align: center;
+}
+
+.noten-tabelle tbody tr:hover {
+    background: #f1f7f6;
+}
+
+#neue-note .form-grid {
+    margin-top: 10px;
+}
    

@@ -95,7 +95,7 @@
     </nav>
     <div class="sidebar-bottom">
      <div class="avatar">
-      A
+      J
      </div>
      <div>
       <strong>
@@ -109,12 +109,6 @@
    </aside>
    <div class="mainwrap">
     <header class="topbar">
-     <div class="mobile-brand">
-      noodle
-      <span>
-       .
-      </span>
-     </div>
      <div class="search-area">
       <label class="sr-only" for="global-search">
        Zentrale Suche
@@ -129,7 +123,7 @@
      </div>
      <div class="top-actions">
       <span class="term">
-       Wintersemester 2026/27 · Demo
+       Wintersemester 2026/27
       </span>
       <a class="notification" href="abgaben.html" title="Wichtige Abgaben" aria-label="Wichtige Abgaben, 2 Benachrichtigungen">
        <svg class="notification-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -143,81 +137,58 @@
      </div>
     </header>
     <main class="content">
-     <div class="page-heading">
-      <div>
-       <p class="eyebrow">
-        MEIN CAMPUS / NOTEN
-       </p>
-       <h1>
-        Noten
-       </h1>
-       <p class="muted">
-        Semesterweise Leistungen, Notenschnitt und ECTS-Fortschritt.
-       </p>
-      </div>
-     </div>
-     <div class="grid three">
-      <article class="card lavender">
-       <h2>
-        Notenschnitt
-       </h2>
-       <div class="stat-number">
-        2,1
-       </div>
-       <p>
-        Beispielwert, nicht live berechnet
-       </p>
-      </article>
-      <article class="card mint">
-       <h2>
-        Erreichte ECTS
-       </h2>
-       <div class="stat-number">
-        48
-        <span class="stat-unit">
-         / 210
-        </span>
-       </div>
-       <p>
-        Beispielwert
-       </p>
-      </article>
-      <article class="card peach">
-       <h2>
-        Studiengang
-       </h2>
-       <h3>
-        Wirtschaftsinformatik
-       </h3>
-       <p>
-        Kurs A 2026
-       </p>
-      </article>
-     </div>
-     <article class="card">
+<div class="page-heading">
+  <div>
+    <p class="eyebrow">MEIN CAMPUS / NOTEN</p>
+    <h1>Meine Noten</h1>
+    <p class="muted">Deine Studienleistungen auf einen Blick.</p>
+  </div>
+</div>
+     <!-- Studienfortschritt -->
+<section class="hero">
+  <div class="hero-info">
+    <span class="hero-kicker">DEIN STUDIENFORTSCHRITT</span>
+    <h2>Wirtschaftsinformatik</h2>
+    <p>Kurs A 2026</p>
+  </div>
+
+  <div class="ects-ring" role="img"
+    aria-label="48 von 210 ECTS erreicht"
+    style="--progress:22.857%">
+    <div class="ring-inner">
+      <strong>48</strong>
+      <span>von 210 ECTS</span>
+    </div>
+  </div>
+</section>
+
+<!-- Notenübersicht -->
+<div class="grid two">
+  <article class="card lavender">
+    <h2>Aktueller Notenschnitt</h2>
+    <div class="stat-number">2,1</div>
+    <p>Beispielwert</p>
+  </article>
+
+  <article class="card mint">
+    <h2>Bestandene Module</h2>
+    <div class="stat-number">5</div>
+  </article>
+</div>
+<article class="card noten-tabelle">
       <h2>
        Meine Noten nach Semestern
       </h2>
       <div class="tablewrap">
        <table>
         <thead>
-         <tr>
-          <th>
-           Semester
-          </th>
-          <th>
-           Modul
-          </th>
-          <th>
-           Note
-          </th>
-          <th>
-           ECTS
-          </th>
-          <th>
-           Status
-          </th>
-         </tr>
+           <tr>
+    <th>Semester</th>
+    <th>Modul</th>
+    <th>Note</th>
+    <th>ECTS</th>
+    <th>Status</th>
+  </tr>
         </thead>
         <tbody>
          <tr>
@@ -319,63 +290,79 @@
        </table>
       </div>
       <p class="demo-note">
-       Die angezeigten Beispielnoten ergeben nicht automatisch den dargestellten ECTS- oder Durchschnittswert. Werte sind reine Demo-Daten.
-      </p>
+  Alle Noten und ECTS sind Beispielwerte und werden nicht automatisch berechnet.
+</p>
      </article>
-     <article class="card pale">
-      <h2>
-       Neue Note eintragen (Designvorschau)
-      </h2>
-      <form action="#noten-hinweis" class="demo-form">
-       <div class="form-grid">
-        <label>
-         Semester
-         <select>
-          <option>
-           1. Semester
-          </option>
-          <option>
-           2. Semester
-          </option>
-          <option>
-           3. Semester
-          </option>
-          <option>
-           4. Semester
-          </option>
-          <option>
-           5. Semester
-          </option>
-          <option>
-           6. Semester
-          </option>
-         </select>
-        </label>
-        <label>
-         Modul
-         <input placeholder="Modulname"/>
-        </label>
-        <label>
-         Note
-         <input max="5" min="1" placeholder="z. B. 2.3" step="0.1" type="number"/>
-        </label>
-        <label>
-         ECTS
-         <input max="30" min="0" placeholder="z. B. 5" type="number"/>
-        </label>
-       </div>
-       <button class="btn dark">
-        Eintrag vorbereiten (Demo)
-       </button>
-      </form>
-      <p class="demo-note" id="noten-hinweis">
-       Automatische Durchschnittsberechnung und Speicherung benötigen zusätzliche Programmierung.
-      </p>
-     </article>
-     <footer class="footer">
-      NOODLE · HTML/CSS-Demoprojekt · Alle Namen, Daten und Statuswerte sind Beispiele. Keine echte Anmeldung, Speicherung oder Dateiübertragung.
-      <a href="impressum.html" class="footer-link">Impressum</a>
-     </footer>
+<!-- Neue Note eintragen -->
+<article class="card pale" id="neue-note">
+  <h2>Neue Note eintragen</h2>
+  <p>Ergänze deine Studienleistungen.</p>
+
+  <form action="#noten-hinweis" class="demo-form">
+    <div class="form-grid">
+
+      <label>
+        Semester
+        <select>
+          <option>1. Semester</option>
+          <option>2. Semester</option>
+          <option>3. Semester</option>
+          <option>4. Semester</option>
+          <option>5. Semester</option>
+          <option>6. Semester</option>
+          <option>7. Semester</option>
+          <option>8. Semester</option>
+          <option>9. Semester</option>
+          <option>10. Semester</option>
+          <option>11. Semester</option>
+          <option>12. Semester</option>
+        </select>
+      </label>
+
+      <label>
+  Modul
+  <select>
+    <option value="" selected disabled>Modul auswählen</option>
+    <option>Grundlagen der Informatik</option>
+    <option>Grundlagen der BWL</option>
+    <option>Mathematik I</option>
+    <option>Programmierung</option>
+    <option>Präsentationstechniken</option>
+    <option>Grundlegende Methoden der Wirtschaftsinformatik</option>
+  </select>
+</label>
+
+      <label>
+        Note
+        <input type="number" min="1" max="5"
+          step="0.1" placeholder="z. B. 2.3">
+      </label>
+
+      <label>
+        ECTS
+        <input type="number" min="0" max="30"
+          placeholder="z. B. 5">
+      </label>
+
+    </div>
+
+    <button class="btn dark" type="submit">
+      Eintrag vorbereiten 
+    </button>
+  </form>
+
+  <p class="demo-note" id="noten-hinweis">
+    Die eingegebenen Daten werden nicht gespeichert.
+  </p>
+</article>
+    <!-- Footer -->
+<footer class="footer">
+  <span>
+    NOODLE · HTML/CSS Studentenprojekt der DHBW Heidenheim ·
+    Keine echte Anmeldung, Speicherung oder Dateiübertragung.
+  </span>
+  <a href="impressum.html" class="footer-link">Impressum</a>
+</footer>
     </main>
    </div>
   </div>
