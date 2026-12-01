@@ -95,7 +95,7 @@
     </nav>
     <div class="sidebar-bottom">
      <div class="avatar">
-      A
+      J
      </div>
      <div>
       <strong>
@@ -129,7 +129,7 @@
      </div>
      <div class="top-actions">
       <span class="term">
-       Wintersemester 2026/27 · Demo
+       Wintersemester 2026/27
       </span>
       <a class="notification" href="abgaben.html" title="Wichtige Abgaben" aria-label="Wichtige Abgaben, 2 Benachrichtigungen">
        <svg class="notification-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -143,153 +143,874 @@
      </div>
     </header>
     <main class="content">
-     <div class="page-heading">
-      <div>
-       <p class="eyebrow">
-        MEIN CAMPUS / KLAUSUREN
-       </p>
-       <h1>
-        Klausuren
-       </h1>
-       <p class="muted">
-        Prüfungstermine und persönlicher Lernfortschritt.
-       </p>
-      </div>
-     </div>
-     <div class="grid two">
-      <article class="card">
-       <h2>
-        Einführung BWL
-       </h2>
-       <p>
-        <strong>
-         18.12.2026
-        </strong>
-        · Raum C105
-       </p>
-       <div class="progressline">
-        <div class="progresslabel">
-         <span>
-          Vorbereitungsstand
-         </span>
-         <strong>
-          35%
-         </strong>
+
+
+
+        <div class="klausur-inhalt">
+    <!-- Klausurenübersicht -->
+    <section class="k-start" id="klausuren">
+        <div class="page-heading">
+            <p class="eyebrow">MEIN CAMPUS / KLAUSUREN</p>
+            <h1>Klausuren</h1>
+            <p class="muted">Prüfungstermine und persönlicher Lernfortschritt auf einen Blick.</p>
         </div>
-        <div class="track">
-         <div class="fill" style="width:35%">
-         </div>
+
+        <div class="k-statistik">
+            <div class="k-stat">
+                <b>Offene Klausuren</b>
+                <strong>3</strong>
+            </div>
+            <div class="k-stat">
+                <b>Gesamtlernfortschritt</b>
+                <strong>37 %</strong>
+            </div>
+            <div class="k-stat">
+                <b>Nächste Prüfung</b>
+                <strong>17 Tage</strong>
+            </div>
         </div>
-       </div>
-       <p class="muted">
-        Status: Begonnen
-       </p>
-      </article>
-      <article class="card">
-       <h2>
-        Mathematik I
-       </h2>
-       <p>
-        <strong>
-         15.01.2027
-        </strong>
-        · Raum A201
-       </p>
-       <div class="progressline">
-        <div class="progresslabel">
-         <span>
-          Vorbereitungsstand
-         </span>
-         <strong>
-          15%
-         </strong>
+
+        <article class="k-klausur k-naechste">
+            <div class="k-termin">
+                <h2>Grundlagen der BWL</h2>
+                <div class="k-datum">
+                    <time datetime="2026-12-18">18.12.2026</time>
+                    <span class="k-tage">in 17 Tagen</span>
+                </div>
+            </div>
+            <div class="k-lernstand">
+                <div class="k-ring" style="--progress:35%">
+                    <span>35 %</span>
+                </div>
+                <div>
+                    <strong>Lernstand</strong>
+                    <div>14 von 40 Lernkarten beherrscht</div>
+                </div>
+            </div>
+            <a class="k-knopf" href="#bwl-themen">Lernkarten öffnen</a>
+        </article>
+
+        <article class="k-klausur">
+            <div class="k-termin">
+                <h2>Mathematik I</h2>
+                <div class="k-datum">
+                    <time datetime="2027-01-15">15.01.2027</time>
+                    <span class="k-tage">in 45 Tagen</span>
+                </div>
+            </div>
+            <div class="k-lernstand">
+                <div class="k-ring" style="--progress:15%">
+                    <span>15 %</span>
+                </div>
+                <div>
+                    <strong>Lernstand</strong>
+                    <div>6 von 40 Lernkarten beherrscht</div>
+                </div>
+            </div>
+            <a class="k-knopf" href="#mathe-themen">Lernkarten öffnen</a>
+        </article>
+
+        <article class="k-klausur">
+            <div class="k-termin">
+                <h2>Grundlagen der Informatik</h2>
+                <div class="k-datum">
+                    <time datetime="2027-01-22">22.01.2027</time>
+                    <span class="k-tage">in 52 Tagen</span>
+                </div>
+            </div>
+            <div class="k-lernstand">
+                <div class="k-ring" style="--progress:60%">
+                    <span>60 %</span>
+                </div>
+                <div>
+                    <strong>Lernstand</strong>
+                    <div>24 von 40 Lernkarten beherrscht</div>
+                </div>
+            </div>
+            <a class="k-knopf" href="#informatik-themen">Lernkarten öffnen</a>
+        </article>
+
+        
+    </section>
+
+    <!-- Grundlagen der BWL – Themenübersicht -->
+    <section class="k-ansicht" id="bwl-themen">
+        <a class="k-zurueck" href="#klausuren">← Zurück zu den Klausuren</a>
+
+        <div class="page-heading">
+            <h1>Themenbereiche – Grundlagen der BWL</h1>
+            <p class="muted">Wähle einen Themenbereich und lerne die passenden Lernkarten.</p>
         </div>
-        <div class="track">
-         <div class="fill" style="width:15%">
-         </div>
+
+        <div class="k-statistik">
+            <div class="k-stat"><strong>40</strong><span>Lernkarten insgesamt</span></div>
+            <div class="k-stat"><strong>14</strong><span>beherrscht</span></div>
+            <div class="k-stat"><strong>6</strong><span>zu wiederholen</span></div>
+            <div class="k-stat"><strong>20</strong><span>noch nicht gelernt</span></div>
         </div>
-       </div>
-       <p class="muted">
-        Status: Begonnen
-       </p>
-      </article>
-      <article class="card">
-       <h2>
-        Grundlagen der Informatik
-       </h2>
-       <p>
-        <strong>
-         22.01.2027
-        </strong>
-        · Raum B204
-       </p>
-       <div class="progressline">
-        <div class="progresslabel">
-         <span>
-          Vorbereitungsstand
-         </span>
-         <strong>
-          60%
-         </strong>
+
+        <div class="k-fortschritt">
+            <strong>Lernfortschritt</strong>
+            <div class="k-balkenzeile">
+                <div class="track"><div class="fill" style="width:35%"></div></div>
+                <strong>35 %</strong>
+            </div>
         </div>
-        <div class="track">
-         <div class="fill" style="width:60%">
-         </div>
+
+        <h2 class="k-abschnittstitel">Themenbereiche</h2>
+
+        <article class="k-thema">
+            <div class="k-thema-text">
+                <div class="k-thema-titel">
+                    <h3>Betriebswirtschaftliche Grundlagen</h3>
+                    <strong>60 %</strong>
+                </div>
+                <div class="track"><div class="fill" style="width:60%"></div></div>
+            </div>
+            <a class="k-knopf" href="#bwl-grundlagen">Lernen</a>
+        </article>
+
+        <article class="k-thema">
+            <div class="k-thema-text">
+                <div class="k-thema-titel">
+                    <h3>Unternehmensführung</h3>
+                    <strong>40 %</strong>
+                </div>
+                <div class="track"><div class="fill" style="width:40%"></div></div>
+            </div>
+            <a class="k-knopf" href="#bwl-fuehrung">Lernen</a>
+        </article>
+
+        <article class="k-thema">
+            <div class="k-thema-text">
+                <div class="k-thema-titel">
+                    <h3>Investition und Finanzierung</h3>
+                    <strong>20 %</strong>
+                </div>
+                <div class="track"><div class="fill" style="width:20%"></div></div>
+            </div>
+            <a class="k-knopf" href="#bwl-investition">Lernen</a>
+        </article>
+
+        <article class="k-thema">
+            <div class="k-thema-text">
+                <div class="k-thema-titel">
+                    <h3>Marketing</h3>
+                    <strong>20 %</strong>
+                </div>
+                <div class="track"><div class="fill" style="width:20%"></div></div>
+            </div>
+            <a class="k-knopf" href="#bwl-marketing">Lernen</a>
+        </article>
+
+    </section>
+
+    <!-- Grundlagen der BWL – Lernkarten -->
+    <section class="k-ansicht" id="bwl-grundlagen">
+        <a class="k-zurueck" href="#bwl-themen">← Zurück zu den Themen</a>
+
+        <div class="page-heading">
+            <h1>Lernkarten – Grundlagen der BWL</h1>
         </div>
-       </div>
-       <p class="muted">
-        Status: Begonnen
-       </p>
-      </article>
-      <article class="card">
-       <h2>
-        Programmierung
-       </h2>
-       <p>
-        <strong>
-         29.01.2027
-        </strong>
-        · Raum PC12
-       </p>
-       <div class="progressline">
-        <div class="progresslabel">
-         <span>
-          Vorbereitungsstand
-         </span>
-         <strong>
-          5%
-         </strong>
+
+        <div class="k-statistik">
+            <div class="k-stat"><strong>40</strong><span>Lernkarten</span></div>
+            <div class="k-stat"><strong>14</strong><span>beherrscht</span></div>
+            <div class="k-stat"><strong>6</strong><span>zu wiederholen</span></div>
+            <div class="k-stat"><strong>20</strong><span>noch nicht gelernt</span></div>
         </div>
-        <div class="track">
-         <div class="fill" style="width:5%">
-         </div>
+
+        <div class="k-fortschritt">
+            <strong>Lernfortschritt</strong>
+            <div class="k-balkenzeile">
+                <div class="track"><div class="fill" style="width:35%"></div></div>
+                <strong>35 %</strong>
+            </div>
         </div>
-       </div>
-       <p class="muted">
-        Status: Begonnen
-       </p>
-      </article>
-     </div>
-     <article class="card mint">
-      <h2>
-       Lernstatus selbst einschätzen
-      </h2>
-      <p>
-       Du kannst hier einen Lernstand beispielhaft einstellen. Der Regler reagiert visuell, speichert aber nichts und verändert nicht den Dashboard-Wert.
-      </p>
-      <label for="learning-range">
-       Lernfortschritt (Demo)
-      </label>
-      <input id="learning-range" max="100" min="0" type="range" value="35"/>
-      <div class="range-ends">
-       <span>
-        0 % · Noch nicht begonnen
-       </span>
-       <span>
-        100 % · Sicher vorbereitet
-       </span>
-      </div>
-     </article>
+
+        <h2 class="k-abschnittstitel">Kapitel 1 · Betriebswirtschaftliche Grundlagen</h2>
+
+        <input class="sr-only k-karte-schalter" type="checkbox" id="bwl-grundlagen-karte" aria-label="Lernkarte umdrehen">
+        <label class="k-lernkarte" for="bwl-grundlagen-karte">
+            <span class="k-kartenkopf">
+                <span class="k-vorderseite">FRAGE</span>
+                <span class="k-rueckseite">ANTWORT</span>
+                <span>Karte 1 von 40</span>
+            </span>
+            <span class="k-kartentext k-vorderseite">Was versteht man unter dem ökonomischen Prinzip?</span>
+            <span class="k-kartentext k-rueckseite">Mit gegebenen Mitteln ein möglichst großes Ergebnis erzielen oder ein bestimmtes Ziel mit möglichst geringem Mitteleinsatz erreichen.</span>
+            <span class="k-kartenhinweis">⟳ &nbsp; Karte zum Umdrehen anklicken</span>
+        </label>
+
+        <div class="k-bewertung">
+            <button class="k-ueben" type="button" disabled>⟳ &nbsp; Noch üben</button>
+            <button class="k-gewusst" type="button" disabled>✓ &nbsp; Gewusst</button>
+        </div>
+
+        <div class="k-blaettern">
+            <button type="button" disabled aria-label="Vorherige Karte">‹</button>
+            <strong>Karte 1 von 40</strong>
+            <button type="button" disabled aria-label="Nächste Karte">›</button>
+        </div>
+
+        <button class="k-erstellen" type="button" disabled>
+            <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20l5-1L20 8l-4-4L5 15zM13 7l4 4"/>
+            </svg>
+            Lernkarten erstellen
+        </button>
+
+    </section>
+
+    <section class="k-ansicht" id="bwl-fuehrung">
+        <a class="k-zurueck" href="#bwl-themen">← Zurück zu den Themen</a>
+
+        <div class="page-heading">
+            <h1>Lernkarten – Grundlagen der BWL</h1>
+        </div>
+
+        <div class="k-statistik">
+            <div class="k-stat"><strong>40</strong><span>Lernkarten</span></div>
+            <div class="k-stat"><strong>14</strong><span>beherrscht</span></div>
+            <div class="k-stat"><strong>6</strong><span>zu wiederholen</span></div>
+            <div class="k-stat"><strong>20</strong><span>noch nicht gelernt</span></div>
+        </div>
+
+        <div class="k-fortschritt">
+            <strong>Lernfortschritt</strong>
+            <div class="k-balkenzeile">
+                <div class="track"><div class="fill" style="width:35%"></div></div>
+                <strong>35 %</strong>
+            </div>
+        </div>
+
+        <h2 class="k-abschnittstitel">Kapitel 2 · Unternehmensführung</h2>
+
+        <input class="sr-only k-karte-schalter" type="checkbox" id="bwl-fuehrung-karte" aria-label="Lernkarte umdrehen">
+        <label class="k-lernkarte" for="bwl-fuehrung-karte">
+            <span class="k-kartenkopf">
+                <span class="k-vorderseite">FRAGE</span>
+                <span class="k-rueckseite">ANTWORT</span>
+                <span>Karte 1 von 40</span>
+            </span>
+            <span class="k-kartentext k-vorderseite">Was versteht man unter Unternehmensführung?</span>
+            <span class="k-kartentext k-rueckseite">Die zielgerichtete Planung, Steuerung und Kontrolle eines Unternehmens.</span>
+            <span class="k-kartenhinweis">⟳ &nbsp; Karte zum Umdrehen anklicken</span>
+        </label>
+
+        <div class="k-bewertung">
+            <button class="k-ueben" type="button" disabled>⟳ &nbsp; Noch üben</button>
+            <button class="k-gewusst" type="button" disabled>✓ &nbsp; Gewusst</button>
+        </div>
+
+        <div class="k-blaettern">
+            <button type="button" disabled aria-label="Vorherige Karte">‹</button>
+            <strong>Karte 1 von 40</strong>
+            <button type="button" disabled aria-label="Nächste Karte">›</button>
+        </div>
+
+        <button class="k-erstellen" type="button" disabled>
+            <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20l5-1L20 8l-4-4L5 15zM13 7l4 4"/>
+            </svg>
+            Lernkarten erstellen
+        </button>
+
+    </section>
+
+    <section class="k-ansicht" id="bwl-investition">
+        <a class="k-zurueck" href="#bwl-themen">← Zurück zu den Themen</a>
+
+        <div class="page-heading">
+            <h1>Lernkarten – Grundlagen der BWL</h1>
+        </div>
+
+        <div class="k-statistik">
+            <div class="k-stat"><strong>40</strong><span>Lernkarten</span></div>
+            <div class="k-stat"><strong>14</strong><span>beherrscht</span></div>
+            <div class="k-stat"><strong>6</strong><span>zu wiederholen</span></div>
+            <div class="k-stat"><strong>20</strong><span>noch nicht gelernt</span></div>
+        </div>
+
+        <div class="k-fortschritt">
+            <strong>Lernfortschritt</strong>
+            <div class="k-balkenzeile">
+                <div class="track"><div class="fill" style="width:35%"></div></div>
+                <strong>35 %</strong>
+            </div>
+        </div>
+
+        <h2 class="k-abschnittstitel">Kapitel 3 · Investition und Finanzierung</h2>
+
+        <input class="sr-only k-karte-schalter" type="checkbox" id="bwl-investition-karte" aria-label="Lernkarte umdrehen">
+        <label class="k-lernkarte" for="bwl-investition-karte">
+            <span class="k-kartenkopf">
+                <span class="k-vorderseite">FRAGE</span>
+                <span class="k-rueckseite">ANTWORT</span>
+                <span>Karte 1 von 40</span>
+            </span>
+            <span class="k-kartentext k-vorderseite">Was ist der Unterschied zwischen Investition und Finanzierung?</span>
+            <span class="k-kartentext k-rueckseite">Investition bezeichnet die Verwendung von Kapital, Finanzierung die Beschaffung von Kapital.</span>
+            <span class="k-kartenhinweis">⟳ &nbsp; Karte zum Umdrehen anklicken</span>
+        </label>
+
+        <div class="k-bewertung">
+            <button class="k-ueben" type="button" disabled>⟳ &nbsp; Noch üben</button>
+            <button class="k-gewusst" type="button" disabled>✓ &nbsp; Gewusst</button>
+        </div>
+
+        <div class="k-blaettern">
+            <button type="button" disabled aria-label="Vorherige Karte">‹</button>
+            <strong>Karte 1 von 40</strong>
+            <button type="button" disabled aria-label="Nächste Karte">›</button>
+        </div>
+
+        <button class="k-erstellen" type="button" disabled>
+            <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20l5-1L20 8l-4-4L5 15zM13 7l4 4"/>
+            </svg>
+            Lernkarten erstellen
+        </button>
+
+    </section>
+
+    <section class="k-ansicht" id="bwl-marketing">
+        <a class="k-zurueck" href="#bwl-themen">← Zurück zu den Themen</a>
+
+        <div class="page-heading">
+            <h1>Lernkarten – Grundlagen der BWL</h1>
+        </div>
+
+        <div class="k-statistik">
+            <div class="k-stat"><strong>40</strong><span>Lernkarten</span></div>
+            <div class="k-stat"><strong>14</strong><span>beherrscht</span></div>
+            <div class="k-stat"><strong>6</strong><span>zu wiederholen</span></div>
+            <div class="k-stat"><strong>20</strong><span>noch nicht gelernt</span></div>
+        </div>
+
+        <div class="k-fortschritt">
+            <strong>Lernfortschritt</strong>
+            <div class="k-balkenzeile">
+                <div class="track"><div class="fill" style="width:35%"></div></div>
+                <strong>35 %</strong>
+            </div>
+        </div>
+
+        <h2 class="k-abschnittstitel">Kapitel 4 · Marketing</h2>
+
+        <input class="sr-only k-karte-schalter" type="checkbox" id="bwl-marketing-karte" aria-label="Lernkarte umdrehen">
+        <label class="k-lernkarte" for="bwl-marketing-karte">
+            <span class="k-kartenkopf">
+                <span class="k-vorderseite">FRAGE</span>
+                <span class="k-rueckseite">ANTWORT</span>
+                <span>Karte 1 von 40</span>
+            </span>
+            <span class="k-kartentext k-vorderseite">Wie heißen die vier Instrumente des Marketing-Mix?</span>
+            <span class="k-kartentext k-rueckseite">Produktpolitik, Preispolitik, Distributionspolitik und Kommunikationspolitik.</span>
+            <span class="k-kartenhinweis">⟳ &nbsp; Karte zum Umdrehen anklicken</span>
+        </label>
+
+        <div class="k-bewertung">
+            <button class="k-ueben" type="button" disabled>⟳ &nbsp; Noch üben</button>
+            <button class="k-gewusst" type="button" disabled>✓ &nbsp; Gewusst</button>
+        </div>
+
+        <div class="k-blaettern">
+            <button type="button" disabled aria-label="Vorherige Karte">‹</button>
+            <strong>Karte 1 von 40</strong>
+            <button type="button" disabled aria-label="Nächste Karte">›</button>
+        </div>
+
+        <button class="k-erstellen" type="button" disabled>
+            <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20l5-1L20 8l-4-4L5 15zM13 7l4 4"/>
+            </svg>
+            Lernkarten erstellen
+        </button>
+
+    </section>
+
+    <!-- Mathematik I – Themenübersicht -->
+    <section class="k-ansicht" id="mathe-themen">
+        <a class="k-zurueck" href="#klausuren">← Zurück zu den Klausuren</a>
+
+        <div class="page-heading">
+            <h1>Themenbereiche – Mathematik I</h1>
+            <p class="muted">Wähle einen Themenbereich und lerne die passenden Lernkarten.</p>
+        </div>
+
+        <div class="k-statistik">
+            <div class="k-stat"><strong>40</strong><span>Lernkarten insgesamt</span></div>
+            <div class="k-stat"><strong>6</strong><span>beherrscht</span></div>
+            <div class="k-stat"><strong>10</strong><span>zu wiederholen</span></div>
+            <div class="k-stat"><strong>24</strong><span>noch nicht gelernt</span></div>
+        </div>
+
+        <div class="k-fortschritt">
+            <strong>Lernfortschritt</strong>
+            <div class="k-balkenzeile">
+                <div class="track"><div class="fill" style="width:15%"></div></div>
+                <strong>15 %</strong>
+            </div>
+        </div>
+
+        <h2 class="k-abschnittstitel">Themenbereiche</h2>
+
+        <article class="k-thema">
+            <div class="k-thema-text">
+                <div class="k-thema-titel">
+                    <h3>Differentialrechnung</h3>
+                    <strong>10 %</strong>
+                </div>
+                <div class="track"><div class="fill" style="width:10%"></div></div>
+            </div>
+            <a class="k-knopf" href="#mathe-differential">Lernen</a>
+        </article>
+
+        <article class="k-thema">
+            <div class="k-thema-text">
+                <div class="k-thema-titel">
+                    <h3>Integralrechnung</h3>
+                    <strong>20 %</strong>
+                </div>
+                <div class="track"><div class="fill" style="width:20%"></div></div>
+            </div>
+            <a class="k-knopf" href="#mathe-integral">Lernen</a>
+        </article>
+
+        <article class="k-thema">
+            <div class="k-thema-text">
+                <div class="k-thema-titel">
+                    <h3>Lineare Algebra</h3>
+                    <strong>15 %</strong>
+                </div>
+                <div class="track"><div class="fill" style="width:15%"></div></div>
+            </div>
+            <a class="k-knopf" href="#mathe-algebra">Lernen</a>
+        </article>
+
+    </section>
+
+    <!-- Mathematik I – Lernkarten -->
+    <section class="k-ansicht" id="mathe-differential">
+        <a class="k-zurueck" href="#mathe-themen">← Zurück zu den Themen</a>
+
+        <div class="page-heading">
+            <h1>Lernkarten – Mathematik I</h1>
+        </div>
+
+        <div class="k-statistik">
+            <div class="k-stat"><strong>40</strong><span>Lernkarten</span></div>
+            <div class="k-stat"><strong>6</strong><span>beherrscht</span></div>
+            <div class="k-stat"><strong>10</strong><span>zu wiederholen</span></div>
+            <div class="k-stat"><strong>24</strong><span>noch nicht gelernt</span></div>
+        </div>
+
+        <div class="k-fortschritt">
+            <strong>Lernfortschritt</strong>
+            <div class="k-balkenzeile">
+                <div class="track"><div class="fill" style="width:15%"></div></div>
+                <strong>15 %</strong>
+            </div>
+        </div>
+
+        <h2 class="k-abschnittstitel">Kapitel 1 · Differentialrechnung</h2>
+
+        <input class="sr-only k-karte-schalter" type="checkbox" id="mathe-differential-karte" aria-label="Lernkarte umdrehen">
+        <label class="k-lernkarte" for="mathe-differential-karte">
+            <span class="k-kartenkopf">
+                <span class="k-vorderseite">FRAGE</span>
+                <span class="k-rueckseite">ANTWORT</span>
+                <span>Karte 1 von 40</span>
+            </span>
+            <span class="k-kartentext k-vorderseite">Was gibt die erste Ableitung einer Funktion an?</span>
+            <span class="k-kartentext k-rueckseite">Die momentane Änderungsrate beziehungsweise die Steigung der Tangente.</span>
+            <span class="k-kartenhinweis">⟳ &nbsp; Karte zum Umdrehen anklicken</span>
+        </label>
+
+        <div class="k-bewertung">
+            <button class="k-ueben" type="button" disabled>⟳ &nbsp; Noch üben</button>
+            <button class="k-gewusst" type="button" disabled>✓ &nbsp; Gewusst</button>
+        </div>
+
+        <div class="k-blaettern">
+            <button type="button" disabled aria-label="Vorherige Karte">‹</button>
+            <strong>Karte 1 von 40</strong>
+            <button type="button" disabled aria-label="Nächste Karte">›</button>
+        </div>
+
+        <button class="k-erstellen" type="button" disabled>
+            <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20l5-1L20 8l-4-4L5 15zM13 7l4 4"/>
+            </svg>
+            Lernkarten erstellen
+        </button>
+
+    </section>
+
+    <section class="k-ansicht" id="mathe-integral">
+        <a class="k-zurueck" href="#mathe-themen">← Zurück zu den Themen</a>
+
+        <div class="page-heading">
+            <h1>Lernkarten – Mathematik I</h1>
+        </div>
+
+        <div class="k-statistik">
+            <div class="k-stat"><strong>40</strong><span>Lernkarten</span></div>
+            <div class="k-stat"><strong>6</strong><span>beherrscht</span></div>
+            <div class="k-stat"><strong>10</strong><span>zu wiederholen</span></div>
+            <div class="k-stat"><strong>24</strong><span>noch nicht gelernt</span></div>
+        </div>
+
+        <div class="k-fortschritt">
+            <strong>Lernfortschritt</strong>
+            <div class="k-balkenzeile">
+                <div class="track"><div class="fill" style="width:15%"></div></div>
+                <strong>15 %</strong>
+            </div>
+        </div>
+
+        <h2 class="k-abschnittstitel">Kapitel 2 · Integralrechnung</h2>
+
+        <input class="sr-only k-karte-schalter" type="checkbox" id="mathe-integral-karte" aria-label="Lernkarte umdrehen">
+        <label class="k-lernkarte" for="mathe-integral-karte">
+            <span class="k-kartenkopf">
+                <span class="k-vorderseite">FRAGE</span>
+                <span class="k-rueckseite">ANTWORT</span>
+                <span>Karte 1 von 40</span>
+            </span>
+            <span class="k-kartentext k-vorderseite">Was beschreibt das bestimmte Integral?</span>
+            <span class="k-kartentext k-rueckseite">Den orientierten Flächeninhalt zwischen dem Funktionsgraphen und der x-Achse im Integrationsintervall.</span>
+            <span class="k-kartenhinweis">⟳ &nbsp; Karte zum Umdrehen anklicken</span>
+        </label>
+
+        <div class="k-bewertung">
+            <button class="k-ueben" type="button" disabled>⟳ &nbsp; Noch üben</button>
+            <button class="k-gewusst" type="button" disabled>✓ &nbsp; Gewusst</button>
+        </div>
+
+        <div class="k-blaettern">
+            <button type="button" disabled aria-label="Vorherige Karte">‹</button>
+            <strong>Karte 1 von 40</strong>
+            <button type="button" disabled aria-label="Nächste Karte">›</button>
+        </div>
+
+        <button class="k-erstellen" type="button" disabled>
+            <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20l5-1L20 8l-4-4L5 15zM13 7l4 4"/>
+            </svg>
+            Lernkarten erstellen
+        </button>
+
+        <p class="k-hinweis">
+            <span aria-hidden="true">ⓘ</span>
+            Der Lernfortschritt basiert auf den als beherrscht markierten Lernkarten.
+        </p>
+    </section>
+
+    <section class="k-ansicht" id="mathe-algebra">
+        <a class="k-zurueck" href="#mathe-themen">← Zurück zu den Themen</a>
+
+        <div class="page-heading">
+            <h1>Lernkarten – Mathematik I</h1>
+        </div>
+
+        <div class="k-statistik">
+            <div class="k-stat"><strong>40</strong><span>Lernkarten</span></div>
+            <div class="k-stat"><strong>6</strong><span>beherrscht</span></div>
+            <div class="k-stat"><strong>10</strong><span>zu wiederholen</span></div>
+            <div class="k-stat"><strong>24</strong><span>noch nicht gelernt</span></div>
+        </div>
+
+        <div class="k-fortschritt">
+            <strong>Lernfortschritt</strong>
+            <div class="k-balkenzeile">
+                <div class="track"><div class="fill" style="width:15%"></div></div>
+                <strong>15 %</strong>
+            </div>
+        </div>
+
+        <h2 class="k-abschnittstitel">Kapitel 3 · Lineare Algebra</h2>
+
+        <input class="sr-only k-karte-schalter" type="checkbox" id="mathe-algebra-karte" aria-label="Lernkarte umdrehen">
+        <label class="k-lernkarte" for="mathe-algebra-karte">
+            <span class="k-kartenkopf">
+                <span class="k-vorderseite">FRAGE</span>
+                <span class="k-rueckseite">ANTWORT</span>
+                <span>Karte 1 von 40</span>
+            </span>
+            <span class="k-kartentext k-vorderseite">Wozu dient das Gauß-Verfahren?</span>
+            <span class="k-kartentext k-rueckseite">Zum Lösen linearer Gleichungssysteme durch elementare Zeilenumformungen.</span>
+            <span class="k-kartenhinweis">⟳ &nbsp; Karte zum Umdrehen anklicken</span>
+        </label>
+
+        <div class="k-bewertung">
+            <button class="k-ueben" type="button" disabled>⟳ &nbsp; Noch üben</button>
+            <button class="k-gewusst" type="button" disabled>✓ &nbsp; Gewusst</button>
+        </div>
+
+        <div class="k-blaettern">
+            <button type="button" disabled aria-label="Vorherige Karte">‹</button>
+            <strong>Karte 1 von 40</strong>
+            <button type="button" disabled aria-label="Nächste Karte">›</button>
+        </div>
+
+        <button class="k-erstellen" type="button" disabled>
+            <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20l5-1L20 8l-4-4L5 15zM13 7l4 4"/>
+            </svg>
+            Lernkarten erstellen
+        </button>
+
+        <p class="k-hinweis">
+            <span aria-hidden="true">ⓘ</span>
+            Der Lernfortschritt basiert auf den als beherrscht markierten Lernkarten.
+        </p>
+    </section>
+
+    <!-- Grundlagen der Informatik – Themenübersicht -->
+    <section class="k-ansicht" id="informatik-themen">
+        <a class="k-zurueck" href="#klausuren">← Zurück zu den Klausuren</a>
+
+        <div class="page-heading">
+            <h1>Themenbereiche – Grundlagen der Informatik</h1>
+            <p class="muted">Wähle einen Themenbereich und lerne die passenden Lernkarten.</p>
+        </div>
+
+        <div class="k-statistik">
+            <div class="k-stat"><strong>40</strong><span>Lernkarten insgesamt</span></div>
+            <div class="k-stat"><strong>24</strong><span>beherrscht</span></div>
+            <div class="k-stat"><strong>10</strong><span>zu wiederholen</span></div>
+            <div class="k-stat"><strong>6</strong><span>noch nicht gelernt</span></div>
+        </div>
+
+        <div class="k-fortschritt">
+            <strong>Lernfortschritt</strong>
+            <div class="k-balkenzeile">
+                <div class="track"><div class="fill" style="width:60%"></div></div>
+                <strong>60 %</strong>
+            </div>
+        </div>
+
+        <h2 class="k-abschnittstitel">Themenbereiche</h2>
+
+        <article class="k-thema">
+            <div class="k-thema-text">
+                <div class="k-thema-titel">
+                    <h3>Zahlensysteme</h3>
+                    <strong>50 %</strong>
+                </div>
+                <div class="track"><div class="fill" style="width:50%"></div></div>
+            </div>
+            <a class="k-knopf" href="#informatik-zahlen">Lernen</a>
+        </article>
+
+        <article class="k-thema">
+            <div class="k-thema-text">
+                <div class="k-thema-titel">
+                    <h3>Rechnerarchitektur</h3>
+                    <strong>70 %</strong>
+                </div>
+                <div class="track"><div class="fill" style="width:70%"></div></div>
+            </div>
+            <a class="k-knopf" href="#informatik-rechner">Lernen</a>
+        </article>
+
+        <article class="k-thema">
+            <div class="k-thema-text">
+                <div class="k-thema-titel">
+                    <h3>Speicherhierarchie</h3>
+                    <strong>60 %</strong>
+                </div>
+                <div class="track"><div class="fill" style="width:60%"></div></div>
+            </div>
+            <a class="k-knopf" href="#informatik-speicher">Lernen</a>
+        </article>
+
+    </section>
+
+    <!-- Grundlagen der Informatik – Lernkarten -->
+    <section class="k-ansicht" id="informatik-zahlen">
+        <a class="k-zurueck" href="#informatik-themen">← Zurück zu den Themen</a>
+
+        <div class="page-heading">
+            <h1>Lernkarten – Grundlagen der Informatik</h1>
+        </div>
+
+        <div class="k-statistik">
+            <div class="k-stat"><strong>40</strong><span>Lernkarten</span></div>
+            <div class="k-stat"><strong>24</strong><span>beherrscht</span></div>
+            <div class="k-stat"><strong>10</strong><span>zu wiederholen</span></div>
+            <div class="k-stat"><strong>6</strong><span>noch nicht gelernt</span></div>
+        </div>
+
+        <div class="k-fortschritt">
+            <strong>Lernfortschritt</strong>
+            <div class="k-balkenzeile">
+                <div class="track"><div class="fill" style="width:60%"></div></div>
+                <strong>60 %</strong>
+            </div>
+        </div>
+
+        <h2 class="k-abschnittstitel">Kapitel 1 · Zahlensysteme</h2>
+
+        <input class="sr-only k-karte-schalter" type="checkbox" id="informatik-zahlen-karte" aria-label="Lernkarte umdrehen">
+        <label class="k-lernkarte" for="informatik-zahlen-karte">
+            <span class="k-kartenkopf">
+                <span class="k-vorderseite">FRAGE</span>
+                <span class="k-rueckseite">ANTWORT</span>
+                <span>Karte 1 von 40</span>
+            </span>
+            <span class="k-kartentext k-vorderseite">Welche Ziffern verwendet das Binärsystem?</span>
+            <span class="k-kartentext k-rueckseite">Die Ziffern 0 und 1.</span>
+            <span class="k-kartenhinweis">⟳ &nbsp; Karte zum Umdrehen anklicken</span>
+        </label>
+
+        <div class="k-bewertung">
+            <button class="k-ueben" type="button" disabled>⟳ &nbsp; Noch üben</button>
+            <button class="k-gewusst" type="button" disabled>✓ &nbsp; Gewusst</button>
+        </div>
+
+        <div class="k-blaettern">
+            <button type="button" disabled aria-label="Vorherige Karte">‹</button>
+            <strong>Karte 1 von 40</strong>
+            <button type="button" disabled aria-label="Nächste Karte">›</button>
+        </div>
+
+        <button class="k-erstellen" type="button" disabled>
+            <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20l5-1L20 8l-4-4L5 15zM13 7l4 4"/>
+            </svg>
+            Lernkarten erstellen
+        </button>
+
+        <p class="k-hinweis">
+            <span aria-hidden="true">ⓘ</span>
+            Der Lernfortschritt basiert auf den als beherrscht markierten Lernkarten.
+        </p>
+    </section>
+
+    <section class="k-ansicht" id="informatik-rechner">
+        <a class="k-zurueck" href="#informatik-themen">← Zurück zu den Themen</a>
+
+        <div class="page-heading">
+            <h1>Lernkarten – Grundlagen der Informatik</h1>
+        </div>
+
+        <div class="k-statistik">
+            <div class="k-stat"><strong>40</strong><span>Lernkarten</span></div>
+            <div class="k-stat"><strong>24</strong><span>beherrscht</span></div>
+            <div class="k-stat"><strong>10</strong><span>zu wiederholen</span></div>
+            <div class="k-stat"><strong>6</strong><span>noch nicht gelernt</span></div>
+        </div>
+
+        <div class="k-fortschritt">
+            <strong>Lernfortschritt</strong>
+            <div class="k-balkenzeile">
+                <div class="track"><div class="fill" style="width:60%"></div></div>
+                <strong>60 %</strong>
+            </div>
+        </div>
+
+        <h2 class="k-abschnittstitel">Kapitel 2 · Rechnerarchitektur</h2>
+
+        <input class="sr-only k-karte-schalter" type="checkbox" id="informatik-rechner-karte" aria-label="Lernkarte umdrehen">
+        <label class="k-lernkarte" for="informatik-rechner-karte">
+            <span class="k-kartenkopf">
+                <span class="k-vorderseite">FRAGE</span>
+                <span class="k-rueckseite">ANTWORT</span>
+                <span>Karte 1 von 40</span>
+            </span>
+            <span class="k-kartentext k-vorderseite">Was ist die Aufgabe der CPU?</span>
+            <span class="k-kartentext k-rueckseite">Sie verarbeitet Daten und führt die Anweisungen eines Programms aus.</span>
+            <span class="k-kartenhinweis">⟳ &nbsp; Karte zum Umdrehen anklicken</span>
+        </label>
+
+        <div class="k-bewertung">
+            <button class="k-ueben" type="button" disabled>⟳ &nbsp; Noch üben</button>
+            <button class="k-gewusst" type="button" disabled>✓ &nbsp; Gewusst</button>
+        </div>
+
+        <div class="k-blaettern">
+            <button type="button" disabled aria-label="Vorherige Karte">‹</button>
+            <strong>Karte 1 von 40</strong>
+            <button type="button" disabled aria-label="Nächste Karte">›</button>
+        </div>
+
+        <button class="k-erstellen" type="button" disabled>
+            <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20l5-1L20 8l-4-4L5 15zM13 7l4 4"/>
+            </svg>
+            Lernkarten erstellen
+        </button>
+
+        <p class="k-hinweis">
+            <span aria-hidden="true">ⓘ</span>
+            Der Lernfortschritt basiert auf den als beherrscht markierten Lernkarten.
+        </p>
+    </section>
+
+    <section class="k-ansicht" id="informatik-speicher">
+        <a class="k-zurueck" href="#informatik-themen">← Zurück zu den Themen</a>
+
+        <div class="page-heading">
+            <h1>Lernkarten – Grundlagen der Informatik</h1>
+        </div>
+
+        <div class="k-statistik">
+            <div class="k-stat"><strong>40</strong><span>Lernkarten</span></div>
+            <div class="k-stat"><strong>24</strong><span>beherrscht</span></div>
+            <div class="k-stat"><strong>10</strong><span>zu wiederholen</span></div>
+            <div class="k-stat"><strong>6</strong><span>noch nicht gelernt</span></div>
+        </div>
+
+        <div class="k-fortschritt">
+            <strong>Lernfortschritt</strong>
+            <div class="k-balkenzeile">
+                <div class="track"><div class="fill" style="width:60%"></div></div>
+                <strong>60 %</strong>
+            </div>
+        </div>
+
+        <h2 class="k-abschnittstitel">Kapitel 3 · Speicherhierarchie</h2>
+
+        <input class="sr-only k-karte-schalter" type="checkbox" id="informatik-speicher-karte" aria-label="Lernkarte umdrehen">
+        <label class="k-lernkarte" for="informatik-speicher-karte">
+            <span class="k-kartenkopf">
+                <span class="k-vorderseite">FRAGE</span>
+                <span class="k-rueckseite">ANTWORT</span>
+                <span>Karte 1 von 40</span>
+            </span>
+            <span class="k-kartentext k-vorderseite">Warum gibt es einen Cache-Speicher?</span>
+            <span class="k-kartentext k-rueckseite">Er hält häufig benötigte Daten schnell bereit und verkürzt die Zugriffszeit.</span>
+            <span class="k-kartenhinweis">⟳ &nbsp; Karte zum Umdrehen anklicken</span>
+        </label>
+
+        <div class="k-bewertung">
+            <button class="k-ueben" type="button" disabled>⟳ &nbsp; Noch üben</button>
+            <button class="k-gewusst" type="button" disabled>✓ &nbsp; Gewusst</button>
+        </div>
+
+        <div class="k-blaettern">
+            <button type="button" disabled aria-label="Vorherige Karte">‹</button>
+            <strong>Karte 1 von 40</strong>
+            <button type="button" disabled aria-label="Nächste Karte">›</button>
+        </div>
+
+        <button class="k-erstellen" type="button" disabled>
+            <svg class="k-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 20l5-1L20 8l-4-4L5 15zM13 7l4 4"/>
+            </svg>
+            Lernkarten erstellen
+        </button>
+
+        <p class="k-hinweis">
+            <span aria-hidden="true">ⓘ</span>
+            Der Lernfortschritt basiert auf den als beherrscht markierten Lernkarten.
+        </p>
+    </section>
+</div>
+       
      <footer class="footer">
       NOODLE · HTML/CSS-Demoprojekt · Alle Namen, Daten und Statuswerte sind Beispiele. Keine echte Anmeldung, Speicherung oder Dateiübertragung.
       <a href="impressum.html" class="footer-link">Impressum</a>
