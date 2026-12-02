@@ -326,7 +326,8 @@ h3 {
     align-items:center;
     justify-content:center;
     width:28px;
-    height:28px
+    height:28px;
+    flex-shrink:0
 }
 
 /* SVG-Glocke; stroke zeichnet die Kontur. */
@@ -345,6 +346,21 @@ h3 {
 /* Darstellung beim Überfahren mit der Maus. */
 .notification:hover .notification-icon {
     fill:currentColor
+}
+
+/* Bei null dringenden Abgaben Klasse setzen und Titel sowie aria-label im HTML anpassen. */
+.notification--neutral {
+    color:#68737d
+}
+
+.notification--neutral span {
+    display:none
+}
+
+.notification:focus-visible {
+    outline:2px solid currentColor;
+    outline-offset:3px;
+    border-radius:50%
 }
 
 /* Roter Benachrichtigungszähler oben rechts an der Glocke. */
@@ -1106,7 +1122,7 @@ input[type=range] {
 
     /* Gruppiert Semesteranzeige und Benachrichtigung. */
     .top-actions {
-        display:none
+        display:flex
     }
 
 }
@@ -1845,6 +1861,15 @@ input[type=range] {
 
 .abgaben-details p {
     margin-top: 8px;
+}
+
+.abgabe-dringend {
+    color: #c94b4b;
+}
+
+.abgabe-dringend small {
+    display: block;
+    font-size: 0.85em;
 }
 
 .persoenliche-tabelle {
