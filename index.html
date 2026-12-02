@@ -2,14 +2,14 @@
 <html lang="de">
 
 <head>
-  <meta charset="utf-8" />
-  <meta content="width=device-width,initial-scale=1" name="viewport" />
-  <meta content="NOODLE – übersichtliche Lernplattform für Studierende" name="description" />
+  <meta charset="utf-8">
+  <meta content="width=device-width,initial-scale=1" name="viewport">
+  <meta content="NOODLE – übersichtliche Lernplattform für Studierende" name="description">
   <title>
     NOODLE · DEIN STUDI CAMPUS
   </title>
-  <link href="css/style.css" rel="stylesheet" />
-  <link href="img/noodle_icon.png" rel="icon" type="image/png" />
+  <link href="css/style.css" rel="stylesheet">
+  <link href="img/noodle_icon.png" rel="icon" type="image/png">
 </head>
 
 <body>
@@ -17,7 +17,7 @@
     <!-- Navigationsleiste Links -->
     <aside class="sidebar">
       <a class="brand" href="index.html">
-        <img src="./img/noodle_logo_mit_icon.png" alt="noodle Logo" width="170" height="60" />
+        <img src="./img/noodle_logo_mit_icon.png" alt="noodle Logo" width="170" height="60">
       </a>
       <div class="brand-caption">
         ALLES AUF EINEN BLICK!
@@ -25,7 +25,7 @@
 
       <!-- Klickbare Seiten linke Navileiste -->
       <nav aria-label="Hauptnavigation">
-        <a class="navlink active" href="index.html">
+        <a class="navlink active" href="index.html" aria-current="page">
           <span class="navicon" aria-hidden="true">▦</span>
           <span>Dashboard</span>
         </a>
@@ -80,15 +80,15 @@
       <header class="topbar">
         <div class="search-area">
           <label class="sr-only" for="global-search">Zentrale Suche</label>
-          <input aria-describedby="search-help" id="global-search"
-            placeholder="Suche nach Modulen, Dokumenten, Aufgaben …" type="search" />
+          <input id="global-search" placeholder="Suche nach Modulen, Dokumenten, Aufgaben …" type="search">
           <a class="search-link" href="pages/dokumente.html#suchhilfe">Suche &amp; Filter
             <span aria-hidden="true">↗</span>
           </a>
         </div>
         <div class="top-actions">
           <span class="term">Wintersemester 2026/27</span>
-          <a class="notification" href="pages/abgaben.html" title="Wichtige Abgaben" aria-label="Wichtige Abgaben, 2 Benachrichtigungen">
+          <a class="notification" href="pages/abgaben.html" title="Wichtige Abgaben"
+            aria-label="Wichtige Abgaben, 2 Benachrichtigungen">
             <svg class="notification-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
               <path d="M10 21h4" />
@@ -109,40 +109,40 @@
         </div>
 
         <!-- Sektionbox Studienfortschritt -->
-        <section class="hero">
-          <div class="hero-info">
-            <span class="hero-kicker">DEIN STUDIENFORTSCHRITT</span>
+        <section class="dashboard-studienfortschritt">
+          <div class="dashboard-studieninfo">
+            <span class="dashboard-fortschritt-titel">DEIN STUDIENFORTSCHRITT</span>
             <h2>Wirtschaftsinformatik</h2>
             <p>Kurs A 2026 · Kursleiter: Hr. Dr. Seitz</p>
-            <div class="hero-badges">
+            <div class="dashboard-semester">
               <span>Semester 1</span>
             </div>
           </div>
-          <div aria-label="48 von 210 ECTS erreicht" class="ects-ring" role="img" style="--progress:22.857%">
-            <div class="ring-inner">
+
+          <div class="dashboard-ects-ring" aria-label="48 von 210 ECTS erreicht" role="img" style="--progress:22.857%">
+            <div class="dashboard-ects-innen">
               <strong>48</strong>
               <span>von 210 ECTS</span>
             </div>
           </div>
-
-          <!-- Sektionbox Nächste Vorlesung, Notendurchschnitt -->
         </section>
+
+        <!-- Sektionbox Nächste Vorlesung, Notendurchschnitt -->
         <div class="grid two">
           <article class="card mint">
             <h2>Nächste Vorlesung</h2>
-            <h3>Grundlegende Konzepter der IT</h3>
+            <h3>Grundlegende Konzepte der IT</h3>
             <p>Prof. Frey</p>
-            <p>Montag · 08:45 Uhr<br />Online-Veranstaltung</p>
-            <a class="btn dark" href="pages/stundenplan.html">
-              Stundenplan öffnen →
-            </a>
+            <p>Montag · 08:45 Uhr<br>Online-Veranstaltung</p>
+
+            <a class="btn dark" href="pages/stundenplan.html">Stundenplan öffnen →</a>
           </article>
+
           <article class="card lavender">
             <h2>Aktueller Notenschnitt</h2>
-            <div class="stat-number">2,1</div>
-            <a class="btn dark" href="pages/noten.html">
-              Alle Noten ansehen →
-            </a>
+            <div class="dashboard-notenschnitt">2,1</div>
+
+            <a class="btn dark" href="pages/noten.html">Alle Noten ansehen →</a>
           </article>
         </div>
 
@@ -150,115 +150,95 @@
         <div class="grid two">
           <article class="card">
             <h2>Wichtige Abgaben</h2>
-            <!-- Ungeordnete Liste Abgaben -->
-            <ul class="clean-list">
+
+            <ul class="dashboard-abgabenliste">
               <li>
-                <span class="dot red"></span>
+                <span class="dashboard-statuspunkt dashboard-status-rot"></span>
                 <div>
                   <strong>Präsentation Wirtschaftsinformatik</strong>
-                  <small>12.11. · noch offen</small>
+                  <small>10.11.2026 · noch offen</small>
                 </div>
               </li>
 
               <li>
-                <span class="dot red"></span>
+                <span class="dashboard-statuspunkt dashboard-status-rot"></span>
                 <div>
                   <strong>Präsentationstechniken</strong>
-                  <small>18.11. · in Bearbeitung</small>
+                  <small>18.11.2026 · in Bearbeitung</small>
                 </div>
               </li>
 
               <li>
-                <span class="dot amber">
-                </span>
+                <span class="dashboard-statuspunkt dashboard-status-orange"></span>
                 <div>
                   <strong>Projektentwurf</strong>
-                  <small>25.11. · geplant</small>
+                  <small>03.12.2026 · geplant</small>
                 </div>
               </li>
             </ul>
+
             <a class="btn dark" href="pages/abgaben.html">Alle Abgaben →</a>
           </article>
 
+          <!-- Anstehende Klausuren -->
           <article class="card peach">
             <h2>Anstehende Klausuren</h2>
             <p>
               <strong>Einführung BWL</strong>
-              <br />
+              <br>
               18.12.2026 · Raum C105
             </p>
-            <div class="progressline">
-              <div class="progresslabel">
+
+            <div class="dashboard-lernfortschritt">
+              <div class="dashboard-fortschritt-beschriftung">
                 <span>Lernfortschritt</span>
                 <strong>35%</strong>
               </div>
-              <div class="track">
-                <div class="fill" style="width:35%">
+
+              <div class="dashboard-fortschritt-balken">
+                <div class="dashboard-fortschritt-fuellung" style="width:35%">
                 </div>
               </div>
             </div>
+
             <p>
               <strong>Mathematik I</strong>
-              <br />
+              <br>
               15.01.2027 · Raum A201
             </p>
-            <div class="progressline">
-              <div class="progresslabel">
+
+            <div class="dashboard-lernfortschritt">
+              <div class="dashboard-fortschritt-beschriftung">
                 <span>Lernfortschritt</span>
                 <strong>15%</strong>
               </div>
-              <div class="track">
-                <div class="fill" style="width:15%">
+
+              <div class="dashboard-fortschritt-balken">
+                <div class="dashboard-fortschritt-fuellung" style="width:15%">
                 </div>
               </div>
             </div>
+
             <a class="btn dark" href="pages/klausuren.html">Prüfungsübersicht →</a>
           </article>
         </div>
 
-        <!-- LINKE BOX: To Do-Liste -->
-        <div class="grid two">
-          <article class="card pale">
-            <h2>Meine To Do-Liste</h2>
+        <!-- Module über die gesamte Breite -->
+        <article class="card">
+          <h2>Meine Module</h2>
+          <p>6 Module in deinem aktuellen Semester.</p>
 
-            <ul class="clean-list">
-              <li>
-                <span class="dot black"></span>
-                <div>
-                  <strong>BWL Zusammenfassung schreiben</strong>
-                </div>
-              </li>
-              <li>
-                <span class="dot black"></span>
-                <div>
-                  <strong>Mathe üben</strong>
-                </div>
-              </li>
-            </ul>
-            <a class="btn dark" href="pages/dokumente.html">
-              Dokumentenzentrale →
-            </a>
-          </article>
+          <div class="dashboard-module-grid">
+            <span>Grundlagen der Informatik</span>
+            <span>Einführung BWL</span>
+            <span>Mathematik I</span>
+            <span>Programmierung</span>
+            <span>Präsentationstechniken</span>
+            <span>Wirtschaftsinformatik</span>
+          </div>
 
-          <!-- RECHTE BOX: Module -->
-          <article class="card">
-            <h2>Meine Module</h2>
-            <p>6 Module in deinem aktuellen Semester.</p>
-
-            <div class="chipset">
-              <span>Grundlagen der Informatik</span>
-              <span>Einführung BWL</span>
-              <span>Mathematik I</span>
-              <span>Programmierung</span>
-              <span>Präsentationstechniken</span>
-              <span>Wirtschaftsinformatik</span>
-            </div>
-
-            <a class="btn dark" href="pages/module.html">
-              Module entdecken →
-            </a>
-          </article>
-        </div>
+          <a class="btn dark" href="pages/module.html">Module entdecken →</a>
+        </article>
 
         <!-- Footer -->
         <footer class="footer">
