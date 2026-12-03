@@ -191,16 +191,7 @@
   <p>W4WI_103 · 5 ECTS</p>
   <p>Algorithmen und objektorientierte Programmierung</p>
 
-  <details class="modul-details">
-    <summary>Modulinhalte anzeigen</summary>
-    <ul>
-      <li>Algorithmen</li>
-      <li>Variablen und Datentypen</li>
-      <li>Kontrollstrukturen</li>
-      <li>Methoden und Rekursion</li>
-      <li>Objektorientierte Programmierung</li>
-    </ul>
-  </details>
+
 
   <a class="btn dark" href="dokumente.html">Materialien →</a>
 </article>
@@ -447,18 +438,89 @@
   Variable Module sind abhängig vom Angebot der Hochschule.
   Nicht alle Module sind frei kombinierbar.
 </p>
-     <article class="card mint">
-      <h2>
-       Keine Einschreibeschlüssel mehr
-      </h2>
-      <p>
-       In der geplanten NOODLE-Plattform werden die Module durch die Hochschule dem Nutzerkonto zugewiesen. Diese statische Demo zeigt, wie sich das für Studierende anfühlen würde.
-      </p>
-     </article>
-     <footer class="footer">
-      NOODLE · HTML/CSS-Demoprojekt · Alle Namen, Daten und Statuswerte sind Beispiele. Keine echte Anmeldung, Speicherung oder Dateiübertragung.
-      <a href="impressum.html" class="footer-link">Impressum</a>
-     </footer>
+    <!-- Modulnotizen -->
+<article class="card pale">
+  <h2>Meine Modulnotizen</h2>
+  <p>Halte wichtige Informationen zu deinen Modulen fest.</p>
+
+  <form class="demo-form">
+
+    <label for="notiz-modul">Modul auswählen</label>
+
+    <select id="notiz-modul" name="modul">
+      <option value="">Bitte Modul auswählen</option>
+
+      <optgroup label="1. Studienjahr">
+        <option>Grundlegende Methoden der Wirtschaftsinformatik</option>
+        <option>Grundlegende Konzepte der IT</option>
+        <option>Grundlagen der Programmierung</option>
+        <option>Fortgeschrittene Programmierkonzepte, Algorithmen und Datenstrukturen</option>
+        <option>Grundlagen der Betriebswirtschaftslehre</option>
+        <option>Grundlagen Rechnungswesen</option>
+        <option>Recht</option>
+        <option>Mathematik I</option>
+        <option>Mathematik II</option>
+        <option>Schlüsselqualifikationen</option>
+        <option>Praxismodul I</option>
+      </optgroup>
+
+      <optgroup label="2. Studienjahr">
+        <option>Geschäftsprozessmodellierung und -management</option>
+        <option>Projektmanagement</option>
+        <option>Datenbanken</option>
+        <option>Entwicklung verteilter Systeme</option>
+        <option>Investitionsrechnung und Bilanzierung</option>
+        <option>Angewandte akademische und betriebliche Kompetenzen</option>
+        <option>Grundlagen des Business Engineering</option>
+        <option>IT-Sicherheit im Business Engineering</option>
+        <option>Praxismodul II</option>
+        <option>Erweiterte Datenbankkonzepte</option>
+        <option>ERP-Systeme</option>
+      </optgroup>
+
+      <optgroup label="3. Studienjahr">
+        <option>Integrationsseminar in Wirtschaftsinformatik</option>
+        <option>Projekt</option>
+        <option>Volkswirtschaftslehre</option>
+        <option>Management</option>
+        <option>Aktuelle Themen der Wirtschaftsinformatik</option>
+        <option>Aktuelle Themen der Wirtschaftsinformatik für Fortgeschrittene</option>
+        <option>IT-Management im Business Engineering</option>
+        <option>Ausgewählte Aspekte des Business Engineering</option>
+        <option>Praxismodul III</option>
+        <option>Bachelorarbeit</option>
+        <option>Neue Konzepte</option>
+        <option>Forschungs- und Praxismethoden</option>
+      </optgroup>
+    </select>
+
+    <label for="modul-notiz">Deine Notiz</label>
+
+    <textarea
+      id="modul-notiz"
+      name="notiz"
+      rows="5"
+      placeholder="Wichtige Themen, Aufgaben oder Erinnerungen ..."
+    ></textarea>
+
+    <button class="btn dark" type="reset">
+      Eingaben zurücksetzen
+    </button>
+
+    <p class="demo-note">
+      Die eingegebenen Notizen werden nicht gespeichert.
+    </p>
+
+  </form>
+</article>
+   <!-- Footer -->
+<footer class="footer">
+  <span>
+    NOODLE · HTML/CSS Studentenprojekt der DHBW Heidenheim ·
+    Keine echte Anmeldung, Speicherung oder Dateiübertragung.
+  </span>
+  <a href="impressum.html" class="footer-link">Impressum</a>
+</footer>
     </main>
    </div>
   </div>

@@ -2991,23 +2991,65 @@ input[type=range] {
     margin-top: auto;
 }
 
-.modul-details {
-    font-size: 14px;
+
+
+#notiz-modul,
+#modul-notiz {
+    width: 100%;
+    min-width: 0;
     margin-bottom: 20px;
+    padding: 12px;
+    border: 1px solid #dce2e7;
+    border-radius: 9px;
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
 }
 
-.modul-details summary {
-    cursor: pointer;
-    font-weight: 600;
+#modul-notiz {
+    resize: vertical;
 }
 
-.modul-details ul {
-    padding-left: 20px;
-    margin-top: 10px;
+#notiz-modul:focus-visible,
+#modul-notiz:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
 }
 
-.modul-details li {
-    margin-bottom: 5px;
+.module-karten .card {
+    min-width: 0;
+}
+
+.studienjahr > summary {
+    overflow-wrap: anywhere;
+}
+
+#notiz-modul,
+#modul-notiz {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 420px) {
+    .module-karten h3 {
+        font-size: 17px;
+    }
+
+    .studienjahr > summary {
+        padding: 16px;
+    }
+
+    .studienjahr > summary h2 {
+        font-size: 18px;
+    }
+
+    .studienjahr > summary span {
+        font-size: 13px;
+    }
+
+    .module-anzahl strong {
+        font-size: 48px;
+    }
 }
 /* Dokumentenseite */
 .dok-overview {
