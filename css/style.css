@@ -94,7 +94,8 @@ h3 {
     flex-direction:column;
     position:sticky;
     top:0;
-    height:100vh
+    height:100vh;
+    overflow-y:auto
 }
 
 /* Logo-Bereich und dessen Abstand. */
@@ -1015,6 +1016,7 @@ input[type=range] {
         position:relative;
         width:100%;
         height:auto;
+        max-height:100vh;
         padding:15px
     }
 
