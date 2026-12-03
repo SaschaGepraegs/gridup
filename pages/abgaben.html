@@ -204,7 +204,7 @@
            <small>Überfällig</small>
           </td>
           <td>
-           Dr. Zwicker
+           Doz. Zwicker
           </td>
           <td>
            <span class="pill peach abgaben-status">
@@ -224,7 +224,7 @@
            <small>In 2 Tagen</small>
           </td>
           <td>
-           Prof. Maier
+           Doz. Keppler
           </td>
           <td>
            <span class="pill lavender abgaben-status">
@@ -262,7 +262,7 @@
            27.11.2026
           </td>
           <td>
-           Prof. Fischer
+           Doz. Blodig
           </td>
           <td>
            <span class="pill mint abgaben-status">
@@ -273,6 +273,31 @@
         </tbody>
        </table>
       </div>
+     </article>
+     <!-- Einreichung offizieller Aufgaben -->
+     <article class="card">
+      <h2>Aufgabe einreichen</h2>
+      <p>* Pflichtfelder</p>
+      <form action="#einreichung-hinweis" method="get" class="demo-form">
+       <label>Offizielle Aufgabe auswählen *
+        <select required>
+         <option value="">Bitte Aufgabe auswählen</option>
+         <option>Präsentation Wirtschaftsinformatik</option>
+         <option>Präsentationstechniken</option>
+         <option>Projektentwurf</option>
+         <option>Übungsblatt Investitionsrechnung</option>
+        </select>
+       </label>
+       <label>Datei auswählen *
+        <input type="file" required accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.png,.jpg,.jpeg,.zip" aria-describedby="abgabe-formate">
+       </label>
+       <p id="abgabe-formate" class="muted">Erlaubte Dateiformate: PDF, Word, PowerPoint, Excel, Bilder (PNG, JPG, JPEG) und ZIP.</p>
+       <label>Anmerkung (optional)
+        <textarea rows="4" placeholder="Weitere Informationen zur Abgabe …"></textarea>
+       </label>
+       <button class="btn dark" type="submit">Aufgabe einreichen</button>
+      </form>
+      <p class="demo-note" id="einreichung-hinweis">Die Dateiauswahl dient der Veranschaulichung. Es werden keine Dateien übertragen oder gespeichert.</p>
      </article>
      <!-- Persönliche Aufgaben -->
      <article class="card">
@@ -346,24 +371,47 @@
          <label>
           Modul
           <select>
-           <option>
-            Grundlagen der Informatik
-           </option>
-           <option>
-            Einführung BWL
-           </option>
-           <option>
-            Mathematik I
-           </option>
-           <option>
-            Programmierung
-           </option>
-           <option>
-            Präsentationstechniken
-           </option>
-           <option>
-            Wirtschaftsinformatik
-           </option>
+           <option value="">Bitte Modul auswählen</option>
+           <optgroup label="1. Studienjahr">
+            <option>Grundlegende Methoden der Wirtschaftsinformatik</option>
+            <option>Grundlegende Konzepte der IT</option>
+            <option>Grundlagen der Programmierung</option>
+            <option>Fortgeschrittene Programmierkonzepte, Algorithmen und Datenstrukturen</option>
+            <option>Grundlagen der Betriebswirtschaftslehre</option>
+            <option>Grundlagen Rechnungswesen</option>
+            <option>Recht</option>
+            <option>Mathematik I</option>
+            <option>Mathematik II</option>
+            <option>Schlüsselqualifikationen</option>
+            <option>Praxismodul I</option>
+           </optgroup>
+           <optgroup label="2. Studienjahr">
+            <option>Geschäftsprozessmodellierung und -management</option>
+            <option>Projektmanagement</option>
+            <option>Datenbanken</option>
+            <option>Entwicklung verteilter Systeme</option>
+            <option>Investitionsrechnung und Bilanzierung</option>
+            <option>Angewandte akademische und betriebliche Kompetenzen</option>
+            <option>Grundlagen des Business Engineering</option>
+            <option>IT-Sicherheit im Business Engineering</option>
+            <option>Praxismodul II</option>
+            <option>Erweiterte Datenbankkonzepte</option>
+            <option>ERP-Systeme</option>
+           </optgroup>
+           <optgroup label="3. Studienjahr">
+            <option>Integrationsseminar in Wirtschaftsinformatik</option>
+            <option>Projekt</option>
+            <option>Volkswirtschaftslehre</option>
+            <option>Management</option>
+            <option>Aktuelle Themen der Wirtschaftsinformatik</option>
+            <option>Aktuelle Themen der Wirtschaftsinformatik für Fortgeschrittene</option>
+            <option>IT-Management im Business Engineering</option>
+            <option>Ausgewählte Aspekte des Business Engineering</option>
+            <option>Praxismodul III</option>
+            <option>Bachelorarbeit</option>
+            <option>Neue Konzepte</option>
+            <option>Forschungs- und Praxismethoden</option>
+           </optgroup>
           </select>
          </label>
          <label>
