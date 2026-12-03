@@ -145,13 +145,15 @@ Ein verständlicher, responsiver Frontend-Prototyp für Studierende, umgesetzt a
 
 \- Kurse: Kurzbeschreibung, Lehrperson, Raum, Sprechzeit und anklickbare Beispiel-E-Mail.
 
+\- Dokumente: Kurszentrierte Übersicht der Lehrveranstaltungen. Durch Aufklappen eines Kurses werden Unterordner wie Skripte, Übungsblätter, Prüfungsvorbereitung oder Vorlagen sichtbar. Die Unterordner zeigen anschließend die jeweiligen Beispieldateien mit Dateityp, Aktualisierungsdatum und Dateigröße.
+
 \- Krankmeldung: HTML-Formular mit Pflichtfeldern, Datumsauswahl und Demoseite. Keine Übermittlung, Speicherung oder Prüfung.
 
 
 
 \## 4. Projektdateien
 
-`index.html` Startseite; `stundenplan.html` Stundenplan; `abgaben.html` Kalender; `noten.html` Noten; `kurse.html` Kontakte; `krankmeldung.html` Formular; `bestaetigung.html` lokale Demonstrationsseite; `style.css` gemeinsames Design.
+`index.html` Startseite; `stundenplan.html` Stundenplan; `abgaben.html` Kalender; `noten.html` Noten; `module.html` Kursübersicht; `dokumente.html` kurs- und ordnerbasierte Dokumentenübersicht; `krankmeldung.html` Formular; `bestaetigung.html` lokale Demonstrationsseite; `style.css` gemeinsames Design.
 
 
 
@@ -162,6 +164,8 @@ HTML beschreibt den Inhalt: `header` für den Kopfbereich, `nav` für die Naviga
 
 
 CSS gestaltet die Elemente. `:root` enthält wiederverwendbare Farben. `.layout` erzeugt das zweispaltige Grundgerüst aus Seitenleiste und Inhalt. `.grid` ist ein Raster mit zwölf Spalten. `.wide`, `.small`, `.half` und `.full` legen fest, wie viel Platz eine Kachel einnimmt. `.card` bestimmt Rundungen, Abstand, Rand und Schatten. `.mint`, `.lilac`, `.cream` und `.pink` färben einzelne Kacheln. `@media` passt die Anordnung an schmalere Bildschirme an. `:hover` verändert die Farbe beim Überfahren mit der Maus.
+
+Für die Dokumentenseite werden native HTML-Elemente `details` und `summary` verwendet. Dadurch lassen sich Kurse, Unterordner und Dokumentinformationen ausschließlich mit HTML und CSS öffnen und schließen. Es werden keine JavaScript-Funktionen, externen Bibliotheken oder Upload-Schnittstellen eingesetzt. Die Kursnamen und Dozenten auf der Dokumentenseite orientieren sich an den Beispieldaten des Stundenplans, darunter Doz. Frey, Doz. Blodig, Doz. Schwenker, Doz. Keppler und Doz. Zwicker.
 
 
 
@@ -277,7 +281,7 @@ Die Pakete sind eine Produktidee, keine derzeit lieferbaren SaaS-Leistungen. Pre
 
 \## 15. Messbare Erfolgskriterien
 
-Mit 5–10 Testpersonen typische Aufgaben durchführen lassen: „Finde den Raum der nächsten Vorlesung“, „Finde die nächste Abgabefrist“, „Finde die E-Mail einer Lehrperson“. Erfolgsquote, benötigte Zeit, Fehlklicks und Zufriedenheit dokumentieren. Für einen überzeugenden Pitch die neue Oberfläche mit dem bisherigen Portal vergleichen, ohne ungetestete Verbesserungswerte zu behaupten.
+Mit 5–10 Testpersonen typische Aufgaben durchführen lassen: „Finde den Raum der nächsten Vorlesung“, „Finde die nächste Abgabefrist“, „Finde die E-Mail einer Lehrperson“ und „Öffne das Skript für Grundlagen der Informatik über die Kursübersicht“. Erfolgsquote, benötigte Zeit, Fehlklicks und Zufriedenheit dokumentieren. Für einen überzeugenden Pitch die neue Oberfläche mit dem bisherigen Portal vergleichen, ohne ungetestete Verbesserungswerte zu behaupten.
 
 
 
