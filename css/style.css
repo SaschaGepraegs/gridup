@@ -94,7 +94,8 @@ h3 {
     flex-direction:column;
     position:sticky;
     top:0;
-    height:100vh
+    height:100vh;
+    overflow-y:auto
 }
 
 /* Logo-Bereich und dessen Abstand. */
@@ -950,6 +951,13 @@ input[type=range] {
     gap:20px;
 }
 
+/* Roter, fettgedruckter Hinweis zum Studentenprojekt */
+.footer span {
+    color: #c62828;
+    font-weight: 700;
+    font-size: 13px;
+}
+
 /* Link in der Fußzeile. */
 .footer-link {
     color:#6b7482;
@@ -1008,6 +1016,7 @@ input[type=range] {
         position:relative;
         width:100%;
         height:auto;
+        max-height:100vh;
         padding:15px
     }
 
@@ -1309,7 +1318,7 @@ input[type=range] {
 
 /* Abstände um den Lernfortschrittsbereich einer Klausur. */
 .dashboard-lernfortschritt {
-    margin:14px 0 19px
+    margin:0px 0 28px;
 }
 
 /* Flexbox verteilt den Text Lernfortschritt links und den Prozentwert rechts. */
@@ -2888,9 +2897,9 @@ input[type=range] {
 .project-notice {
     margin-top: 20px;
     padding: 18px 20px;
-    background: #f7f9fa;
-    border: 1px solid var(--line);
-    border-left: 3px solid #b8c5c8;
+    background: #ffdddd;
+    border: 1px solid #e89a9a;
+    border-left: 5px solid #c62828;
     border-radius: 10px;
 }
 
