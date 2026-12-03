@@ -1971,9 +1971,52 @@ input[type=range] {
     margin-top: 10px;
 }
    
+.noten-tabelle .pill.offen {
+    background: #fff1e8;
+    color: #854d0e;
+}
 
 
+.noten-tabelle > p {
+    margin-bottom: 15px;
+}
 
+.noten-tabelle .tablewrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.noten-tabelle table {
+    min-width: 650px;
+}
+
+.noten-tabelle td:nth-child(2) {
+    min-width: 180px;
+    overflow-wrap: anywhere;
+}
+
+.noten-tabelle .pill {
+    white-space: nowrap;
+}
+
+#neue-note select,
+#neue-note input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 420px) {
+    .noten-tabelle th,
+    .noten-tabelle td {
+        padding: 10px 8px;
+    }
+
+    .noten-tabelle table {
+        font-size: 12px;
+    }
+}
 
 /* KLAUSUREN – Ansichten und Navigation */
 
