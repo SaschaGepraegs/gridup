@@ -2237,19 +2237,57 @@ input[type=range] {
 
 
 /* KRANKMELDESEITE */
+/* Dunkle Kennzahlen mit farbigen Statuspunkten und Akzentlinien. */
 .krank-uebersicht .card {
-    padding: 8px 16px;
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+    padding: 14px 16px 10px;
+    box-shadow: none;
+}
+
+.krank-uebersicht .peach {
+    --status-akzent: #edcbab;
+}
+
+.krank-uebersicht .lavender {
+    --status-akzent: #d4c7ea;
+}
+
+.krank-uebersicht .mint {
+    --status-akzent: #8fcbbd;
 }
 
 .krank-uebersicht h2 {
-    margin-bottom: 0;
+    color: var(--white);
+    margin-bottom: 8px;
+}
+
+.krank-uebersicht h2::before {
+    content: "";
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 8px;
+    vertical-align: middle;
+    border-radius: 50%;
+    background: var(--status-akzent);
 }
 
 .krank-uebersicht .krank-anzahl {
     font-size: 26px;
     line-height: 1.15;
     font-weight: 700;
-    color: var(--ink);
+    color: var(--white);
+}
+
+.krank-uebersicht .card::after {
+    content: "";
+    display: block;
+    height: 6px;
+    margin-top: 8px;
+    border-radius: 999px;
+    background: var(--status-akzent);
 }
 
 .krank-bereich {
