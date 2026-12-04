@@ -137,6 +137,21 @@ h3 {
     font-weight:600
 }
 
+/* Trennt den Hochschulbereich von den Studierendenfunktionen. */
+.navlink[href$="tarife.html"] {
+    position:relative
+}
+
+.navlink[href$="tarife.html"]::before {
+    content:"";
+    position:absolute;
+    top:-3.5px;
+    left:0;
+    right:0;
+    height:1px;
+    background:var(--line)
+}
+
 /* Darstellung beim Überfahren mit der Maus. */
 .navlink:hover {
     background:#f1f7f6
@@ -1033,6 +1048,15 @@ input[type=range] {
         white-space:nowrap;
         font-size:12px;
         padding:9px 11px
+    }
+
+    .navlink[href$="tarife.html"]::before {
+        top:25%;
+        right:auto;
+        bottom:25%;
+        left:-3.5px;
+        width:1px;
+        height:auto
     }
 
     /* Benutzerinformationen am unteren Ende der Navigation; margin-top: auto schiebt sie nach unten. */
