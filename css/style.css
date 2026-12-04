@@ -2520,6 +2520,11 @@ input[type=range] {
     min-width: 620px;
 }
 
+/* Verankert Screenreader-Texte in den Zellen statt außerhalb der Tabelle. */
+.tarif-tabelle td {
+    position:relative;
+}
+
 .tarif-tabelle td,
 .tarif-tabelle thead th:not(:first-child) {
     text-align: center;
