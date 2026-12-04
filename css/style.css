@@ -1848,19 +1848,57 @@ input[type=range] {
 
 /* ABGABENSEITE */
 
+/* Dunkle Kennzahlen mit farbigen Statuspunkten und Akzentlinien. */
 .abgaben-uebersicht .card {
-    padding: 8px 16px;
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+    padding: 14px 16px 10px;
+    box-shadow: none;
+}
+
+.abgaben-uebersicht .peach {
+    --status-akzent: #edcbab;
+}
+
+.abgaben-uebersicht .lavender {
+    --status-akzent: #d4c7ea;
+}
+
+.abgaben-uebersicht .mint {
+    --status-akzent: #8fcbbd;
 }
 
 .abgaben-uebersicht h2 {
-    margin-bottom: 0;
+    color: var(--white);
+    margin-bottom: 8px;
+}
+
+.abgaben-uebersicht h2::before {
+    content: "";
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 8px;
+    vertical-align: middle;
+    border-radius: 50%;
+    background: var(--status-akzent);
 }
 
 .abgaben-uebersicht .abgaben-anzahl {
     font-size: 26px;
     line-height: 1.15;
     font-weight: 700;
-    color: var(--ink);
+    color: var(--white);
+}
+
+.abgaben-uebersicht .card::after {
+    content: "";
+    display: block;
+    height: 6px;
+    margin-top: 8px;
+    border-radius: 999px;
+    background: var(--status-akzent);
 }
 
 .abgaben-details summary {
@@ -3575,3 +3613,20 @@ input[type=range] {
     }
 }
 
+
+
+/* Aufklappbarer Bereich für die Einreichung offizieller Aufgaben. */
+.abgaben-einreichung {
+    display: block;
+}
+.abgaben-einreichung > summary {
+    cursor: pointer;
+    color: var(--ink);
+}
+.abgaben-einreichung > summary h2 {
+    display: inline;
+    margin: 0;
+}
+.abgaben-einreichung[open] > summary {
+    margin-bottom: 14px;
+}
