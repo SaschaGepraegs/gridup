@@ -2027,34 +2027,6 @@ input[type=range] {
     }
 }
 
-/* KLAUSUREN – Ansichten und Navigation */
-
-.k-ansicht {
-    display: none;
-}
-
-.k-ansicht:target {
-    display: block;
-}
-
-.klausur-inhalt:has(.k-ansicht:target) .k-start {
-    display: none;
-}
-
-.k-ansicht, .k-start {
-    scroll-margin-top: 100px;
-}
-
-.k-zurueck {
-    display: inline-block;
-    color: #147b70;
-    font-weight: 600;
-    margin-bottom: 16px;
-}
-
-.k-zurueck:hover {
-    text-decoration: underline;
-}
 
 /* Statistik und Klausurenübersicht */
 
@@ -2088,6 +2060,8 @@ input[type=range] {
 
 .k-start .k-stat {
     flex-basis: 210px;
+    background: var(--navy); 
+    color: var(--white); 
 }
 
 .k-klausur {
@@ -2103,8 +2077,8 @@ input[type=range] {
 }
 
 .k-naechste {
-    background: #fff4ef;
-    border-color: #efc3b4;
+    background: #ffe4e4;
+    border-color: #b42323;
 }
 
 .k-termin {
@@ -2190,7 +2164,7 @@ input[type=range] {
 }
 
 .k-naechste .k-ring span {
-    background: #fff4ef;
+    background: #ffe4e4;
 }
 
 .k-knopf {
@@ -2203,8 +2177,8 @@ input[type=range] {
     flex: 0 1 175px;
 }
 
-.k-knopf:hover {
-    background: var(--teal);
+.k-knopf[aria-disabled="true"] {
+    cursor: default;
 }
 
 .k-hinweis {
@@ -2222,193 +2196,8 @@ input[type=range] {
     background: #edf0f4;
 }
 
-/* Themenübersicht und Fortschrittsbalken */
 
-.k-fortschritt {
-    margin: 0 0 26px;
-}
 
-.k-balkenzeile {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-.k-balkenzeile .track {
-    flex: 1;
-    height: 15px;
-}
-
-.k-balkenzeile strong {
-    font-size: 22px;
-}
-
-.k-abschnittstitel {
-    font-size: clamp(19px, 2.2vw, 26px);
-    margin-bottom: 16px;
-}
-
-.k-thema {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 16px;
-    padding: 14px 18px;
-    border: 1px solid var(--line);
-    background: var(--white);
-    border-radius: 12px;
-    margin-bottom: 10px;
-}
-
-.k-thema-text {
-    flex: 1 1 220px;
-    min-width: 0;
-}
-
-.k-thema-titel {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 4px 12px;
-    margin-bottom: 8px;
-}
-
-.k-thema-titel h3 {
-    margin: 0;
-    overflow-wrap: anywhere;
-}
-
-.k-thema .track {
-    height: 11px;
-}
-
-.k-thema .k-knopf {
-    font-weight: 700;
-    flex-basis: 140px;
-}
-
-/* Lernkarte – Frage und Antwort */
-
-.k-lernkarte {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 230px;
-    gap: 24px;
-    background: var(--navy);
-    color: var(--white);
-    border-radius: 15px;
-    padding: 24px;
-    cursor: pointer;
-}
-
-.k-kartenkopf {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 14px;
-}
-
-.k-kartenkopf .k-vorderseite,
-.k-kartenkopf .k-rueckseite {
-    color: var(--teal);
-    font-weight: 700;
-}
-
-.k-kartentext {
-    text-align: center;
-    font-size: clamp(20px, 2.6vw, 30px);
-    font-weight: 700;
-    overflow-wrap: anywhere;
-}
-
-.k-kartenhinweis {
-    text-align: center;
-    font-size: 14px;
-}
-
-.k-rueckseite {
-    display: none;
-}
-
-.k-karte-schalter:checked + .k-lernkarte .k-vorderseite {
-    display: none;
-}
-
-.k-karte-schalter:checked + .k-lernkarte .k-rueckseite {
-    display: block;
-}
-
-.k-karte-schalter:focus-visible + .k-lernkarte {
-    outline: 3px solid var(--teal);
-    outline-offset: 3px;
-}
-
-/* Lernkarten-Bedienelemente – nur Darstellung */
-
-.k-bewertung {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    margin-top: 18px;
-}
-
-.k-bewertung button {
-    flex: 1 1 120px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 14px;
-    font-size: 18px;
-    font-weight: 700;
-}
-
-.k-ueben {
-    background: #edf0f4;
-}
-
-.k-gewusst {
-    background: var(--mint);
-}
-
-.k-blaettern {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 14px;
-    margin: 16px 0;
-    font-size: 14px;
-}
-
-.k-blaettern button {
-    width: 44px;
-    height: 40px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: #edf0f4;
-    font-size: 25px;
-    line-height: 1;
-}
-
-.k-erstellen {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #88939e;
-    border-radius: 12px;
-    background: #e6e9ed;
-    font-weight: 400;
-}
-
-.klausur-inhalt button:disabled {
-    color: var(--ink);
-    opacity: 1;
-    cursor: default;
-}
 /* KRANKMELDESEITE */
 .krank-uebersicht .card {
     padding: 8px 16px;
