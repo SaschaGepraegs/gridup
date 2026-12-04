@@ -2639,6 +2639,10 @@ input[type=range] {
     padding: 16px;
 }
 
+.tarif-vorteil.mint { background-color: #ddf6ef; }
+.tarif-vorteil.lavender { background-color: #f1edf9; }
+.tarif-vorteil.peach { background-color: #fff1e8; }
+
 .tarif-kosten tbody th {
     background: white;
     color: var(--ink);
