@@ -2409,10 +2409,56 @@ input[type=range] {
     padding: 10px 16px;
     border-radius: 12px;
     min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    background: var(--navy);
+    color: var(--white);
 }
 
 .tarif-kopf h2 {
     margin-bottom: 6px;
+    color: var(--white);
+}
+
+.tarif-karten .tarif-kopf p {
+    color: var(--white);
+    margin-bottom: 8px;
+}
+
+.tarif-kopf.peach,
+.tarif-tabelle thead .peach {
+    --tarif-akzent: #edcbab;
+}
+
+.tarif-kopf.lavender,
+.tarif-tabelle thead .lavender {
+    --tarif-akzent: #d4c7ea;
+}
+
+.tarif-kopf.mint,
+.tarif-tabelle thead .mint {
+    --tarif-akzent: #8fcbbd;
+}
+
+.tarif-kopf h2::before {
+    content: "";
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 8px;
+    vertical-align: middle;
+    border-radius: 50%;
+    background: var(--tarif-akzent);
+}
+
+.tarif-kopf::after {
+    content: "";
+    display: block;
+    flex-shrink: 0;
+    height: 6px;
+    margin-top: auto;
+    border-radius: 999px;
+    background: var(--tarif-akzent);
 }
 
 .tarif-karten .tarif-preis {
@@ -2468,9 +2514,11 @@ input[type=range] {
     color: var(--ink);
 }
 
-.tarif-tabelle .peach { background: #fff1e8; }
-.tarif-tabelle .lavender { background: #f1edf9; }
-.tarif-tabelle .mint { background: #ddf6ef; }
+.tarif-tabelle thead th:not(:first-child) {
+    background: var(--navy);
+    color: var(--white);
+    box-shadow: inset 0 -6px 0 var(--tarif-akzent);
+}
 
 .tarif-haken {
     font-size: 18px;
