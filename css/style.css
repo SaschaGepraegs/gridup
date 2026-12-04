@@ -2422,17 +2422,12 @@ input[type=range] {
 }
 
 .tarif-vorteil {
-    background: var(--navy);
-    color: var(--white);
+    background: #f7f9fa;
     border: 1px solid var(--line);
     border-radius: 12px;
     padding: 16px;
 }
 
-
-.tarif-vorteil h3, .tarif-vorteil p {
-    color: var(--white);
-}
 
 .tarif-kosten tbody th {
     background: white;
