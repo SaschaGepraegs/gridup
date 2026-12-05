@@ -3326,7 +3326,6 @@ input[type=range] {
 }
 
 .module-karten .card {
-    background: #ddf6ef;
     min-width: 0;
 }
 
@@ -4059,4 +4058,48 @@ input[type=range] {
 }
 .abgaben-einreichung[open] > summary {
     margin-bottom: 14px;
+}
+
+
+/* NOTENSEITE */
+/* Dunkle Kennzahlenkarten wie bei den Abgaben; nur "Bestandene Module" erhält einen Farbakzent. */
+.noten-uebersicht .card {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+    box-shadow: none;
+}
+
+.noten-uebersicht h2 {
+    color: var(--white);
+}
+
+.noten-uebersicht .stat-number,
+.noten-uebersicht .stat-unit,
+.noten-uebersicht .card p {
+    color: var(--white);
+}
+
+.noten-uebersicht .mint {
+    --status-akzent: #8fcbbd;
+}
+
+.noten-uebersicht .mint h2::before {
+    content: "";
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 8px;
+    vertical-align: middle;
+    border-radius: 50%;
+    background: var(--status-akzent);
+}
+
+.noten-uebersicht .mint::after {
+    content: "";
+    display: block;
+    height: 6px;
+    margin-top: 8px;
+    border-radius: 999px;
+    background: var(--status-akzent);
 }
