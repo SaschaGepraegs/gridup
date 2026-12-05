@@ -1,0 +1,3 @@
+- uses: be-lenka/be-a11y@v3
+  with:
+    target: ./index.html
