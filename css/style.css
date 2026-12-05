@@ -2599,6 +2599,286 @@ input[type=range] {
     padding: 16px;
 }
 
+/* CSS-only theme toggle, available on every page. */
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.theme-toggle-track {
+    display: inline-flex;
+    align-items: center;
+    width: 36px;
+    height: 20px;
+    padding: 3px;
+    border-radius: 999px;
+    background: #dce2e7;
+    transition: background .2s ease;
+}
+
+.theme-toggle-track span {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform .2s ease;
+}
+
+#theme-toggle:focus-visible ~ .app .theme-toggle {
+    outline: 2px solid #147b70;
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+#theme-toggle:checked ~ .app {
+    --ink: #e7edf5;
+    --muted: #a9b4c3;
+    --line: #323b4b;
+    --page: #11151d;
+    --white: #1b2230;
+    --navy: #101722;
+    color-scheme: dark;
+    color: var(--ink);
+    background: var(--page);
+}
+
+#theme-toggle:checked ~ .app .theme-toggle {
+    color: var(--ink);
+}
+
+#theme-toggle:checked ~ .app .theme-toggle-track {
+    background: #3aab9e;
+}
+
+#theme-toggle:checked ~ .app .theme-toggle-track span {
+    transform: translateX(16px);
+}
+
+#theme-toggle:checked ~ .app .sidebar,
+#theme-toggle:checked ~ .app .topbar,
+#theme-toggle:checked ~ .app .card,
+#theme-toggle:checked ~ .app .k-klausur,
+#theme-toggle:checked ~ .app .k-stat,
+#theme-toggle:checked ~ .app .dok-files,
+#theme-toggle:checked ~ .app .dok-module-card,
+#theme-toggle:checked ~ .app .dok-tip,
+#theme-toggle:checked ~ .app .dok-course-content,
+#theme-toggle:checked ~ .app .dok-folder-files,
+#theme-toggle:checked ~ .app .tarif-vorteil,
+#theme-toggle:checked ~ .app .contact-box,
+#theme-toggle:checked ~ .app .project-notice,
+#theme-toggle:checked ~ .app .tablewrap {
+    background-color: #1b2230;
+    border-color: #323b4b;
+    color: var(--ink);
+}
+
+#theme-toggle:checked ~ .app .navlink {
+    color: #b7c1ce;
+}
+
+#theme-toggle:checked ~ .app .navlink.active {
+    background: #344253;
+    color: #fff;
+}
+
+#theme-toggle:checked ~ .app .navlink:hover,
+#theme-toggle:checked ~ .app .chipset span,
+#theme-toggle:checked ~ .app .chipset a,
+#theme-toggle:checked ~ .app .module-grid span,
+#theme-toggle:checked ~ .app .dashboard-module-grid span,
+#theme-toggle:checked ~ .app .dok-row,
+#theme-toggle:checked ~ .app .dok-course,
+#theme-toggle:checked ~ .app .dok-folder,
+#theme-toggle:checked ~ .app .tarif-anfrage-hinweis,
+#theme-toggle:checked ~ .app .k-hinweis,
+#theme-toggle:checked ~ .app .k-hinweis-grau,
+#theme-toggle:checked ~ .app .krank-klausurhinweis {
+    background-color: #252e3d;
+    border-color: #3a4658;
+    color: var(--ink);
+}
+
+#theme-toggle:checked ~ .app .mint,
+#theme-toggle:checked ~ .app .lavender,
+#theme-toggle:checked ~ .app .peach,
+#theme-toggle:checked ~ .app .pale,
+#theme-toggle:checked ~ .app .team-mint,
+#theme-toggle:checked ~ .app .team-pink,
+#theme-toggle:checked ~ .app .team-lavender,
+#theme-toggle:checked ~ .app .team-blue,
+#theme-toggle:checked ~ .app .team-peach,
+#theme-toggle:checked ~ .app .tarif-vorteil,
+#theme-toggle:checked ~ .app .dok-course-mint,
+#theme-toggle:checked ~ .app .dok-course-peach,
+#theme-toggle:checked ~ .app .dok-course-lavender,
+#theme-toggle:checked ~ .app .dok-course-blue,
+#theme-toggle:checked ~ .app .dok-course-yellow,
+#theme-toggle:checked ~ .app .dok-course-pink,
+#theme-toggle:checked ~ .app .krank-status,
+#theme-toggle:checked ~ .app .abgaben-status,
+#theme-toggle:checked ~ .app .k-naechste,
+#theme-toggle:checked ~ .app .k-tage,
+#theme-toggle:checked ~ .app .k-knopf {
+    background-color: #252e3d;
+    border-color: #3a4658;
+    color: #dce6f2;
+}
+
+#theme-toggle:checked ~ .app .term,
+#theme-toggle:checked ~ .app .dashboard-semester span,
+#theme-toggle:checked ~ .app .dashboard-ects-innen,
+#theme-toggle:checked ~ .app .ring-inner,
+#theme-toggle:checked ~ .app .tarif-kopf {
+    background-color: #29394a;
+    color: #e7edf5;
+}
+
+#theme-toggle:checked ~ .app .dok-overview,
+#theme-toggle:checked ~ .app .dok-search,
+#theme-toggle:checked ~ .app .dok-courses,
+#theme-toggle:checked ~ .app .dok-details,
+#theme-toggle:checked ~ .app .dok-overview-stats div,
+#theme-toggle:checked ~ .app .dok-module-list strong {
+    background-color: #252e3d;
+    border-color: #3a4658;
+    color: var(--ink);
+}
+
+#theme-toggle:checked ~ .app .dok-search-form {
+    background-color: #151b26;
+    border-color: #3a4658;
+}
+
+#theme-toggle:checked ~ .app .dok-kicker,
+#theme-toggle:checked ~ .app .dok-overview-copy p,
+#theme-toggle:checked ~ .app .dok-overview-stats span,
+#theme-toggle:checked ~ .app .dok-search-icon,
+#theme-toggle:checked ~ .app .dok-count,
+#theme-toggle:checked ~ .app .dok-details,
+#theme-toggle:checked ~ .app .dok-folder summary small {
+    color: var(--muted);
+}
+
+#theme-toggle:checked ~ .app .dok-filters a {
+    background-color: #1b2230;
+    border-color: #3a4658;
+    color: #b7c1ce;
+}
+
+#theme-toggle:checked ~ .app .dok-filters a.active,
+#theme-toggle:checked ~ .app .dok-filters a:hover {
+    background-color: #29394a;
+    border-color: #3aab9e;
+    color: #e7edf5;
+}
+
+#theme-toggle:checked ~ .app .dok-folder-icon {
+    background-color: #29394a;
+    color: #b7d8d1;
+}
+
+#theme-toggle:checked ~ .app .k-ring span,
+#theme-toggle:checked ~ .app .k-naechste .k-ring span {
+    background-color: #1b2230;
+    color: var(--ink);
+}
+
+#theme-toggle:checked ~ .app .ects-ring,
+#theme-toggle:checked ~ .app .dashboard-ects-ring {
+    background: conic-gradient(var(--teal) 0 var(--progress), #344253 var(--progress) 100%);
+}
+
+#theme-toggle:checked ~ .app .search-area input,
+#theme-toggle:checked ~ .app input:not([type="checkbox"]):not([type="radio"]),
+#theme-toggle:checked ~ .app select,
+#theme-toggle:checked ~ .app textarea,
+#theme-toggle:checked ~ .app .dok-search-form input {
+    background-color: #151b26;
+    border-color: #3a4658;
+    color: #e7edf5;
+}
+
+#theme-toggle:checked ~ .app input::placeholder,
+#theme-toggle:checked ~ .app textarea::placeholder {
+    color: #8d99a9;
+}
+
+#theme-toggle:checked ~ .app table,
+#theme-toggle:checked ~ .app th,
+#theme-toggle:checked ~ .app td,
+#theme-toggle:checked ~ .app .tarif-tabelle tbody th {
+    background-color: #1b2230;
+    border-color: #323b4b;
+    color: var(--ink);
+}
+
+#theme-toggle:checked ~ .app th {
+    background-color: #252e3d;
+    color: #b8c3d1;
+}
+
+#theme-toggle:checked ~ .app .btn.dark,
+#theme-toggle:checked ~ .app .dok-search-form button,
+#theme-toggle:checked ~ .app .noodle-button {
+    background-color: #344253;
+    color: #fff;
+}
+
+#theme-toggle:checked ~ .app .stat-number,
+#theme-toggle:checked ~ .app .dashboard-notenschnitt,
+#theme-toggle:checked ~ .app .dok-search-form input::placeholder {
+    color: var(--ink);
+}
+
+#theme-toggle:checked ~ .app .sp-calendar,
+#theme-toggle:checked ~ .app .sp-popup[popover] {
+    background-color: #1b2230;
+    color: var(--ink);
+}
+
+#theme-toggle:checked ~ .app .sp-day-title,
+#theme-toggle:checked ~ .app .sp-past-day .sp-day-title,
+#theme-toggle:checked ~ .app .sp-today .sp-day-title,
+#theme-toggle:checked ~ .app .sp-week-nav button,
+#theme-toggle:checked ~ .app .sp-popup-header button,
+#theme-toggle:checked ~ .app .sp-info {
+    background-color: #29394a;
+    border-color: #3a4658;
+    color: #e7edf5;
+}
+
+#theme-toggle:checked ~ .app .sp-event,
+#theme-toggle:checked ~ .app .sp-normal,
+#theme-toggle:checked ~ .app .sp-past,
+#theme-toggle:checked ~ .app .sp-exam,
+#theme-toggle:checked ~ .app .sp-online {
+    background-color: #25384a;
+    border-color: #3c6575;
+    color: #e7edf5;
+}
+
+#theme-toggle:checked ~ .app .sp-day-events {
+    border-color: #323b4b;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        #323b4b 0,
+        #323b4b 1px,
+        transparent 1px,
+        transparent 6rem
+    );
+}
+
+#theme-toggle:checked ~ .app .sp-today .sp-day-events {
+    background-color: #172a2c;
+}
+
 
 .tarif-kosten tbody th {
     background: white;
