@@ -321,7 +321,8 @@ h3 {
 .top-actions {
     display:flex;
     align-items:center;
-    gap:18px
+    gap:18px;
+    flex-shrink:0
 }
 
 /* Abgerundete Semesteranzeige. */
@@ -1274,6 +1275,20 @@ input[type=range] {
 .dashboard-ects-innen span {
     font-size:13px;
     color:#cbd1dd
+}
+
+@media (min-width: 761px) and (max-width: 800px) {
+    .ects-ring,
+    .dashboard-ects-ring {
+        width: 150px;
+        height: 150px;
+    }
+
+    .ring-inner,
+    .dashboard-ects-innen {
+        width: 120px;
+        height: 120px;
+    }
 }
 
 /* Große fett gedruckte Zahl für den aktuellen Notendurchschnitt. */
@@ -2608,6 +2623,7 @@ input[type=range] {
     font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
+    flex-shrink: 0;
     cursor: pointer;
 }
 
