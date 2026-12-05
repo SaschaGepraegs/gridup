@@ -2139,8 +2139,9 @@ input[type=range] {
 }
 
 .k-naechste {
-    background: #ffe4e4;
-    border-color: #b42323;
+    background: #ffdddd;
+    border: 1px solid #e89a9a; 
+    border-left: 5px solid #c62828; 
 }
 
 .k-termin {
@@ -2181,8 +2182,9 @@ input[type=range] {
 }
 
 .k-naechste .k-tage {
-    background: #ffded0;
-    color: #a74242;
+    background: #f2c1bc;
+    color: #8b2020;
+    font-weight: 600; 
 }
 
 .k-lernstand {
@@ -2208,7 +2210,7 @@ input[type=range] {
     border-radius: 50%;
     background: conic-gradient(
         var(--teal) 0 var(--progress),
-        #e0e4e8 var(--progress) 100%
+        #89939e var(--progress) 100%
     );
     display: grid;
     place-items: center;
