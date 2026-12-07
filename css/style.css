@@ -50,6 +50,9 @@ h3 { font-size: 16px; margin-bottom: 8px; }
 
 /* ===== 02 | Navigation und Sidebar (alle Seiten) ===== */
 .app { display: flex; min-height: 100vh; }
+.app, .app * {
+    transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+}
 
 /* Fixierte linke Navigation mit eigener Breite und vertikaler Anordnung. */
 .sidebar {
@@ -194,6 +197,7 @@ h3 { font-size: 16px; margin-bottom: 8px; }
     height: 36px;
     border-radius: 50%;
     background: #d5f3eb;
+    color: #000;
     font-weight: 800;
 }
 
@@ -2597,6 +2601,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
 .theme-toggle { min-height: 24px; }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    .app, .app * { transition-duration: .01ms; }
 }
 
 /* ===== 23 | Light Mode: Pastellfarben und Layout ===== */
