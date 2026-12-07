@@ -2,15 +2,20 @@
 /* NOODLE – zentrale Gestaltung für alle neun HTML-Seiten.
    Zum Lernen: Die Klassen aus HTML werden hier über .klassenname gestaltet. */
 /* Zentrale Farbvariablen und Eckenradius für alle Seiten; var() greift darauf zu. */
+
 :root {
     --ink:#1c2231;
-    --muted:#6b7482;
+    --muted:#475569;
     --line:#e8ebef;
     --mint:#bceee4;
     --teal:#58cbbb;
     --navy:#191d2d;
     --page:#f7f9fa;
     --white:#fff;
+    --border-control:#64748b;
+    --link:#00675d;
+    --focus:#075985;
+    --teal-dark:#08786d;
     --radius:19px
 }
 
@@ -313,7 +318,7 @@ h3 {
 .search-link {
     white-space:nowrap;
     font-size:12px;
-    color:#147b70;
+    color:#00675d;
     font-weight:700
 }
 
@@ -328,7 +333,7 @@ h3 {
 /* Abgerundete Semesteranzeige. */
 .term {
     background:#d9f4ed;
-    color:#41756e;
+    color:#14544b;
     border-radius:999px;
     padding:9px 13px;
     font-size:12px;
@@ -337,7 +342,7 @@ h3 {
 
 /* Klickbarer Benachrichtigungsbereich; position: relative dient als Bezug für den Zähler. */
 .notification {
-    color:#ef6868;
+    color:#8b2020;
     position:relative;
     display:inline-flex;
     align-items:center;
@@ -384,13 +389,13 @@ h3 {
 .notification span {
     font-size:10px;
     line-height:1;
-    background:#ef6868;
+    background:#8b2020;
     color:#fff;
     border-radius:10px;
     padding:2px 5px;
     position:absolute;
-    top:-2px;
-    right:-5px
+    top:1px;
+    right:2px;
 }
 
 /* Alternative Logoanzeige, hier standardmäßig ausgeblendet. */
@@ -419,7 +424,7 @@ h3 {
 .eyebrow {
     font-size:11px;
     font-weight:700;
-    color:#70a59b;
+    color:#00675d;
     letter-spacing:1.3px;
     margin-bottom:9px
 }
@@ -485,7 +490,7 @@ h3 {
     height:172px;
     flex:none;
     border-radius:50%;
-    background:conic-gradient(var(--teal) 0 var(--progress),#fff var(--progress) 100%);
+    background:conic-gradient(var(--teal-dark) 0 var(--progress),#fff var(--progress) 100%);
     display:grid;
     place-items:center
 }
@@ -690,12 +695,12 @@ h3 {
 
 /* Roter Hintergrund für Statusmarkierungen. */
 .red {
-    background:#ed6363
+    background:#8b2020
 }
 
 /* Orangefarbener Hintergrund für Statusmarkierungen. */
 .amber {
-    background:#f3ae52
+    background:#854d0e
 }
 
 /* Schwarzer Hintergrund für Statusmarkierungen. */
@@ -746,7 +751,7 @@ h3 {
 /* Farbige Füllung des Balkens; die Breite bestimmt den sichtbaren Fortschritt. */
 .fill {
     height:100%;
-    background:#60cdbd;
+    background:#08786d;
     border-radius:999px
 }
 
@@ -764,7 +769,7 @@ table {
 
 th {
     text-align:left;
-    color:#7b8390;
+    color:#475569;
     font-size:11px;
     text-transform:uppercase;
     letter-spacing:.6px;
@@ -795,19 +800,19 @@ td {
 /* Kleine abgerundete Statusanzeige. */
 .pill.success {
     background:#d9f4e8;
-    color:#24775d
+    color:#14544b
 }
 
 /* Kleine abgerundete Statusanzeige. */
 .pill.warning {
     background:#fff0d3;
-    color:#92661b
+    color:#854d0e
 }
 
 /* Kleine abgerundete Statusanzeige. */
 .pill.danger {
     background:#ffe1e1;
-    color:#a74242
+    color:#8b2020
 }
 
 /* Zweispaltiges Raster für Formularfelder. */
@@ -831,7 +836,7 @@ td {
 .demo-form input,.demo-form select,.demo-form textarea {
     width:100%;
     min-width:0;
-    border:1px solid #dce2e7;
+    border:1px solid var(--border-control);
     border-radius:9px;
     background:#fff;
     padding:11px;
@@ -877,7 +882,7 @@ td {
 /* Kennzeichnung des Dateityps. */
 .file-icon {
     background:#e9f0fa;
-    color:#5576a3;
+    color:#174d80;
     border-radius:8px;
     padding:9px 7px;
     font-size:10px;
@@ -887,7 +892,7 @@ td {
 /* Kleine Demo-Beschriftung. */
 .demo-label {
     font-size:11px;
-    color:#8b95a1
+    color:#475569
 }
 
 /* Beschriftung der beiden Enden eines Schiebereglers. */
@@ -899,7 +904,7 @@ td {
 }
 
 input[type=range] {
-    accent-color:#55cbb9;
+    accent-color:#08786d;
     width:100%;
     margin:20px 0
 }
@@ -932,7 +937,7 @@ input[type=range] {
 /* Vorschau eines farbigen Banners. */
 .banner-preview {
     min-height:150px;
-    background:linear-gradient(120deg,#21453f,#66c5b5);
+    background:linear-gradient(120deg,#21453f,#00675d);
     border-radius:13px;
     color:white;
     display:flex;
@@ -955,7 +960,7 @@ input[type=range] {
 
 /* Fußzeile mit Projektinformation und Link. */
 .footer {
-    color:#9aa1aa;
+    color:#475569;
     font-size:11px;
     margin-top:35px;
     padding-top:16px;
@@ -976,7 +981,7 @@ input[type=range] {
 
 /* Link in der Fußzeile. */
 .footer-link {
-    color:#6b7482;
+    color:#475569;
     text-decoration:none;
     font-weight:600;
     white-space:nowrap;
@@ -984,7 +989,7 @@ input[type=range] {
 
 /* Darstellung beim Überfahren mit der Maus. */
 .footer-link:hover {
-    color:#58cbbb;
+    color:var(--link);
     text-decoration:underline;
 }
 
@@ -1248,7 +1253,7 @@ input[type=range] {
     height:172px;
     flex:none;
     border-radius:50%;
-    background:conic-gradient(var(--teal) 0 var(--progress),#fff var(--progress) 100%);
+    background:conic-gradient(var(--teal-dark) 0 var(--progress),#fff var(--progress) 100%);
     display:grid;
     place-items:center
 }
@@ -1347,12 +1352,12 @@ input[type=range] {
 
 /* Rote Farbe für offene oder in Bearbeitung befindliche Abgaben im aktuellen Dashboard. */
 .dashboard-status-rot {
-    background:#ed6363
+    background:#8b2020
 }
 
 /* Orange Farbe für geplante Abgaben im aktuellen Dashboard. */
 .dashboard-status-orange {
-    background:#f3ae52
+    background:#854d0e
 }
 
 /* Abstände um den Lernfortschrittsbereich einer Klausur. */
@@ -1380,7 +1385,7 @@ input[type=range] {
 /* Türkise Füllung; die Breite wird im HTML angegeben (z. B. 35%). */
 .dashboard-fortschritt-fuellung {
     height:100%;
-    background:#60cdbd;
+    background:#08786d;
     border-radius:999px
 }
 
@@ -1950,7 +1955,7 @@ input[type=range] {
 }
 
 .abgabe-dringend {
-    color: #c94b4b;
+    color: #8b2020;
 }
 
 .abgabe-dringend small {
@@ -1987,7 +1992,7 @@ input[type=range] {
 }
 
 .persoenliche-aufgabe input {
-    accent-color: #29b1af;
+    accent-color: #08786d;
 }
 
 .persoenliche-aufgabe label {
@@ -2224,8 +2229,8 @@ input[type=range] {
     flex: none;
     border-radius: 50%;
     background: conic-gradient(
-        var(--teal) 0 var(--progress),
-        #89939e var(--progress) 100%
+        var(--teal-dark) 0 var(--progress),
+        #e6e9ed var(--progress) 100%
     );
     display: grid;
     place-items: center;
@@ -2360,7 +2365,7 @@ input[type=range] {
 .krank-auswahl input[type="radio"] {
     width: auto;
     flex: none;
-    accent-color: #29b1af;
+    accent-color: #08786d;
 }
 
 .krank-module {
@@ -2539,7 +2544,7 @@ input[type=range] {
 
 .tarif-leistungen span,
 .tarif-haken {
-    color: #24775d;
+    color: #14544b;
     font-weight: 700;
 }
 
@@ -2647,7 +2652,7 @@ input[type=range] {
 }
 
 #theme-toggle:focus-visible ~ .app .theme-toggle {
-    outline: 2px solid #147b70;
+    outline: 2px solid #00675d;
     outline-offset: 4px;
     border-radius: 3px;
 }
@@ -3007,7 +3012,7 @@ input[type=range] {
 }
 
 .impressum-card .eyebrow {
-    color: #147b70;
+    color: #00675d;
     font-size: 11px;
     margin-bottom: 9px;
 }
@@ -3140,7 +3145,7 @@ input[type=range] {
 }
 
 .contact-mail {
-    color: #147b70;
+    color: #00675d;
     font-size: 13px;
     font-weight: 700;
     overflow-wrap: anywhere;
@@ -3166,7 +3171,7 @@ input[type=range] {
 }
 
 .impressum-card a:focus-visible {
-    outline: 3px solid #147b70;
+    outline: 3px solid #00675d;
     outline-offset: 4px;
 }
 
@@ -3308,7 +3313,7 @@ input[type=range] {
     min-width: 0;
     margin-bottom: 20px;
     padding: 12px;
-    border: 1px solid #dce2e7;
+    border: 1px solid var(--border-control);
     border-radius: 9px;
     background: var(--white);
     color: var(--ink);
@@ -3378,7 +3383,7 @@ input[type=range] {
 .dok-kicker {
     display: block;
     margin-bottom: 8px;
-    color: #60978d;
+    color: #00675d;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1.4px;
@@ -3393,7 +3398,7 @@ input[type=range] {
 
 .dok-overview-copy p {
     margin: 0;
-    color: #66758a;
+    color: #475569;
     font-size: 13px;
 }
 
@@ -3424,7 +3429,7 @@ input[type=range] {
 
 .dok-overview-stats span {
     margin-top: 7px;
-    color: #6b7482;
+    color: #475569;
     font-size: 11px;
 }
 
@@ -3448,7 +3453,7 @@ input[type=range] {
 
 .dok-search-icon {
     padding-left: 14px;
-    color: #7b8793;
+    color: #475569;
     font-size: 20px;
 }
 
@@ -3462,7 +3467,7 @@ input[type=range] {
 }
 
 .dok-search-form input::placeholder {
-    color: #98a0aa;
+    color: #475569;
 }
 
 .dok-search-form button {
@@ -3490,7 +3495,7 @@ input[type=range] {
     border: 1px solid #e5e9ec;
     border-radius: 999px;
     background: #fff;
-    color: #697485;
+    color: #475569;
     font-size: 12px;
     font-weight: 700;
 }
@@ -3538,7 +3543,7 @@ input[type=range] {
 
 .dok-count {
     flex: none;
-    color: #87909a;
+    color: #475569;
     font-size: 12px;
 }
 
@@ -3581,17 +3586,17 @@ input[type=range] {
 
 .dok-pdf {
     background: #ffe8e5;
-    color: #a64f48;
+    color: #8b2020;
 }
 
 .dok-ppt {
     background: #fff0d9;
-    color: #9a6a2c;
+    color: #854d0e;
 }
 
 .dok-doc {
     background: #e8effa;
-    color: #5576a3;
+    color: #174d80;
 }
 
 .dok-file-info {
@@ -3618,13 +3623,13 @@ input[type=range] {
     padding: 5px 9px;
     border-radius: 999px;
     background: #dff4eb;
-    color: #347862;
+    color: #14544b;
     font-size: 10px;
     font-weight: 800;
 }
 
 .dok-chevron {
-    color: #9aa2ab;
+    color: #475569;
     font-size: 24px;
     text-align: center;
     transition: transform .18s ease;
@@ -3642,7 +3647,7 @@ input[type=range] {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 20px;
-    color: #7c8692;
+    color: #475569;
     font-size: 11px;
 }
 
@@ -3660,7 +3665,7 @@ input[type=range] {
 }
 
 .dok-module-card .dok-section-heading a {
-    color: #60978d;
+    color: #00675d;
     font-size: 12px;
     font-weight: 800;
 }
@@ -3708,7 +3713,7 @@ input[type=range] {
     height: 28px;
     flex: none;
     border-radius: 50%;
-    background: #60cdbd;
+    background: #08786d;
     color: #fff;
     display: grid;
     place-items: center;
@@ -3775,32 +3780,32 @@ input[type=range] {
 
 .dok-course-mint {
     background: #dff5ef;
-    color: #397a6d;
+    color: #14544b;
 }
 
 .dok-course-peach {
     background: #ffe8dc;
-    color: #9a6145;
+    color: #854d0e;
 }
 
 .dok-course-lavender {
     background: #eae8f8;
-    color: #675f96;
+    color: #51457d;
 }
 
 .dok-course-blue {
     background: #e7effa;
-    color: #58749a;
+    color: #174d80;
 }
 
 .dok-course-yellow {
     background: #fff0cd;
-    color: #92732e;
+    color: #854d0e;
 }
 
 .dok-course-pink {
     background: #f8e4ee;
-    color: #99627b;
+    color: #783b59;
 }
 
 .dok-course-info {
@@ -3826,7 +3831,7 @@ input[type=range] {
     padding: 5px 9px;
     border-radius: 999px;
     background: #dff4eb;
-    color: #347862;
+    color: #14544b;
     font-size: 10px;
     font-weight: 800;
 }
@@ -3861,7 +3866,7 @@ input[type=range] {
 }
 
 .dok-folder summary > span {
-    color: #6da096;
+    color: #00675d;
 }
 
 .dok-folder-icon {
@@ -3869,7 +3874,7 @@ input[type=range] {
     height: 26px;
     border-radius: 8px;
     background: #e8f3f0;
-    color: #568b80;
+    color: #14544b;
     display: grid;
     place-items: center;
     font-size: 12px;
@@ -3881,12 +3886,12 @@ input[type=range] {
 }
 
 .dok-folder summary small {
-    color: #87909a;
+    color: #475569;
     font-size: 11px;
 }
 
 .dok-folder summary b {
-    color: #9aa2ab;
+    color: #475569;
     font-size: 19px;
     transform: rotate(90deg);
 }
@@ -3930,7 +3935,7 @@ input[type=range] {
 }
 
 .dok-folder-files p small {
-    color: #87909a;
+    color: #475569;
     font-size: 10px;
 }
 
@@ -4103,4 +4108,187 @@ input[type=range] {
     margin-top: 8px;
     border-radius: 999px;
     background: var(--status-akzent);
+}
+
+
+/* WCAG 2.2 AA: gemeinsame Anpassungen fuer den hellen Modus */
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 9999;
+    padding: 12px 20px;
+    background: #191d2d;
+    color: #fff;
+    border-radius: 8px;
+    transform: translateY(-200%);
+}
+.skip-link:focus { transform: translateY(0); }
+:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #fff;
+}
+#theme-toggle:not(:checked) ~ .app :is(input, textarea)::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+#theme-toggle:not(:checked) ~ .app :is(.dok-search-form, .dok-filters a) {
+    border-color: var(--border-control);
+}
+#theme-toggle:not(:checked) ~ .app .dok-search-form input:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: -3px;
+}
+#theme-toggle:not(:checked) ~ .app .theme-toggle-track { background: #64748b; }
+#theme-toggle:not(:checked) ~ .app .footer-link { text-decoration: underline; }
+.footer, .demo-label, .eyebrow { font-size: .875rem; }
+.notification, .btn { min-height: 44px; min-width: 44px; }
+.theme-toggle { min-height: 24px; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
+/* Einheitliche Pastellpalette – nur heller Modus */
+#theme-toggle:not(:checked) ~ .app {
+    --pastel-progress: #bceee4;
+    --progress-track: #475569;
+    --focus: #1c2231;
+    --link: #1c2231;
+}
+#theme-toggle:not(:checked) ~ .app :is(.track, .dashboard-fortschritt-balken) {
+    background: var(--progress-track);
+    box-shadow: 0 0 0 1px var(--progress-track);
+}
+#theme-toggle:not(:checked) ~ .app :is(.fill, .dashboard-fortschritt-fuellung) {
+    background: var(--pastel-progress);
+}
+#theme-toggle:not(:checked) ~ .app :is(.ects-ring, .dashboard-ects-ring, .k-ring) {
+    background: conic-gradient(var(--pastel-progress) 0 var(--progress), var(--progress-track) var(--progress) 100%);
+}
+#theme-toggle:not(:checked) ~ .app .dok-tip-icon {
+    background: var(--pastel-progress);
+    color: var(--ink);
+}
+
+#theme-toggle:not(:checked) ~ .app .search-link { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .term { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .eyebrow { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .pill.success { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .pill.warning { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .pill.danger { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .file-icon { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .sp-today .sp-day-title { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .sp-exam { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .sp-online { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .sp-info { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .noten-tabelle .pill.offen { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .impressum-card .eyebrow { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .dok-pdf { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .dok-ppt { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .dok-doc { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .dok-new { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .dok-course-mint { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .dok-course-peach { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .dok-course-lavender { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .dok-course-blue { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .dok-course-yellow { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .dok-course-pink { color: var(--ink); }
+
+#theme-toggle:not(:checked) ~ .app .dok-course-new { color: var(--ink); }
+
+/* Einheitliche Pastellflaechen und gut lesbare Texte (heller Modus). */
+#theme-toggle:not(:checked) ~ .app {
+    --muted: #334155;
+    --pastel-card: #ddf6ef;
+}
+#theme-toggle:not(:checked) ~ .app :is(.dashboard-module-grid span, .benefit-grid .benefit-card) {
+    background: var(--pastel-card);
+    color: var(--ink);
+}
+#theme-toggle:not(:checked) ~ .app :is(.benefit-card p, .module-grid span, .chipset span, .chipset a, .progresslabel, .dashboard-fortschritt-beschriftung, .pill, .team-member span, .project-notice p, .k-lernstand, .k-ring span) {
+    color: var(--ink);
+}
+#theme-toggle:not(:checked) ~ .app :is(.progresslabel, .dashboard-fortschritt-beschriftung) {
+    font-size: .875rem;
+}
+#theme-toggle:not(:checked) ~ .app .k-naechste .k-ring span {
+    background: var(--white);
+}
+#theme-toggle:not(:checked) ~ .app .k-naechste .k-lernstand {
+    border-left-color: var(--progress-track);
+}
+#theme-toggle:not(:checked) ~ .app .impressum-hero .eyebrow {
+    color: var(--mint);
+}
+/* Kontur trennt den hellen Fortschrittsanteil auch von Pastellflaechen. */
+#theme-toggle:not(:checked) ~ .app :is(.k-ring, .ects-ring, .dashboard-ects-ring) {
+    box-shadow: 0 0 0 1px var(--progress-track);
+}
+
+/* Layout-Feinschliff: nur heller Modus. */
+#theme-toggle:not(:checked) ~ .app {
+    --mint-heading: #39786d;
+}
+#theme-toggle:not(:checked) ~ .app .eyebrow,
+#theme-toggle:not(:checked) ~ .app .impressum-card .eyebrow {
+    color: var(--mint-heading);
+}
+#theme-toggle:not(:checked) ~ .app .impressum-hero .eyebrow {
+    color: var(--mint);
+}
+#theme-toggle:not(:checked) ~ .app :is(.studienjahr > summary, .abgaben-uebersicht .card, .krank-uebersicht .card) {
+    border-radius: 0;
+}
+/* Urspruengliche Buttonhoehe; AA verlangt 24 CSS-Pixel, nicht 44. */
+#theme-toggle:not(:checked) ~ .app .module-karten .btn {
+    min-height: 24px;
+    min-width: 24px;
+}
+
+/* Layoutkorrekturen im hellen Modus: eckige Infokarten und mittige Buttons. */
+#theme-toggle:not(:checked) ~ .app :is(.abgaben-formular > .card.mint, .krank-bereich > .krank-ablauf, .studienjahr, .studienjahr > summary) {
+    border-radius: 0;
+}
+#theme-toggle:not(:checked) ~ .app :is(.btn, .noodle-button, .k-knopf) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Eckige Inhalts- und Übersichtskarten im hellen Modus */
+#theme-toggle:not(:checked) ~ .app .content :is(
+    .card:not(.mint, .lavender, .peach, .impressum-hero, .featured),
+    .noten-uebersicht .card,
+    .abgaben-uebersicht .card,
+    .krank-uebersicht .card,
+    .studienjahr, .studienjahr > summary,
+    .dok-search, .dok-courses, .dok-files, .dok-module-card,
+    .module-karten .card,
+    .tarif-karten .plan.featured
+) {
+    border-radius: 0;
 }

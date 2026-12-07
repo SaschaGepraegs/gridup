@@ -10,6 +10,7 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
     <input class="sr-only theme-toggle-input" type="checkbox" id="theme-toggle">
     <div class="app">
 
@@ -114,7 +115,7 @@
             </header>
 
             <!-- SEITENINHALT -->
-            <main class="content">
+            <main class="content" id="main-content" tabindex="-1">
                 <div class="page-heading">
                     <div>
                         <p class="eyebrow">ÜBER NOODLE</p>
@@ -261,7 +262,7 @@
                 <!-- FOOTER -->
                 <footer class="footer">
                     <span> NOODLE · HTML/CSS Studentenprojekt der DHBW Heidenheim · Keine echte Anmeldung, Speicherung oder Dateiübertragung.</span>
-                    <a href="impressum.html" class="footer-link">Impressum</a>
+                    <a href="impressum.html" class="footer-link" aria-current="page">Impressum</a>
                 </footer>
             </main>
         </div>

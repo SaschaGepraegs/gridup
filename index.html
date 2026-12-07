@@ -13,6 +13,7 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
   <input class="sr-only theme-toggle-input" type="checkbox" id="theme-toggle">
   <div class="app">
     <!-- Navigationsleiste Links -->
@@ -104,7 +105,7 @@
       </header>
 
       <!-- Inhalte unterhalb der Topleiste -->
-      <main class="content">
+      <main class="content" id="main-content" tabindex="-1">
         <div class="page-heading">
           <div>
             <p class="eyebrow">MEIN CAMPUS</p>
@@ -200,7 +201,7 @@
                 <strong>35%</strong>
               </div>
 
-              <div class="dashboard-fortschritt-balken">
+              <div class="dashboard-fortschritt-balken" role="progressbar" aria-label="Lernfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35">
                 <div class="dashboard-fortschritt-fuellung" style="width:35%">
                 </div>
               </div>
@@ -218,7 +219,7 @@
                 <strong>15%</strong>
               </div>
 
-              <div class="dashboard-fortschritt-balken">
+              <div class="dashboard-fortschritt-balken" role="progressbar" aria-label="Lernfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="15">
                 <div class="dashboard-fortschritt-fuellung" style="width:15%">
                 </div>
               </div>
@@ -236,7 +237,7 @@
                 <strong>60%</strong>
               </div>
 
-              <div class="dashboard-fortschritt-balken">
+              <div class="dashboard-fortschritt-balken" role="progressbar" aria-label="Lernfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60">
                 <div class="dashboard-fortschritt-fuellung" style="width:60%">
                 </div>
               </div>
