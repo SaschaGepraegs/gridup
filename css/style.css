@@ -2662,7 +2662,6 @@ input[type=range] {
     --muted: #a9b4c3;
     --line: #323b4b;
     --page: #11151d;
-    --white: #1b2230;
     --navy: #101722;
     color-scheme: dark;
     color: var(--ink);
@@ -2876,9 +2875,25 @@ input[type=range] {
 }
 
 #theme-toggle:checked ~ .app .sp-event,
-#theme-toggle:checked ~ .app .sp-normal,
+#theme-toggle:checked ~ .app .sp-normal {
+    background-color: #173b3b;
+    border-color: #3aab9e;
+    color: #e7edf5;
+}
+
 #theme-toggle:checked ~ .app .sp-past,
-#theme-toggle:checked ~ .app .sp-exam,
+#theme-toggle:checked ~ .app .sp-past.sp-event {
+    background-color: #2b3340;
+    border-color: #667386;
+    color: #e7edf5;
+}
+
+#theme-toggle:checked ~ .app .sp-exam {
+    background-color: #462b33;
+    border-color: #a65361;
+    color: #ffe4e4;
+}
+
 #theme-toggle:checked ~ .app .sp-online {
     background-color: #25384a;
     border-color: #3c6575;
@@ -4259,36 +4274,79 @@ input[type=range] {
 #theme-toggle:not(:checked) ~ .app .impressum-hero .eyebrow {
     color: var(--mint);
 }
-#theme-toggle:not(:checked) ~ .app :is(.studienjahr > summary, .abgaben-uebersicht .card, .krank-uebersicht .card) {
-    border-radius: 0;
+/* Textfarben im Dark Mode an die bestehenden dunklen Flächen anpassen. */
+#theme-toggle:checked ~ .app .eyebrow,
+#theme-toggle:checked ~ .app .progresslabel,
+#theme-toggle:checked ~ .app .dashboard-fortschritt-beschriftung,
+#theme-toggle:checked ~ .app .footer,
+#theme-toggle:checked ~ .app .footer-link,
+#theme-toggle:checked ~ .app .team-member span,
+#theme-toggle:checked ~ .app .benefit-card p,
+#theme-toggle:checked ~ .app .project-notice p,
+#theme-toggle:checked ~ .app .dok-chevron,
+#theme-toggle:checked ~ .app .dok-folder summary b,
+#theme-toggle:checked ~ .app .dok-folder-files p small,
+#theme-toggle:checked ~ .app .sp-header p,
+#theme-toggle:checked ~ .app .sp-demo,
+#theme-toggle:checked ~ .app .sp-time-axis {
+    color: var(--muted);
 }
+
+#theme-toggle:checked ~ .app .impressum-hero .eyebrow {
+    color: #7fdfd0;
+}
+
+#theme-toggle:checked ~ .app .notification {
+    color: #ffdddd;
+}
+
+#theme-toggle:checked ~ .app .notification--neutral {
+    color: var(--muted);
+}
+
+#theme-toggle:checked ~ .app .footer span {
+    color: #ffdddd;
+}
+
+#theme-toggle:checked ~ .app .benefit-icon {
+    color: #1c2231;
+}
+
+#theme-toggle:checked ~ .app .impressum-card .noodle-claim {
+    color: #1c2231;
+}
+
+#theme-toggle:checked ~ .app .contact-mail {
+    color: #7fdfd0;
+}
+
+#theme-toggle:checked ~ .app .search-link {
+    color: #7fdfd0;
+}
+
+#theme-toggle:checked ~ .app .hero,
+#theme-toggle:checked ~ .app .dashboard-studienfortschritt,
+#theme-toggle:checked ~ .app .noten-uebersicht .card,
+#theme-toggle:checked ~ .app .studienjahr > summary {
+    border: 1px solid #323b4b;
+}
+
+#theme-toggle:checked ~ .app .tarif-leistungen span,
+#theme-toggle:checked ~ .app .tarif-haken,
+#theme-toggle:checked ~ .app .sp-module-link {
+    color: var(--ink);
+}
+
 /* Urspruengliche Buttonhoehe; AA verlangt 24 CSS-Pixel, nicht 44. */
 #theme-toggle:not(:checked) ~ .app .module-karten .btn {
     min-height: 24px;
     min-width: 24px;
 }
 
-/* Layoutkorrekturen im hellen Modus: eckige Infokarten und mittige Buttons. */
-#theme-toggle:not(:checked) ~ .app :is(.abgaben-formular > .card.mint, .krank-bereich > .krank-ablauf, .studienjahr, .studienjahr > summary) {
-    border-radius: 0;
-}
+/* Layoutkorrekturen im hellen Modus: mittige Buttons. */
 #theme-toggle:not(:checked) ~ .app :is(.btn, .noodle-button, .k-knopf) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-}
-
-/* Eckige Inhalts- und Übersichtskarten im hellen Modus */
-#theme-toggle:not(:checked) ~ .app .content :is(
-    .card:not(.mint, .lavender, .peach, .impressum-hero, .featured),
-    .noten-uebersicht .card,
-    .abgaben-uebersicht .card,
-    .krank-uebersicht .card,
-    .studienjahr, .studienjahr > summary,
-    .dok-search, .dok-courses, .dok-files, .dok-module-card,
-    .module-karten .card,
-    .tarif-karten .plan.featured
-) {
-    border-radius: 0;
 }
