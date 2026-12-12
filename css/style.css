@@ -1789,20 +1789,16 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     background-color: #29394a;
     color: #e7edf5;
 }
-#theme-toggle:checked ~ .app .dok-overview,
 #theme-toggle:checked ~ .app .dok-search,
 #theme-toggle:checked ~ .app .dok-courses,
 #theme-toggle:checked ~ .app .dok-details,
-#theme-toggle:checked ~ .app .dok-overview-stats div,
 #theme-toggle:checked ~ .app .dok-module-list strong {
     background-color: #252e3d;
     border-color: #3a4658;
     color: var(--ink);
 }
+#theme-toggle:checked ~ .app .dok-overview-stats div { background-color: #29394a; border-color: #3a4658; }
 #theme-toggle:checked ~ .app .dok-search-form { background-color: #151b26; border-color: #3a4658; }
-#theme-toggle:checked ~ .app .dok-kicker,
-#theme-toggle:checked ~ .app .dok-overview-copy p,
-#theme-toggle:checked ~ .app .dok-overview-stats span,
 #theme-toggle:checked ~ .app .dok-search-icon,
 #theme-toggle:checked ~ .app .dok-count,
 #theme-toggle:checked ~ .app .dok-details,
@@ -2164,8 +2160,9 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     margin-bottom: 20px;
     padding: 34px 38px;
     border-radius: 22px;
-    background: #dff5ef;
-    border: 1px solid #d2ece6;
+    background: var(--navy);
+    border: 1px solid var(--navy);
+    color: var(--white);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -2174,18 +2171,18 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
 .dok-kicker {
     display: block;
     margin-bottom: 8px;
-    color: #00675d;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.4px;
+    color: #7fdfd0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
 }
 .dok-overview h2 {
     max-width: 520px;
     margin-bottom: 8px;
-    font-size: clamp(24px, 3vw, 34px);
-    line-height: 1.12;
+    font-size: clamp(24px, 3vw, 29px);
+    line-height: 1.15;
 }
-.dok-overview-copy p { margin: 0; color: #475569; font-size: 13px; }
+.dok-overview-copy p { margin: 0; color: #c7cbd6; font-size: 13px; }
 .dok-overview-stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(92px, 1fr));
@@ -2196,16 +2193,17 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     min-width: 92px;
     min-height: 92px;
     padding: 16px 12px;
-    border: 1px solid rgba(28, 34, 49, .07);
-    border-radius: 16px;
-    background: rgba(255, 255, 255, .72);
+    border: 1px solid #475569;
+    border-radius: 14px;
+    background: #343b4c;
+    color: var(--white);
     text-align: center;
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
 .dok-overview-stats strong { font-size: 27px; line-height: 1; }
-.dok-overview-stats span { margin-top: 7px; color: #475569; font-size: 11px; }
+.dok-overview-stats span { margin-top: 7px; color: #c7cbd6; font-size: 13px; }
 .dok-search {
     margin-bottom: 20px;
     padding: 14px;
@@ -2530,7 +2528,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     .dok-course-content { margin-left: 0; }
 }
 @media (max-width: 420px) {
-    .dok-overview-stats div { min-height: 78px; }
+    .dok-overview-stats div { min-height: 78px; padding: 12px 4px; }
     .dok-overview-stats strong { font-size: 22px; }
     .dok-search-form button { padding: 0 12px; }
     .dok-file-info strong { font-size: 13px; }
@@ -2679,6 +2677,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
 }
 #theme-toggle:checked ~ .app .contact-mail, #theme-toggle:checked ~ .app .search-link { color: #7fdfd0; }
 #theme-toggle:checked ~ .app .hero,
+#theme-toggle:checked ~ .app .dok-overview,
 #theme-toggle:checked ~ .app .dashboard-studienfortschritt,
 #theme-toggle:checked ~ .app .noten-uebersicht .card,
 #theme-toggle:checked ~ .app .studienjahr > summary {
