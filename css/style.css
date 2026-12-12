@@ -7,7 +7,6 @@
    GEMEINSAM = Bausteine, die mehrere Seiten verwenden können.
    SEITENNAME = Regeln für die angegebene HTML-Seite.
    LIGHT MODE / DARK MODE / WCAG = übergreifende Anpassungen.
-   RESERVE = ältere Bausteine ohne entsprechende Klasse im aktuellen HTML.
 
    INHALTSVERZEICHNIS – per Strg + F nach Abschnittsnummer oder Seitenname suchen
    01–06  Allgemeine Grundlagen, Navigation, Layout und responsive Regeln
@@ -727,115 +726,6 @@ h3 {
     margin-top: 35px;
 }
 
-/* --- 04.6 | RESERVE – Listen, Statuspunkte und Chips --- */
-
-/* Liste ohne standardmäßige Aufzählungszeichen. */
-.clean-list {
-    padding: 0;
-    list-style: none;
-    margin: 0;
-}
-
-/* Einzelner Listeneintrag mit Abständen und Trennlinie. */
-.clean-list li {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 11px 0;
-    border-bottom: 1px solid rgba(80,90,105,.11);
-}
-
-/* Sonderregel für das letzte Element, um überflüssige Abstände oder Trennlinien zu vermeiden. */
-.clean-list li:last-child {
-    border: 0;
-}
-
-.clean-list strong {
-    font-size: 13px;
-    display: block;
-}
-
-.clean-list small {
-    display: block;
-    font-size: 12px;
-    color: var(--muted);
-}
-
-/* Kleiner runder Statuspunkt. */
-.dot {
-    width: 9px;
-    height: 9px;
-    display: inline-block;
-    flex: none;
-    border-radius: 50%;
-    margin-right: 4px;
-}
-
-/* Roter Hintergrund für Statusmarkierungen. */
-.red {
-    background: #8b2020;
-}
-
-/* Orangefarbener Hintergrund für Statusmarkierungen. */
-.amber {
-    background: #854d0e;
-}
-
-/* Schwarzer Hintergrund für Statusmarkierungen. */
-.black {
-    background: #000;
-}
-
-/* Flex-Raster für kleine Textfelder mit automatischem Umbruch. */
-.chipset {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 16px 0;
-}
-
-/* Flex-Raster für kleine Textfelder mit automatischem Umbruch. */
-.chipset span,
-.chipset a {
-    border: 1px solid #dfe7e6;
-    background: #fff;
-    border-radius: 999px;
-    padding: 7px 11px;
-    font-size: 12px;
-    color: #46515b;
-}
-
-/* --- 04.7 | RESERVE – allgemeine Fortschrittsbalken --- */
-
-/* Äußerer Bereich eines Fortschrittsbalkens. */
-.progressline {
-    margin: 14px 0 19px;
-}
-
-/* Beschriftung und Prozentwert nebeneinander. */
-.progresslabel {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: #5e6572;
-    margin-bottom: 7px;
-}
-
-/* Grauer Hintergrund des Fortschrittsbalkens. */
-.track {
-    height: 9px;
-    background: #e6e9ed;
-    border-radius: 999px;
-    overflow: hidden;
-}
-
-/* Farbige Füllung des Balkens; die Breite bestimmt den sichtbaren Fortschritt. */
-.fill {
-    height: 100%;
-    background: #08786d;
-    border-radius: 999px;
-}
-
 /* --- 04.8 | GEMEINSAM – Tabellen und Statuskennzeichnungen --- */
 
 /* Erlaubt horizontales Scrollen bei breiten Tabellen. */
@@ -939,66 +829,6 @@ td {
     margin-top: 14px;
 }
 
-/* --- 04.10 | RESERVE – ältere Dokumentzeilen und Dateisymbole (aktuell .dok- siehe 19) --- */
-
-/* Einzelne Dokumentzeile mit Icon und Informationen. */
-.document-row {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 15px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-/* Textbereich eines Dokuments. */
-.document-meta {
-    flex: 1;
-    min-width: 0;
-}
-
-.document-meta strong {
-    font-size: 13px;
-    display: block;
-    overflow-wrap: anywhere;
-}
-
-.document-meta small {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-/* Kennzeichnung des Dateityps. */
-.file-icon {
-    background: #e9f0fa;
-    color: #174d80;
-    border-radius: 8px;
-    padding: 9px 7px;
-    font-size: 10px;
-    font-weight: 800;
-}
-
-/* --- 04.11 | RESERVE – Demo-Beschriftung und Schieberegler --- */
-
-/* Kleine Demo-Beschriftung. */
-.demo-label {
-    font-size: 11px;
-    color: #475569;
-}
-
-/* Beschriftung der beiden Enden eines Schiebereglers. */
-.range-ends {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    color: var(--muted);
-}
-
-input[type=range] {
-    accent-color: #08786d;
-    width: 100%;
-    margin: 20px 0;
-}
-
 /* --- 04.12 | TARIFE – Basislayout der Lizenzkarten (Erweiterungen siehe 14–16) --- */
 
 /* Vertikale Anordnung einer Tarifkarte. */
@@ -1024,30 +854,6 @@ input[type=range] {
     border: 0;
     border-top: 1px solid #e8ebee;
     width: 100%;
-}
-
-/* --- 04.13 | RESERVE – Bannervorschau --- */
-
-/* Vorschau eines farbigen Banners. */
-.banner-preview {
-    min-height: 150px;
-    background: linear-gradient(120deg,#21453f,#00675d);
-    border-radius: 13px;
-    color: white;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 6px;
-    text-align: center;
-}
-
-.banner-preview strong {
-    font-size: 23px;
-}
-
-.banner-preview small {
-    opacity: .8;
 }
 
 /* ============================================================================
@@ -2948,8 +2754,6 @@ input[type=range] {
 }
 
 #theme-toggle:checked ~ .app .navlink:hover,
-#theme-toggle:checked ~ .app .chipset span,
-#theme-toggle:checked ~ .app .chipset a,
 #theme-toggle:checked ~ .app .module-grid span,
 #theme-toggle:checked ~ .app .dashboard-module-grid span,
 #theme-toggle:checked ~ .app .dok-row,
@@ -4513,7 +4317,6 @@ input[type=range] {
 /* --- 22.3 | ALLGEMEIN – Schriftgrößen und Mindestbedienflächen --- */
 
 .footer,
-.demo-label,
 .eyebrow {
     font-size: .875rem;
 }
@@ -4554,12 +4357,12 @@ input[type=range] {
     --link: #1c2231;
 }
 
-#theme-toggle:not(:checked) ~ .app :is(.track, .dashboard-fortschritt-balken) {
+#theme-toggle:not(:checked) ~ .app :is(.dashboard-fortschritt-balken) {
     background: var(--progress-track);
     box-shadow: 0 0 0 1px var(--progress-track);
 }
 
-#theme-toggle:not(:checked) ~ .app :is(.fill, .dashboard-fortschritt-fuellung) {
+#theme-toggle:not(:checked) ~ .app :is(.dashboard-fortschritt-fuellung) {
     background: var(--pastel-progress);
 }
 
@@ -4580,7 +4383,6 @@ input[type=range] {
 #theme-toggle:not(:checked) ~ .app .pill.success,
 #theme-toggle:not(:checked) ~ .app .pill.warning,
 #theme-toggle:not(:checked) ~ .app .pill.danger,
-#theme-toggle:not(:checked) ~ .app .file-icon,
 #theme-toggle:not(:checked) ~ .app .sp-today .sp-day-title,
 #theme-toggle:not(:checked) ~ .app .sp-exam,
 #theme-toggle:not(:checked) ~ .app .sp-online,
@@ -4615,11 +4417,11 @@ input[type=range] {
     color: var(--ink);
 }
 
-#theme-toggle:not(:checked) ~ .app :is(.benefit-card p, .module-grid span, .chipset span, .chipset a, .progresslabel, .dashboard-fortschritt-beschriftung, .pill, .team-member span, .project-notice p, .k-lernstand, .k-ring span) {
+#theme-toggle:not(:checked) ~ .app :is(.benefit-card p, .module-grid span, .dashboard-fortschritt-beschriftung, .pill, .team-member span, .project-notice p, .k-lernstand, .k-ring span) {
     color: var(--ink);
 }
 
-#theme-toggle:not(:checked) ~ .app :is(.progresslabel, .dashboard-fortschritt-beschriftung) {
+#theme-toggle:not(:checked) ~ .app :is(.dashboard-fortschritt-beschriftung) {
     font-size: .875rem;
 }
 
@@ -4664,7 +4466,6 @@ input[type=range] {
 /* --- 24.1 | DARK MODE – Textkontraste mehrerer Seiten --- */
 
 #theme-toggle:checked ~ .app .eyebrow,
-#theme-toggle:checked ~ .app .progresslabel,
 #theme-toggle:checked ~ .app .dashboard-fortschritt-beschriftung,
 #theme-toggle:checked ~ .app .footer,
 #theme-toggle:checked ~ .app .footer-link,
