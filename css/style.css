@@ -1,10 +1,46 @@
-/* NOODLE | Zentrales Stylesheet fuer alle zehn HTML-Seiten.
-   Aufbau: .klasse waehlt HTML-Elemente, var() nutzt Farbvariablen,
-   @media reagiert auf Bildschirmbreiten. Spätere Regeln überschreiben
-   ggf. frühere Regeln (CSS-Kaskade).
-   Kurze Regeln stehen in einer Zeile, laengere bleiben mehrzeilig. */
+/* ########################################################################
+   NOODLE – ZENTRALES STYLESHEET (style.css)
+   Alle zehn HTML-Seiten verwenden diese Datei.
 
-/* ===== 01 | Grundlagen: Variablen, Schrift und Box-Modell ===== */
+   AUFBAU UND ORIENTIERUNG
+   ALLGEMEIN = Regeln für das gemeinsame Seitenlayout und Bedienelemente.
+   GEMEINSAM = Bausteine, die mehrere Seiten verwenden können.
+   SEITENNAME = Regeln für die angegebene HTML-Seite.
+   LIGHT MODE / DARK MODE / WCAG = übergreifende Anpassungen.
+   RESERVE = ältere Bausteine ohne entsprechende Klasse im aktuellen HTML.
+
+   INHALTSVERZEICHNIS – per Strg + F nach Abschnittsnummer oder Seitenname suchen
+   01–06  Allgemeine Grundlagen, Navigation, Layout und responsive Regeln
+   07–14  Dashboard, Stundenplan, Abgaben, Noten, Klausuren, Krankmeldung, Tarife
+   15     Theme-Umschalter, Dark Mode, Tarifkosten, FAQ und Demo-Hinweise
+   16–21  Lizenzvergleich, Impressum, Module, Dokumente, Abgaben, Noten
+   22–26  Barrierefreiheit, Light Mode, Dark Mode und Layout-Ergänzungen
+
+   SEITENÜBERSICHT (zusätzlich gelten die gemeinsamen und Theme-/WCAG-Regeln)
+   index.html         07, 08
+   stundenplan.html   09, 15, 23, 24, 26
+   abgaben.html       10, 15, 20
+   noten.html         04 (Hero und ECTS), 11, 15, 21, 23, 24
+   module.html        04 (Hero), 18, 24, 25, 26
+   klausuren.html     12, 15, 23
+   dokumente.html     19, 15, 22, 23, 24, 26
+   krankmeldung.html  13, 15
+   tarife.html        04 (Tarifkarten), 14, 15, 16, 24
+   impressum.html     17, 15, 23, 24, 25
+
+   HINWEIS ZUR CSS-KASKADE
+   Die Reihenfolge der Regeln ist bewusst erhalten. Spätere Regeln können
+   frühere bei entsprechender Spezifität überschreiben. Deshalb stehen
+   einige Ergänzungen und Theme-Regeln weiter unten. Die Querverweise oben
+   helfen beim Auffinden. Responsive Regeln stehen beim zugehörigen Bereich.
+   ######################################################################## */
+
+/* ============================================================================
+   01 | ALLGEMEIN | Grundlagen: Farbvariablen, Schrift und Box-Modell
+   ============================================================================ */
+
+/* --- 01.1 | Zentrale Designvariablen --- */
+
 :root {
     --ink: #1c2231;
     --muted: #475569;
@@ -18,15 +54,20 @@
     --link: #00675d;
     --focus: #075985;
     --teal-dark: #08786d;
-    --radius: 19px
-;
+    --radius: 19px;
 }
 
+/* --- 01.2 | Box-Modell, Scrollverhalten und Grundschrift --- */
+
 /* Box-Modell: Innenabstände und Rahmen zählen zur angegebenen Breite. */
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 /* Weiches Scrollen beim Sprung zu einem Seitenabschnitt. */
-html { scroll-behavior: smooth; }
+html {
+    scroll-behavior: smooth;
+}
 
 /* Grundgestaltung der gesamten Seite: Schrift, Hintergrund und Zeilenhöhe. */
 body {
@@ -37,22 +78,74 @@ body {
     line-height: 1.5;
 }
 
-/* Links übernehmen die Textfarbe, sind standardmäßig nicht unterstrichen. */
-a { color: inherit; text-decoration: none; }
-button,input,select,textarea { font: inherit; }
-button { cursor: pointer; }
-h1,h2,h3,p { margin-top: 0; }
-h1 { font-size: clamp(27px,3vw,36px); line-height: 1.15; margin-bottom: 9px; }
-h2 { font-size: 19px; margin-bottom: 14px; }
-h3 { font-size: 16px; margin-bottom: 8px; }
-.muted,.card p { color: var(--muted); }
-.card strong { color: var(--ink); }
+/* --- 01.3 | Standardformatierung von Links, Formularen und Texten --- */
 
-/* ===== 02 | Navigation und Sidebar (alle Seiten) ===== */
-.app { display: flex; min-height: 100vh; }
-.app, .app * {
+/* Links übernehmen die Textfarbe, sind standardmäßig nicht unterstrichen. */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    font-size: clamp(27px,3vw,36px);
+    line-height: 1.15;
+    margin-bottom: 9px;
+}
+
+h2 {
+    font-size: 19px;
+    margin-bottom: 14px;
+}
+
+h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.muted,
+.card p {
+    color: var(--muted);
+}
+
+.card strong {
+    color: var(--ink);
+}
+
+/* ============================================================================
+   02 | ALLGEMEIN | Seitenlayout, Sidebar und Navigation
+   ============================================================================ */
+
+/* --- 02.1 | App-Container und Übergänge --- */
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.app,
+.app * {
     transition: color .2s ease, background-color .2s ease, border-color .2s ease;
 }
+
+/* --- 02.2 | Seitenspalte, Logo und Navigation --- */
 
 /* Fixierte linke Navigation mit eigener Breite und vertikaler Anordnung. */
 .sidebar {
@@ -68,6 +161,7 @@ h3 { font-size: 16px; margin-bottom: 8px; }
     height: 100vh;
     overflow-y: auto;
 }
+
 /* Logo-Bereich und dessen Abstand. */
 .brand {
     font-size: 30px;
@@ -75,14 +169,25 @@ h3 { font-size: 16px; margin-bottom: 8px; }
     letter-spacing: -1.5px;
     margin-left: 12px;
 }
-.brand span,.mobile-brand span { color: var(--teal); }
+
+.brand span,
+.mobile-brand span {
+    color: var(--teal);
+}
 
 /* Kleiner Slogan unter dem Logo. */
-
-.brand-caption { font-size: 11px; color: var(--muted); margin: 0 12px 31px; }
+.brand-caption {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 0 12px 31px;
+}
 
 /* Fixierte linke Navigation mit eigener Breite und vertikaler Anordnung. */
-.sidebar nav { display: flex; flex-direction: column; gap: 6px; }
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
 
 /* Einzelner Navigationslink mit Icon und Text. */
 .navlink {
@@ -97,7 +202,10 @@ h3 { font-size: 16px; margin-bottom: 8px; }
 }
 
 /* Trennung  Hochschulbereich von den Studierendenfunktionen. */
-.navlink[href$="tarife.html"] { position: relative; }
+.navlink[href$="tarife.html"] {
+    position: relative;
+}
+
 .navlink[href$="tarife.html"]::before {
     content: "";
     position: absolute;
@@ -107,10 +215,18 @@ h3 { font-size: 16px; margin-bottom: 8px; }
     height: 1px;
     background: var(--line);
 }
-.navlink:hover { background: #f1f7f6; }
+
+.navlink:hover {
+    background: #f1f7f6;
+}
 
 /* Markiert die aktuell ausgewählte Seite in der Navigation. */
-.navlink.active { background: var(--navy); color: #fff; }
+.navlink.active {
+    background: var(--navy);
+    color: #fff;
+}
+
+/* --- 02.3 | Navigationssymbole (SVG-Masken) für alle Seitenlinks --- */
 
 /* Navigationssymbol; CSS-Masken formen das Icon aus einer SVG-Grafik. */
 .navicon {
@@ -128,55 +244,71 @@ h3 { font-size: 16px; margin-bottom: 8px; }
     mask-size: contain;
     transition: transform .18s ease;
 }
+
 /* SVG-Symbol für den Navigationslink zur Seite index.html. */
 .navlink[href$="index.html"] .navicon {
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='8' height='8' rx='2'/%3E%3Crect x='13' y='3' width='8' height='5' rx='2'/%3E%3Crect x='13' y='10' width='8' height='11' rx='2'/%3E%3Crect x='3' y='13' width='8' height='8' rx='2'/%3E%3C/svg%3E");
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='8' height='8' rx='2'/%3E%3Crect x='13' y='3' width='8' height='5' rx='2'/%3E%3Crect x='13' y='10' width='8' height='11' rx='2'/%3E%3Crect x='3' y='13' width='8' height='8' rx='2'/%3E%3C/svg%3E");
 }
+
 /* SVG-Symbol für den Navigationslink zur Seite stundenplan.html. */
 .navlink[href$="stundenplan.html"] .navicon {
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2'/%3E%3C/svg%3E");
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2'/%3E%3C/svg%3E");
 }
+
 /* SVG-Symbol für den Navigationslink zur Seite abgaben.html. */
 .navlink[href$="abgaben.html"] .navicon {
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4H5a2 2 0 0 0-2 2v14h18V6a2 2 0 0 0-2-2h-3M8 3h8v4H8zM7 14l3 3 7-7'/%3E%3C/svg%3E");
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4H5a2 2 0 0 0-2 2v14h18V6a2 2 0 0 0-2-2h-3M8 3h8v4H8zM7 14l3 3 7-7'/%3E%3C/svg%3E");
 }
+
 /* SVG-Symbol für den Navigationslink zur Seite noten.html. */
 .navlink[href$="noten.html"] .navicon {
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V4M4 20h17M7 16l4-5 3 2 5-7'/%3E%3C/svg%3E");
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V4M4 20h17M7 16l4-5 3 2 5-7'/%3E%3C/svg%3E");
 }
+
 /* SVG-Symbol für den Navigationslink zur Seite module.html. */
 .navlink[href$="module.html"] .navicon {
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5c3-1 6 0 8 2v14c-2-2-5-3-8-2zM20 5c-3-1-6 0-8 2v14c2-2 5-3 8-2z'/%3E%3C/svg%3E");
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5c3-1 6 0 8 2v14c-2-2-5-3-8-2zM20 5c-3-1-6 0-8 2v14c2-2 5-3 8-2z'/%3E%3C/svg%3E");
 }
+
 /* SVG-Symbol für den Navigationslink zur Seite klausuren.html. */
 .navlink[href$="klausuren.html"] .navicon {
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
 }
+
 /* SVG-Symbol für den Navigationslink zur Seite dokumente.html. */
 .navlink[href$="dokumente.html"] .navicon {
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h8l5 5v13H6zM14 3v6h5M9 14h7M9 17h7'/%3E%3C/svg%3E");
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h8l5 5v13H6zM14 3v6h5M9 14h7M9 17h7'/%3E%3C/svg%3E");
 }
+
 /* SVG-Symbol für den Navigationslink zur Seite krankmeldung.html. */
 .navlink[href$="krankmeldung.html"] .navicon {
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z'/%3E%3Cpath d='M9 12h6M12 9v6'/%3E%3C/svg%3E");
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z'/%3E%3Cpath d='M9 12h6M12 9v6'/%3E%3C/svg%3E");
 }
+
 /* SVG-Symbol für den Navigationslink zur Seite tarife.html. */
 .navlink[href$="tarife.html"] .navicon {
     -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 9h.01M15 9h.01M9 12h.01M15 12h.01'/%3E%3C/svg%3E");
     mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 9h.01M15 9h.01M9 12h.01M15 12h.01'/%3E%3C/svg%3E");
 }
-.navlink:hover .navicon { transform: scale(1.08); }
+
+.navlink:hover .navicon {
+    transform: scale(1.08);
+}
 
 /* Einzelner Navigationslink mit Icon und Text. */
-.navlink.active .navicon { background-color: var(--mint); }
+.navlink.active .navicon {
+    background-color: var(--mint);
+}
+
+/* --- 02.4 | Benutzerbereich --- */
 
 /* Benutzerinformationen am unteren Ende der Navigation; margin-top: auto schiebt sie nach unten. */
 .sidebar-bottom {
@@ -187,7 +319,12 @@ h3 { font-size: 16px; margin-bottom: 8px; }
     padding: 18px 10px 0;
     border-top: 1px solid var(--line);
 }
-.sidebar-bottom small { display: block; color: var(--muted); font-size: 11px; }
+
+.sidebar-bottom small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+}
 
 /* Runder Kreis mit dem Anfangsbuchstaben des Benutzers. */
 .avatar {
@@ -201,8 +338,18 @@ h3 { font-size: 16px; margin-bottom: 8px; }
     font-weight: 800;
 }
 
-/* ===== 03 | Hauptbereich, Kopfzeile und Suche (alle Seiten) ===== */
-.mainwrap { min-width: 0; flex: 1; }
+/* ============================================================================
+   03 | ALLGEMEIN | Hauptinhalt, Kopfzeile und Suche
+   ============================================================================ */
+
+/* --- 03.1 | Hauptcontainer --- */
+
+.mainwrap {
+    min-width: 0;
+    flex: 1;
+}
+
+/* --- 03.2 | Kopfzeile und globale Suche --- */
 
 /* Obere Leiste mit Suche, Semester und Benachrichtigung. */
 .topbar {
@@ -242,6 +389,8 @@ h3 { font-size: 16px; margin-bottom: 8px; }
     color: #00675d;
     font-weight: 700;
 }
+
+/* --- 03.3 | Semester und Benachrichtigungen --- */
 
 /* Gruppiert Semesteranzeige und Benachrichtigung. */
 .top-actions {
@@ -285,12 +434,25 @@ h3 { font-size: 16px; margin-bottom: 8px; }
     stroke-linejoin: round;
     transition: fill .15s ease;
 }
-.notification:hover .notification-icon { fill: currentColor; }
+
+.notification:hover .notification-icon {
+    fill: currentColor;
+}
 
 /* Bei null dringenden Abgaben Klasse setzen und Titel sowie aria-label im HTML anpassen. */
-.notification--neutral { color: #68737d; }
-.notification--neutral span { display: none; }
-.notification:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 50%; }
+.notification--neutral {
+    color: #68737d;
+}
+
+.notification--neutral span {
+    display: none;
+}
+
+.notification:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 50%;
+}
 
 /* Roter Benachrichtigungszähler oben rechts an der Glocke. */
 .notification span {
@@ -305,18 +467,29 @@ h3 { font-size: 16px; margin-bottom: 8px; }
     right: 2px;
 }
 
+/* --- 03.4 | Seiteninhalt und Überschriften --- */
+
 /* Alternative Logoanzeige, hier standardmäßig ausgeblendet. */
-.mobile-brand { display: none; }
+.mobile-brand {
+    display: none;
+}
 
 /* Hauptinhalt mit maximaler Breite und flexiblen Seitenabständen. */
-
-.content { max-width: 1440px; margin: auto; padding: 36px clamp(20px,4vw,54px) 30px; }
+.content {
+    max-width: 1440px;
+    margin: auto;
+    padding: 36px clamp(20px,4vw,54px) 30px;
+}
 
 /* Überschriftenbereich am Seitenanfang. */
-.page-heading { margin-bottom: 26px; }
+.page-heading {
+    margin-bottom: 26px;
+}
 
 /* Überschriftenbereich am Seitenanfang. */
-.page-heading .muted { margin: 0; }
+.page-heading .muted {
+    margin: 0;
+}
 
 /* Kleine farbige Überschrift oberhalb des Seitentitels. */
 .eyebrow {
@@ -327,7 +500,12 @@ h3 { font-size: 16px; margin-bottom: 8px; }
     margin-bottom: 9px;
 }
 
-/* ===== 04 | Gemeinsame Bausteine: Karten, Raster, Listen und Formulare ===== */
+/* ============================================================================
+   04 | GEMEINSAM | Wiederverwendbare Bausteine und ältere Vorlagen
+   ============================================================================ */
+
+/* --- 04.1 | GEMEINSAM – Hero-Informationsbox (Module und Noten) --- */
+
 .hero {
     background: var(--navy);
     color: white;
@@ -342,8 +520,14 @@ h3 { font-size: 16px; margin-bottom: 8px; }
 }
 
 /* Gestaltung der Überschrift innerhalb dieses Bereichs. */
-.hero h2 { font-size: 29px; margin: 12px 0 4px; }
-.hero p { color: #c7cbd6; }
+.hero h2 {
+    font-size: 29px;
+    margin: 12px 0 4px;
+}
+
+.hero p {
+    color: #c7cbd6;
+}
 
 /* Kleine Überschrift innerhalb der Informationsbox. */
 .hero-kicker {
@@ -360,6 +544,7 @@ h3 { font-size: 16px; margin-bottom: 8px; }
     gap: 8px;
     margin: 18px 0;
 }
+
 .hero-badges span {
     font-size: 12px;
     background: #343b4c;
@@ -368,7 +553,12 @@ h3 { font-size: 16px; margin-bottom: 8px; }
 }
 
 /* Allgemeine große Informationsbox; für bestehende Unterseiten erhalten. */
-.hero .hero-hint { font-size: 12px; margin-bottom: 0; }
+.hero .hero-hint {
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+/* --- 04.2 | NOTEN – ECTS-Kreis im gemeinsamen Hero-Bereich --- */
 
 /* Kreisförmige Fortschrittsanzeige mit Farbverlauf. */
 .ects-ring {
@@ -392,17 +582,35 @@ h3 { font-size: 16px; margin-bottom: 8px; }
     justify-content: center;
     align-items: center;
 }
-.ring-inner strong { font-size: 43px; line-height: 1.1; }
-.ring-inner span { font-size: 13px; color: #cbd1dd; }
+
+.ring-inner strong {
+    font-size: 43px;
+    line-height: 1.1;
+}
+
+.ring-inner span {
+    font-size: 13px;
+    color: #cbd1dd;
+}
+
+/* --- 04.3 | GEMEINSAM – Raster und Inhaltskarten --- */
 
 /* Gemeinsames Raster; gap bestimmt den Abstand zwischen Elementen. */
-.grid { display: grid; gap: 20px; margin-bottom: 20px; }
-/* Raster mit zwei gleich breiten Spalten. */
+.grid {
+    display: grid;
+    gap: 20px;
+    margin-bottom: 20px;
+}
 
-.two { grid-template-columns: repeat(2,minmax(0,1fr)); }
+/* Raster mit zwei gleich breiten Spalten. */
+.two {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+}
 
 /* Raster mit drei gleich breiten Spalten. */
-.three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.three {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+}
 
 /* Gemeinsame Inhaltsbox mit Rahmen, Schatten und vertikaler Flex-Anordnung. */
 .card {
@@ -418,30 +626,54 @@ h3 { font-size: 16px; margin-bottom: 8px; }
 }
 
 /* Gemeinsames Raster; gap bestimmt den Abstand zwischen Elementen. */
-.grid>.card { margin-bottom: 0; }
+.grid>.card {
+    margin-bottom: 0;
+}
 
 /* Gestaltung der Überschrift innerhalb dieses Bereichs. */
-
-.card h2 { color: var(--ink); }
+.card h2 {
+    color: var(--ink);
+}
 
 /* Gestaltung der kleineren Überschrift. */
-.card h3 { color: var(--ink); }
-.card p { font-size: 14px; }
+.card h3 {
+    color: var(--ink);
+}
+
+.card p {
+    font-size: 14px;
+}
 
 /* Sonderregel für das letzte Element, um überflüssige Abstände oder Trennlinien zu vermeiden. */
-.card p:last-child { margin-bottom: 0; }
+.card p:last-child {
+    margin-bottom: 0;
+}
+
+/* --- 04.4 | GEMEINSAM – Pastellvarianten und Kennzahlen --- */
 
 /* Mintfarbene Variante einer Box. */
-.mint { background: #ddf6ef; border-color: #d5eee8; }
+.mint {
+    background: #ddf6ef;
+    border-color: #d5eee8;
+}
 
 /* Lavendelfarbene Variante einer Box. */
-.lavender { background: #f1edf9; border-color: #eae5f4; }
+.lavender {
+    background: #f1edf9;
+    border-color: #eae5f4;
+}
 
 /* Pfirsichfarbene Variante einer Box. */
-.peach { background: #fff1e8; border-color: #f8e9df; }
+.peach {
+    background: #fff1e8;
+    border-color: #f8e9df;
+}
 
 /* Hellblaue Variante einer Box. */
-.pale { background: #f0f4fb; border-color: #e8edf5; }
+.pale {
+    background: #f0f4fb;
+    border-color: #e8edf5;
+}
 
 /* Große hervorgehobene Kennzahl. */
 .stat-number {
@@ -454,7 +686,13 @@ h3 { font-size: 16px; margin-bottom: 8px; }
 }
 
 /* Kleinere Einheit neben einer Kennzahl. */
-.stat-unit { font-size: 18px; font-weight: 500; letter-spacing: 0; }
+.stat-unit {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+/* --- 04.5 | GEMEINSAM – Schaltflächen und Links --- */
 
 /* Gemeinsame Schaltfläche; margin-top: auto positioniert sie am unteren Rand einer Flex-Box. */
 .btn {
@@ -469,10 +707,16 @@ h3 { font-size: 16px; margin-bottom: 8px; }
 }
 
 /* Dunkle Schaltflächenvariante mit weißer Schrift. */
-.btn.dark { background: #1b2030; color: #fff; }
+.btn.dark {
+    background: #1b2030;
+    color: #fff;
+}
 
 /* Dezente helle Schaltflächenvariante. */
-.btn.subtle { background: #e9f1f0; color: #245d57; }
+.btn.subtle {
+    background: #e9f1f0;
+    color: #245d57;
+}
 
 /* Hervorgehobener Textlink. */
 .text-link {
@@ -483,8 +727,14 @@ h3 { font-size: 16px; margin-bottom: 8px; }
     margin-top: 35px;
 }
 
+/* --- 04.6 | RESERVE – Listen, Statuspunkte und Chips --- */
+
 /* Liste ohne standardmäßige Aufzählungszeichen. */
-.clean-list { padding: 0; list-style: none; margin: 0; }
+.clean-list {
+    padding: 0;
+    list-style: none;
+    margin: 0;
+}
 
 /* Einzelner Listeneintrag mit Abständen und Trennlinie. */
 .clean-list li {
@@ -496,9 +746,20 @@ h3 { font-size: 16px; margin-bottom: 8px; }
 }
 
 /* Sonderregel für das letzte Element, um überflüssige Abstände oder Trennlinien zu vermeiden. */
-.clean-list li:last-child { border: 0; }
-.clean-list strong { font-size: 13px; display: block; }
-.clean-list small { display: block; font-size: 12px; color: var(--muted); }
+.clean-list li:last-child {
+    border: 0;
+}
+
+.clean-list strong {
+    font-size: 13px;
+    display: block;
+}
+
+.clean-list small {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+}
 
 /* Kleiner runder Statuspunkt. */
 .dot {
@@ -511,13 +772,19 @@ h3 { font-size: 16px; margin-bottom: 8px; }
 }
 
 /* Roter Hintergrund für Statusmarkierungen. */
-.red { background: #8b2020; }
+.red {
+    background: #8b2020;
+}
 
 /* Orangefarbener Hintergrund für Statusmarkierungen. */
-.amber { background: #854d0e; }
+.amber {
+    background: #854d0e;
+}
 
 /* Schwarzer Hintergrund für Statusmarkierungen. */
-.black { background: #000; }
+.black {
+    background: #000;
+}
 
 /* Flex-Raster für kleine Textfelder mit automatischem Umbruch. */
 .chipset {
@@ -526,8 +793,10 @@ h3 { font-size: 16px; margin-bottom: 8px; }
     gap: 8px;
     margin: 0 0 16px 0;
 }
+
 /* Flex-Raster für kleine Textfelder mit automatischem Umbruch. */
-.chipset span,.chipset a {
+.chipset span,
+.chipset a {
     border: 1px solid #dfe7e6;
     background: #fff;
     border-radius: 999px;
@@ -535,8 +804,13 @@ h3 { font-size: 16px; margin-bottom: 8px; }
     font-size: 12px;
     color: #46515b;
 }
+
+/* --- 04.7 | RESERVE – allgemeine Fortschrittsbalken --- */
+
 /* Äußerer Bereich eines Fortschrittsbalkens. */
-.progressline { margin: 14px 0 19px; }
+.progressline {
+    margin: 14px 0 19px;
+}
 
 /* Beschriftung und Prozentwert nebeneinander. */
 .progresslabel {
@@ -556,16 +830,26 @@ h3 { font-size: 16px; margin-bottom: 8px; }
 }
 
 /* Farbige Füllung des Balkens; die Breite bestimmt den sichtbaren Fortschritt. */
-.fill { height: 100%; background: #08786d; border-radius: 999px; }
+.fill {
+    height: 100%;
+    background: #08786d;
+    border-radius: 999px;
+}
+
+/* --- 04.8 | GEMEINSAM – Tabellen und Statuskennzeichnungen --- */
 
 /* Erlaubt horizontales Scrollen bei breiten Tabellen. */
-.tablewrap { overflow-x: auto; }
+.tablewrap {
+    overflow-x: auto;
+}
+
 table {
     border-collapse: collapse;
     width: 100%;
     font-size: 13px;
     min-width: 540px;
 }
+
 th {
     text-align: left;
     color: #475569;
@@ -574,8 +858,16 @@ th {
     letter-spacing: .6px;
     background: #f8f9fa;
 }
-td,th { padding: 14px 12px; border-bottom: 1px solid #eef0f2; }
-td { vertical-align: middle; }
+
+td,
+th {
+    padding: 14px 12px;
+    border-bottom: 1px solid #eef0f2;
+}
+
+td {
+    vertical-align: middle;
+}
 
 /* Kleine abgerundete Statusanzeige. */
 .pill {
@@ -590,16 +882,31 @@ td { vertical-align: middle; }
 }
 
 /* Kleine abgerundete Statusanzeige. */
-.pill.success { background: #d9f4e8; color: #14544b; }
+.pill.success {
+    background: #d9f4e8;
+    color: #14544b;
+}
 
 /* Kleine abgerundete Statusanzeige. */
-.pill.warning { background: #fff0d3; color: #854d0e; }
+.pill.warning {
+    background: #fff0d3;
+    color: #854d0e;
+}
 
 /* Kleine abgerundete Statusanzeige. */
-.pill.danger { background: #ffe1e1; color: #8b2020; }
+.pill.danger {
+    background: #ffe1e1;
+    color: #8b2020;
+}
+
+/* --- 04.9 | GEMEINSAM – Formulare (Abgaben, Noten, Krankmeldung, Tarife) --- */
 
 /* Zweispaltiges Raster für Formularfelder. */
-.form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+}
 
 /* Gestaltung der Eingabefelder und Beschriftungen eines Demoformulars. */
 .demo-form label {
@@ -612,7 +919,9 @@ td { vertical-align: middle; }
 }
 
 /* Gestaltung der Eingabefelder und Beschriftungen eines Demoformulars. */
-.demo-form input,.demo-form select,.demo-form textarea {
+.demo-form input,
+.demo-form select,
+.demo-form textarea {
     width: 100%;
     min-width: 0;
     border: 1px solid var(--border-control);
@@ -624,7 +933,13 @@ td { vertical-align: middle; }
 }
 
 /* Hinweis zum Formular. */
-.demo-note { font-size: 12px !important; color: #7c6b50 !important; margin-top: 14px; }
+.demo-note {
+    font-size: 12px !important;
+    color: #7c6b50 !important;
+    margin-top: 14px;
+}
+
+/* --- 04.10 | RESERVE – ältere Dokumentzeilen und Dateisymbole (aktuell .dok- siehe 19) --- */
 
 /* Einzelne Dokumentzeile mit Icon und Informationen. */
 .document-row {
@@ -636,9 +951,21 @@ td { vertical-align: middle; }
 }
 
 /* Textbereich eines Dokuments. */
-.document-meta { flex: 1; min-width: 0; }
-.document-meta strong { font-size: 13px; display: block; overflow-wrap: anywhere; }
-.document-meta small { font-size: 12px; color: var(--muted); }
+.document-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.document-meta strong {
+    font-size: 13px;
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.document-meta small {
+    font-size: 12px;
+    color: var(--muted);
+}
 
 /* Kennzeichnung des Dateityps. */
 .file-icon {
@@ -650,8 +977,13 @@ td { vertical-align: middle; }
     font-weight: 800;
 }
 
+/* --- 04.11 | RESERVE – Demo-Beschriftung und Schieberegler --- */
+
 /* Kleine Demo-Beschriftung. */
-.demo-label { font-size: 11px; color: #475569; }
+.demo-label {
+    font-size: 11px;
+    color: #475569;
+}
 
 /* Beschriftung der beiden Enden eines Schiebereglers. */
 .range-ends {
@@ -660,19 +992,41 @@ td { vertical-align: middle; }
     font-size: 11px;
     color: var(--muted);
 }
-input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
+
+input[type=range] {
+    accent-color: #08786d;
+    width: 100%;
+    margin: 20px 0;
+}
+
+/* --- 04.12 | TARIFE – Basislayout der Lizenzkarten (Erweiterungen siehe 14–16) --- */
 
 /* Vertikale Anordnung einer Tarifkarte. */
-.plan { display: flex; flex-direction: column; gap: 12px; }
+.plan {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
 
 /* Vertikale Anordnung einer Tarifkarte. */
-.plan .btn { align-self: flex-start; margin-top: auto; }
+.plan .btn {
+    align-self: flex-start;
+    margin-top: auto;
+}
 
 /* Vertikale Anordnung einer Tarifkarte. */
-.plan.featured { border: 2px solid #5dcab9; }
+.plan.featured {
+    border: 2px solid #5dcab9;
+}
 
 /* Vertikale Anordnung einer Tarifkarte. */
-.plan hr { border: 0; border-top: 1px solid #e8ebee; width: 100%; }
+.plan hr {
+    border: 0;
+    border-top: 1px solid #e8ebee;
+    width: 100%;
+}
+
+/* --- 04.13 | RESERVE – Bannervorschau --- */
 
 /* Vorschau eines farbigen Banners. */
 .banner-preview {
@@ -687,10 +1041,21 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     gap: 6px;
     text-align: center;
 }
-.banner-preview strong { font-size: 23px; }
-.banner-preview small { opacity: .8; }
 
-/* ===== 05 | Fusszeile und Screenreader ===== */
+.banner-preview strong {
+    font-size: 23px;
+}
+
+.banner-preview small {
+    opacity: .8;
+}
+
+/* ============================================================================
+   05 | ALLGEMEIN | Fußzeile und Screenreader-Hilfsklasse
+   ============================================================================ */
+
+/* --- 05.1 | Gemeinsame Fußzeile --- */
+
 .footer {
     color: #475569;
     font-size: 11px;
@@ -704,7 +1069,11 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
 }
 
 /* Roter, fettgedruckter Hinweis zum Studentenprojekt */
-.footer span { color: #c62828; font-weight: 700; font-size: 13px; }
+.footer span {
+    color: #c62828;
+    font-weight: 700;
+    font-size: 13px;
+}
 
 /* Link in der Fußzeile. */
 .footer-link {
@@ -714,7 +1083,12 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     white-space: nowrap;
 }
 
-.footer-link:hover { color: var(--link); text-decoration: underline; }
+.footer-link:hover {
+    color: var(--link);
+    text-decoration: underline;
+}
+
+/* --- 05.2 | Visuell versteckte, zugängliche Texte (.sr-only) --- */
 
 /* Visuell versteckter Text, der für Screenreader verfügbar bleibt. */
 .sr-only {
@@ -729,18 +1103,37 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border: 0;
 }
 
-/* ===== 06 | Responsive Grundgestaltung ===== */
+/* ============================================================================
+   06 | ALLGEMEIN | Responsive Grundgestaltung (Media Queries)
+   ============================================================================ */
+
+/* --- 06.1 | Bis 1100 px – Sidebar und Kartenraster --- */
+
 @media (max-width:1100px) {
-        /* Fixierte linke Navigation mit eigener Breite und vertikaler Anordnung. */
-    .sidebar { width: 220px; }
+    /* Fixierte linke Navigation mit eigener Breite und vertikaler Anordnung. */
+    .sidebar {
+        width: 220px;
+    }
+
     /* Raster mit drei gleich breiten Spalten. */
-    .three { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .three {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
     /* Abgerundete Semesteranzeige. */
-    .term { display: none; }
+    .term {
+        display: none;
+    }
 }
+
+/* --- 06.2 | Bis 760 px – mobile Navigation und einspaltige Inhalte --- */
+
 @media (max-width:760px) {
     /* Flex-Container für Navigation links und Hauptinhalt rechts. */
-    .app { display: block; }
+    .app {
+        display: block;
+    }
+
     /* Fixierte linke Navigation mit eigener Breite und vertikaler Anordnung. */
     .sidebar {
         position: relative;
@@ -750,60 +1143,153 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
         overflow: visible;
         padding: 15px;
     }
+
     /* Fixierte linke Navigation mit eigener Breite und vertikaler Anordnung. */
     .sidebar nav {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
         padding-bottom: 6px;
     }
+
     /* Einzelner Navigationslink mit Icon und Text. */
-    .navlink { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: 12px; padding: 9px 8px; gap: 7px; }
+    .navlink {
+        min-width: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        font-size: 12px;
+        padding: 9px 8px;
+        gap: 7px;
+    }
+
     .navlink[href$="tarife.html"]::before {
         display: none;
     }
+
     /* Benutzerinformationen am unteren Ende der Navigation; margin-top: auto schiebt sie nach unten. */
-    .sidebar-bottom,.brand-caption { display: none; }
+    .sidebar-bottom,
+    .brand-caption {
+        display: none;
+    }
+
     /* Logo-Bereich und dessen Abstand. */
-    .brand { font-size: 24px; margin-bottom: 10px; }
+    .brand {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
     /* Obere Leiste mit Suche, Semester und Benachrichtigung. */
-    .topbar { padding: 13px 16px; min-height: 64px; }
+    .topbar {
+        padding: 13px 16px;
+        min-height: 64px;
+    }
+
     /* Flex-Container für Suchfeld und Filterlink. */
-    .search-area { max-width: none; min-width: 0; flex-wrap: wrap; }
-    .search-area input { min-width: 0; }
+    .search-area {
+        max-width: none;
+        min-width: 0;
+        flex-wrap: wrap;
+    }
+
+    .search-area input {
+        min-width: 0;
+    }
+
     /* Link zur Such- und Filterhilfe. */
-    .search-link { display: inline-flex; align-items: center; min-height: 24px; white-space: normal; }
+    .search-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 24px;
+        white-space: normal;
+    }
+
     /* Hauptinhalt mit maximaler Breite und flexiblen Seitenabständen. */
-    .content { padding: 25px 16px; }
+    .content {
+        padding: 25px 16px;
+    }
+
     /* Allgemeine große Informationsbox; für bestehende Unterseiten erhalten. */
-    .hero { padding: 24px; align-items: flex-start; }
+    .hero {
+        padding: 24px;
+        align-items: flex-start;
+    }
+
     /* Kreisförmige Fortschrittsanzeige mit Farbverlauf. */
-    .ects-ring { width: 116px; height: 116px; }
+    .ects-ring {
+        width: 116px;
+        height: 116px;
+    }
+
     /* Innerer Kreis mit zentriertem Text. */
-    .ring-inner { width: 91px; height: 91px; }
+    .ring-inner {
+        width: 91px;
+        height: 91px;
+    }
+
     /* Hervorgehobener Text bzw. Kennzahl. */
-    .ring-inner strong { font-size: 29px; }
+    .ring-inner strong {
+        font-size: 29px;
+    }
+
     /* Gestaltung des inneren Textelements. */
-    .ring-inner span { font-size: 10px; }
+    .ring-inner span {
+        font-size: 10px;
+    }
+
     /* Gestaltung der Überschrift innerhalb dieses Bereichs. */
-    .hero h2 { font-size: 22px; }
+    .hero h2 {
+        font-size: 22px;
+    }
+
     /* Raster mit zwei gleich breiten Spalten. */
-    .two,.three { grid-template-columns: 1fr; }
+    .two,
+    .three {
+        grid-template-columns: 1fr;
+    }
+
     /* Gemeinsame Inhaltsbox mit Rahmen, Schatten und vertikaler Flex-Anordnung. */
-    .card { padding: 20px; }
+    .card {
+        padding: 20px;
+    }
+
     /* Zweispaltiges Raster für Formularfelder. */
-    .form-grid { grid-template-columns: 1fr; }
-}
-@media (max-width:420px) {
-    /* Allgemeine große Informationsbox; für bestehende Unterseiten erhalten. */
-    .hero { flex-direction: column-reverse; align-items: center; }
-    .hero-info { width: 100%; }
-    /* Gruppiert Semesteranzeige und Benachrichtigung. */
-    .topbar { flex-wrap: wrap; gap: 8px; }
-    .search-area { flex-basis: 100%; }
-    .top-actions { display: flex; margin-left: auto; }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
-/* ===== 07 | Dashboard (index.html): Modulraster ===== */
+/* --- 06.3 | Bis 420 px – kleine Displays --- */
+
+@media (max-width:420px) {
+    /* Allgemeine große Informationsbox; für bestehende Unterseiten erhalten. */
+    .hero {
+        flex-direction: column-reverse;
+        align-items: center;
+    }
+
+    .hero-info {
+        width: 100%;
+    }
+
+    /* Gruppiert Semesteranzeige und Benachrichtigung. */
+    .topbar {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .search-area {
+        flex-basis: 100%;
+    }
+
+    .top-actions {
+        display: flex;
+        margin-left: auto;
+    }
+}
+
+/* ============================================================================
+   07 | DASHBOARD | Älteres Modulraster (index.html; Reserve)
+   ============================================================================ */
+
 /* Bisheriges Modulraster, aus Kompatibilitätsgründen erhalten. */
 .module-grid {
     display: grid;
@@ -811,6 +1297,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     gap: 10px;
     margin-bottom: 20px;
 }
+
 /* Gestaltung der einzelnen Modulboxen */
 .module-grid span {
     display: flex;
@@ -828,7 +1315,12 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     overflow-wrap: anywhere;
 }
 
-/* ===== 08 | Dashboard: Studienfortschritt, Noten, Abgaben und Klausuren ===== */
+/* ============================================================================
+   08 | DASHBOARD | Studienfortschritt, Noten, Abgaben, Klausuren (index.html)
+   ============================================================================ */
+
+/* --- 08.1 | Studienfortschritt und ECTS-Kreis --- */
+
 /* Dunkle Studienfortschrittsbox; Flexbox ordnet Studieninformationen und ECTS-Kreis nebeneinander an. */
 .dashboard-studienfortschritt {
     background: var(--navy);
@@ -842,9 +1334,17 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     gap: 24px;
     margin-bottom: 20px;
 }
+
 /* Gestaltung der Überschrift innerhalb dieses Bereichs. */
-.dashboard-studienfortschritt h2 { font-size: 29px; margin: 12px 0 4px; }
-.dashboard-studienfortschritt p { color: #c7cbd6; }
+.dashboard-studienfortschritt h2 {
+    font-size: 29px;
+    margin: 12px 0 4px;
+}
+
+.dashboard-studienfortschritt p {
+    color: #c7cbd6;
+}
+
 /* Kleine türkise Überschrift DEIN STUDIENFORTSCHRITT. */
 .dashboard-fortschritt-titel {
     font-size: 11px;
@@ -852,6 +1352,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     letter-spacing: 1.5px;
     color: #7fdfd0;
 }
+
 /* Container für die Semesterkennzeichnung. */
 .dashboard-semester {
     display: flex;
@@ -859,12 +1360,14 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     gap: 8px;
     margin: 18px 0;
 }
+
 .dashboard-semester span {
     font-size: 12px;
     background: #343b4c;
     padding: 7px 10px;
     border-radius: 999px;
 }
+
 /* Äußerer ECTS-Kreis; conic-gradient färbt den Anteil aus --progress ein (Wert im HTML). */
 .dashboard-ects-ring {
     width: 172px;
@@ -875,6 +1378,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     display: grid;
     place-items: center;
 }
+
 /* Dunkler Innenkreis; Flexbox zentriert ECTS-Zahl und Beschriftung. */
 .dashboard-ects-innen {
     width: 137px;
@@ -886,20 +1390,35 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     justify-content: center;
     align-items: center;
 }
-.dashboard-ects-innen strong { font-size: 43px; line-height: 1.1; }
-.dashboard-ects-innen span { font-size: 13px; color: #cbd1dd; }
+
+.dashboard-ects-innen strong {
+    font-size: 43px;
+    line-height: 1.1;
+}
+
+.dashboard-ects-innen span {
+    font-size: 13px;
+    color: #cbd1dd;
+}
+
+/* --- 08.2 | Mittlere Bildschirmbreiten – ECTS-Kreise (Dashboard und Noten) --- */
+
 @media (min-width: 761px) and (max-width: 800px) {
     .ects-ring,
     .dashboard-ects-ring {
         width: 150px;
         height: 150px;
     }
+
     .ring-inner,
     .dashboard-ects-innen {
         width: 120px;
         height: 120px;
     }
 }
+
+/* --- 08.3 | Notendurchschnitt --- */
+
 /* Große fett gedruckte Zahl für den aktuellen Notendurchschnitt. */
 .dashboard-notenschnitt {
     font-size: 60px;
@@ -909,8 +1428,16 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     line-height: 1.2;
     margin: 10px 0 5px;
 }
+
+/* --- 08.4 | Wichtige Abgaben und Statuspunkte --- */
+
 /* Liste der wichtigen Abgaben ohne normale Aufzählungszeichen. */
-.dashboard-abgabenliste { padding: 0; list-style: none; margin: 0; }
+.dashboard-abgabenliste {
+    padding: 0;
+    list-style: none;
+    margin: 0;
+}
+
 /* Einzelner Listeneintrag mit Abständen und Trennlinie. */
 .dashboard-abgabenliste li {
     display: flex;
@@ -919,10 +1446,23 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     padding: 11px 0;
     border-bottom: 1px solid rgba(80,90,105,.11);
 }
+
 /* Sonderregel für das letzte Element, um überflüssige Abstände oder Trennlinien zu vermeiden. */
-.dashboard-abgabenliste li:last-child { border: 0; }
-.dashboard-abgabenliste strong { font-size: 13px; display: block; }
-.dashboard-abgabenliste small { display: block; font-size: 12px; color: var(--muted); }
+.dashboard-abgabenliste li:last-child {
+    border: 0;
+}
+
+.dashboard-abgabenliste strong {
+    font-size: 13px;
+    display: block;
+}
+
+.dashboard-abgabenliste small {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+}
+
 /* Form und Größe des runden Statuspunkts vor einer Abgabe. */
 .dashboard-statuspunkt {
     width: 9px;
@@ -932,12 +1472,24 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-radius: 50%;
     margin-right: 4px;
 }
+
 /* Rote Farbe für offene oder in Bearbeitung befindliche Abgaben im aktuellen Dashboard. */
-.dashboard-status-rot { background: #8b2020; }
+.dashboard-status-rot {
+    background: #8b2020;
+}
+
 /* Orange Farbe für geplante Abgaben im aktuellen Dashboard. */
-.dashboard-status-orange { background: #854d0e; }
+.dashboard-status-orange {
+    background: #854d0e;
+}
+
+/* --- 08.5 | Lernfortschrittsbalken --- */
+
 /* Abstände um den Lernfortschrittsbereich einer Klausur. */
-.dashboard-lernfortschritt { margin: 0px 0 28px; }
+.dashboard-lernfortschritt {
+    margin: 0px 0 28px;
+}
+
 /* Flexbox verteilt den Text Lernfortschritt links und den Prozentwert rechts. */
 .dashboard-fortschritt-beschriftung {
     display: flex;
@@ -946,6 +1498,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     color: #5e6572;
     margin-bottom: 7px;
 }
+
 /* Graue Grundfläche des Balkens; overflow: hidden hält die Füllung innerhalb der Rundung. */
 .dashboard-fortschritt-balken {
     height: 9px;
@@ -953,16 +1506,26 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-radius: 999px;
     overflow: hidden;
 }
+
 /* Türkise Füllung; die Breite wird im HTML angegeben (z. B. 35%). */
-.dashboard-fortschritt-fuellung { height: 100%; background: #08786d; border-radius: 999px; }
+.dashboard-fortschritt-fuellung {
+    height: 100%;
+    background: #08786d;
+    border-radius: 999px;
+}
+
 /* DASHBOARD – Modulübersicht */
 /* Drei gleich breite Modulspalten; minmax(0, 1fr) erlaubt gleichmäßiges Schrumpfen. */
+
+/* --- 08.6 | Modulübersicht --- */
+
 .dashboard-module-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
     margin-bottom: 20px;
 }
+
 /* Gestaltung der einzelnen Modulboxen */
 /* Einzelne Modulbox: dezenter graugrüner Hintergrund, Mindesthöhe 55 px, zentrierter Text und Umbruch langer Namen. */
 .dashboard-module-grid span {
@@ -980,29 +1543,65 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     text-align: center;
     overflow-wrap: anywhere;
 }
+
 /* DASHBOARD - Responsive Darstellung */
+
+/* --- 08.7 | Responsive Darstellung des Dashboards --- */
+
 @media (max-width:760px) {
     /* Dunkle Studienfortschrittsbox; Flexbox ordnet Studieninformationen und ECTS-Kreis nebeneinander an. */
-    .dashboard-studienfortschritt { padding: 24px; align-items: flex-start; }
+    .dashboard-studienfortschritt {
+        padding: 24px;
+        align-items: flex-start;
+    }
+
     /* Äußerer ECTS-Kreis; conic-gradient färbt den Anteil aus --progress ein (Wert im HTML). */
-    .dashboard-ects-ring { width: 116px; height: 116px; }
+    .dashboard-ects-ring {
+        width: 116px;
+        height: 116px;
+    }
+
     /* Dunkler Innenkreis; Flexbox zentriert ECTS-Zahl und Beschriftung. */
-    .dashboard-ects-innen { width: 91px; height: 91px; }
+    .dashboard-ects-innen {
+        width: 91px;
+        height: 91px;
+    }
+
     /* Hervorgehobener Text bzw. Kennzahl. */
-    .dashboard-ects-innen strong { font-size: 29px; }
+    .dashboard-ects-innen strong {
+        font-size: 29px;
+    }
+
     /* Gestaltung des inneren Textelements. */
-    .dashboard-ects-innen span { font-size: 10px; }
+    .dashboard-ects-innen span {
+        font-size: 10px;
+    }
+
     /* Gestaltung der Überschrift innerhalb dieses Bereichs. */
-    .dashboard-studienfortschritt h2 { font-size: 22px; }
-}
-@media (max-width:420px) {
-    /* Dunkle Studienfortschrittsbox; Flexbox ordnet Studieninformationen und ECTS-Kreis nebeneinander an. */
-    .dashboard-studienfortschritt { flex-direction: column-reverse; align-items: center; }
-    /* Studieninformationen nehmen auf sehr kleinen Bildschirmen die volle Breite ein. */
-    .dashboard-studieninfo { width: 100%; }
+    .dashboard-studienfortschritt h2 {
+        font-size: 22px;
+    }
 }
 
-/* ===== 09 | Stundenplan (stundenplan.html) ===== */
+@media (max-width:420px) {
+    /* Dunkle Studienfortschrittsbox; Flexbox ordnet Studieninformationen und ECTS-Kreis nebeneinander an. */
+    .dashboard-studienfortschritt {
+        flex-direction: column-reverse;
+        align-items: center;
+    }
+
+    /* Studieninformationen nehmen auf sehr kleinen Bildschirmen die volle Breite ein. */
+    .dashboard-studieninfo {
+        width: 100%;
+    }
+}
+
+/* ============================================================================
+   09 | STUNDENPLAN | Kalender und modale Infofenster (stundenplan.html)
+   ============================================================================ */
+
+/* --- 09.1 | Kalenderrahmen, Kopfbereich und Wochennavigation --- */
+
 .sp-calendar {
     width: 100%;
     min-width: 0;
@@ -1011,7 +1610,11 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     line-height: 1.5;
     overflow-wrap: anywhere;
 }
-.sp-calendar * { box-sizing: border-box; }
+
+.sp-calendar * {
+    box-sizing: border-box;
+}
+
 .sp-header,
 .sp-week-nav,
 .sp-popup-header {
@@ -1021,16 +1624,26 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     flex-wrap: wrap;
     gap: 12px;
 }
+
 .sp-header h2,
 .sp-header p {
     margin: 0;
 }
+
 .sp-header p,
 .sp-demo {
     color: #475569;
 }
-.sp-demo { font-size: 0.875rem; margin: 16px 0; }
-.sp-week-nav { text-align: center; }
+
+.sp-demo {
+    font-size: 0.875rem;
+    margin: 16px 0;
+}
+
+.sp-week-nav {
+    text-align: center;
+}
+
 .sp-week-nav button,
 .sp-popup-header button {
     width: 40px;
@@ -1042,15 +1655,28 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     color: #192032;
     font-size: 1.5rem;
 }
-.sp-week-nav button:disabled { background: #f1f3f5; color: #475569; opacity: 1; }
+
+.sp-week-nav button:disabled {
+    background: #f1f3f5;
+    color: #475569;
+    opacity: 1;
+}
+
 /* Wochenübersicht */
+
+/* --- 09.2 | Wochenraster und Zeitachse --- */
+
 .sp-grid {
     position: relative;
     display: grid;
     grid-template-columns: 3.8rem repeat(5, minmax(0, 1fr));
     gap: 0.4rem;
 }
-.sp-day { min-width: 0; }
+
+.sp-day {
+    min-width: 0;
+}
+
 .sp-day-title {
     display: flex;
     flex-direction: column;
@@ -1064,9 +1690,23 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     text-align: center;
     font-size: 0.9rem;
 }
-.sp-day-title small { display: block; font-size: 0.8rem; font-weight: normal; }
-.sp-past-day .sp-day-title { background: #f1f3f5; color: #475569; }
-.sp-today .sp-day-title { background: #c9f0e7; color: #14544b; }
+
+.sp-day-title small {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: normal;
+}
+
+.sp-past-day .sp-day-title {
+    background: #f1f3f5;
+    color: #475569;
+}
+
+.sp-today .sp-day-title {
+    background: #c9f0e7;
+    color: #14544b;
+}
+
 .sp-day-events {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -1082,7 +1722,11 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
         transparent 6rem
     );
 }
-.sp-today .sp-day-events { background-color: #f5fcfa; }
+
+.sp-today .sp-day-events {
+    background-color: #f5fcfa;
+}
+
 .sp-time-axis {
     display: flex;
     flex-direction: column;
@@ -1092,8 +1736,17 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     color: #475569;
     font-size: 0.8rem;
 }
-.sp-time-axis span { height: 0; line-height: 1; transform: translateY(-0.5em); }
+
+.sp-time-axis span {
+    height: 0;
+    line-height: 1;
+    transform: translateY(-0.5em);
+}
+
 /* Veranstaltungen */
+
+/* --- 09.3 | Lehrveranstaltungen und Terminarten --- */
+
 .sp-event {
     position: relative;
     grid-column: 1;
@@ -1106,6 +1759,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     color: #192032;
     font-size: 0.9rem;
 }
+
 .sp-event h4 {
     margin: 6px 0;
     font-size: 1rem;
@@ -1113,11 +1767,36 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     color: inherit;
     hyphens: manual;
 }
-.sp-event p { margin: 3px 0; font-size: inherit; color: inherit; }
-.sp-event .sp-time { padding-right: 2rem; font-weight: 500; }
-.sp-past { background: #f1f3f5; border-color: #727d89; color: #475569; }
-.sp-exam { background: #ffe4e4; border-color: #b42323; color: #8b2020; }
-.sp-online { background: #e0f2ff; border-color: #1768a6; color: #174d80; }
+
+.sp-event p {
+    margin: 3px 0;
+    font-size: inherit;
+    color: inherit;
+}
+
+.sp-event .sp-time {
+    padding-right: 2rem;
+    font-weight: 500;
+}
+
+.sp-past {
+    background: #f1f3f5;
+    border-color: #727d89;
+    color: #475569;
+}
+
+.sp-exam {
+    background: #ffe4e4;
+    border-color: #b42323;
+    color: #8b2020;
+}
+
+.sp-online {
+    background: #e0f2ff;
+    border-color: #1768a6;
+    color: #174d80;
+}
+
 .sp-tag {
     display: inline-block;
     margin-right: 2rem;
@@ -1127,7 +1806,11 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     font-size: 0.8rem;
     font-weight: bold;
 }
+
 /* Infofenster */
+
+/* --- 09.4 | Infobutton und modaler Dialog --- */
+
 .sp-info {
     position: absolute;
     top: 7px;
@@ -1143,7 +1826,11 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     font-weight: bold;
     cursor: pointer;
 }
-.sp-info:hover { background: #c9f0e7; }
+
+.sp-info:hover {
+    background: #c9f0e7;
+}
+
 .sp-popup {
     position: fixed;
     inset: 0;
@@ -1160,15 +1847,29 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     font-size: 0.95rem;
     box-shadow: 0 6px 24px #0003;
 }
+
 .sp-popup-header {
     flex-wrap: nowrap;
     padding-bottom: 10px;
     margin-bottom: 12px;
     border-bottom: 1px solid #cbd5e1;
 }
-.sp-popup-header h3 { margin: 0; font-size: 1.1rem; }
-.sp-popup-header button { flex-shrink: 0; cursor: pointer; }
-.sp-popup p { margin: 7px 0; color: #192032; }
+
+.sp-popup-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.sp-popup-header button {
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.sp-popup p {
+    margin: 7px 0;
+    color: #192032;
+}
+
 .sp-module-link {
     display: block;
     margin-top: 12px;
@@ -1178,7 +1879,11 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     font-weight: bold;
     text-decoration: underline;
 }
+
 /* Aktuelle Uhrzeit */
+
+/* --- 09.5 | Zeitmarkierung --- */
+
 .sp-now {
     position: absolute;
     top: 18.4rem;
@@ -1189,6 +1894,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     z-index: 2;
     pointer-events: none;
 }
+
 .sp-now::after {
     content: "";
     position: absolute;
@@ -1199,6 +1905,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-radius: 50%;
     background: #b45309;
 }
+
 .sp-now span {
     position: absolute;
     right: 100%;
@@ -1211,7 +1918,11 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     font-weight: bold;
     white-space: nowrap;
 }
+
 /* Legende */
+
+/* --- 09.6 | Legende --- */
+
 .sp-legend {
     display: flex;
     flex-wrap: wrap;
@@ -1223,7 +1934,13 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-radius: 10px;
     font-size: 0.875rem;
 }
-.sp-legend > span { display: flex; align-items: center; gap: 6px; }
+
+.sp-legend > span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
 .sp-key {
     display: inline-block;
     flex-shrink: 0;
@@ -1232,12 +1949,33 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border: 1px solid;
     border-radius: 5px;
 }
-.sp-normal { background: #dff7f0; border-color: #08786d; }
-.sp-key.sp-online { border-color: #1768a6; }
-.sp-key.sp-exam { border-color: #b42323; }
-.sp-key.sp-past { border-color: #727d89; }
+
+.sp-normal {
+    background: #dff7f0;
+    border-color: #08786d;
+}
+
+.sp-key.sp-online {
+    border-color: #1768a6;
+}
+
+.sp-key.sp-exam {
+    border-color: #b42323;
+}
+
+.sp-key.sp-past {
+    border-color: #727d89;
+}
+
 /* Barrierefreiheit */
-.noodle-schedule-page :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* --- 09.7 | Tastaturfokus und Sprunglink --- */
+
+.noodle-schedule-page :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
 .sp-skip {
     position: absolute;
     top: -10rem;
@@ -1247,11 +1985,26 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     color: #064e46;
     z-index: 1000;
 }
-.sp-skip:focus { top: 8px; }
+
+.sp-skip:focus {
+    top: 8px;
+}
+
 /* Responsive Darstellung */
+
+/* --- 09.8 | Responsive Darstellung --- */
+
 @media (max-width: 79.99rem) {
-    .sp-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-    .sp-day-title { height: auto; padding: 10px; }
+    .sp-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .sp-day-title {
+        height: auto;
+        padding: 10px;
+    }
+
     .sp-day-events {
         display: flex;
         flex-direction: column;
@@ -1260,14 +2013,23 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
         border: none;
         background-image: none;
     }
-    .sp-event { margin: 0; }
+
+    .sp-event {
+        margin: 0;
+    }
+
     .sp-time-axis,
     .sp-now {
         display: none;
     }
 }
 
-/* ===== 10 | Abgaben (abgaben.html) ===== */
+/* ============================================================================
+   10 | ABGABEN | Übersichten, Tabellen und persönliche Aufgaben (abgaben.html)
+   ============================================================================ */
+
+/* --- 10.1 | Kennzahlenkarten und farbige Akzente --- */
+
 /* Dunkle Kennzahlen mit farbigen Statuspunkten und Akzentlinien. */
 .abgaben-uebersicht .card {
     background: var(--navy);
@@ -1276,10 +2038,24 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     padding: 14px 16px 10px;
     box-shadow: none;
 }
-.abgaben-uebersicht .peach { --status-akzent: #edcbab; }
-.abgaben-uebersicht .lavender { --status-akzent: #d4c7ea; }
-.abgaben-uebersicht .mint { --status-akzent: #8fcbbd; }
-.abgaben-uebersicht h2 { color: var(--white); margin-bottom: 8px; }
+
+.abgaben-uebersicht .peach {
+    --status-akzent: #edcbab;
+}
+
+.abgaben-uebersicht .lavender {
+    --status-akzent: #d4c7ea;
+}
+
+.abgaben-uebersicht .mint {
+    --status-akzent: #8fcbbd;
+}
+
+.abgaben-uebersicht h2 {
+    color: var(--white);
+    margin-bottom: 8px;
+}
+
 .abgaben-uebersicht h2::before {
     content: "";
     display: inline-block;
@@ -1290,12 +2066,14 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-radius: 50%;
     background: var(--status-akzent);
 }
+
 .abgaben-uebersicht .abgaben-anzahl {
     font-size: 26px;
     line-height: 1.15;
     font-weight: 700;
     color: var(--white);
 }
+
 .abgaben-uebersicht .card::after {
     content: "";
     display: block;
@@ -1304,54 +2082,178 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-radius: 999px;
     background: var(--status-akzent);
 }
-.abgaben-details summary { cursor: pointer; font-weight: 600; }
-.abgaben-details p { margin-top: 8px; }
-.abgabe-dringend { color: #8b2020; }
-.abgabe-dringend small { display: block; font-size: 0.85em; }
-.persoenliche-tabelle { table-layout: fixed; min-width: 660px; }
-.persoenliche-tabelle .aufgabe-spalte { width: 39%; }
-.persoenliche-tabelle .modul-spalte { width: 25%; }
-.persoenliche-tabelle .frist-spalte, .persoenliche-tabelle .status-spalte { width: 18%; }
+
+/* --- 10.2 | Offizielle Abgaben – Details und Dringlichkeit --- */
+
+.abgaben-details summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.abgaben-details p {
+    margin-top: 8px;
+}
+
+.abgabe-dringend {
+    color: #8b2020;
+}
+
+.abgabe-dringend small {
+    display: block;
+    font-size: 0.85em;
+}
+
+/* --- 10.3 | Persönliche Aufgaben – Tabellenspalten --- */
+
+.persoenliche-tabelle {
+    table-layout: fixed;
+    min-width: 660px;
+}
+
+.persoenliche-tabelle .aufgabe-spalte {
+    width: 39%;
+}
+
+.persoenliche-tabelle .modul-spalte {
+    width: 25%;
+}
+
+.persoenliche-tabelle .frist-spalte,
+.persoenliche-tabelle .status-spalte {
+    width: 18%;
+}
+
+/* --- 10.4 | Persönliche Aufgaben – Checkbox und sichtbarer Status --- */
+
 .persoenliche-aufgabe {
     white-space: nowrap;
     display: flex;
     align-items: center;
     gap: 10px;
 }
-.persoenliche-aufgabe input { width: 24px; height: 24px; flex: none; margin: 0; accent-color: #08786d; }
-.persoenliche-aufgabe label { display: inline-flex; align-items: center; min-height: 24px; cursor: pointer; }
-.aufgaben-status { font-weight: 600; }
+
+.persoenliche-aufgabe input {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    margin: 0;
+    accent-color: #08786d;
+}
+
+.persoenliche-aufgabe label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    cursor: pointer;
+}
+
+.aufgaben-status {
+    font-weight: 600;
+}
+
+/* --- 10.5 | CSS-Statuswechsel: Offen / Erledigt (ohne JavaScript) --- */
+
 .persoenliche-aufgabe .status-erledigt,
 .persoenliche-aufgabe input:checked ~ .aufgaben-status .status-offen {
     display: none;
 }
-.persoenliche-aufgabe input:checked ~ .aufgaben-status .status-erledigt { display: inline; }
-.persoenliche-tabelle tr:has(input:checked) td:first-child { text-decoration: line-through; }
-@media (max-width: 1100px) {
-    .abgaben-formular { grid-template-columns: 1fr; }
-}
-/* Statusfarben der offiziellen Abgaben */
-.abgaben-status.peach { background: #fff1e8; color: var(--ink); }
-.abgaben-status.lavender { background: #f1edf9; color: var(--ink); }
-.abgaben-status.mint { background: #ddf6ef; color: var(--ink); }
 
-/* ===== 11 | Noten (noten.html) ===== */
-.noten-tabelle th { background: var(--page); color: var(--ink); }
-.noten-tabelle td:nth-child(3) { font-weight: 700; }
+.persoenliche-aufgabe input:checked ~ .aufgaben-status .status-erledigt {
+    display: inline;
+}
+
+.persoenliche-tabelle tr:has(input:checked) td:first-child {
+    text-decoration: line-through;
+}
+
+/* --- 10.6 | Responsive Anordnung des Formulars --- */
+
+@media (max-width: 1100px) {
+    .abgaben-formular {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Statusfarben der offiziellen Abgaben */
+
+/* --- 10.7 | Statusfarben der offiziellen Abgaben --- */
+
+.abgaben-status.peach {
+    background: #fff1e8;
+    color: var(--ink);
+}
+
+.abgaben-status.lavender {
+    background: #f1edf9;
+    color: var(--ink);
+}
+
+.abgaben-status.mint {
+    background: #ddf6ef;
+    color: var(--ink);
+}
+
+/* ============================================================================
+   11 | NOTEN | Notentabelle und Eingabeformular (noten.html)
+   ============================================================================ */
+
+/* --- 11.1 | Notentabelle --- */
+
+.noten-tabelle th {
+    background: var(--page);
+    color: var(--ink);
+}
+
+.noten-tabelle td:nth-child(3) {
+    font-weight: 700;
+}
+
 .noten-tabelle td:nth-child(1),
 .noten-tabelle td:nth-child(4),
 .noten-tabelle th:nth-child(1),
 .noten-tabelle th:nth-child(4) {
     text-align: center;
 }
-.noten-tabelle tbody tr:hover { background: #f1f7f6; }
-#neue-note .form-grid { margin-top: 10px; }
-.noten-tabelle .pill.offen { background: #fff1e8; color: #854d0e; }
-.noten-tabelle > p { margin-bottom: 15px; }
-.noten-tabelle .tablewrap { width: 100%; overflow-x: auto; }
-.noten-tabelle table { min-width: 650px; }
-.noten-tabelle td:nth-child(2) { min-width: 180px; overflow-wrap: anywhere; }
-.noten-tabelle .pill { white-space: nowrap; }
+
+.noten-tabelle tbody tr:hover {
+    background: #f1f7f6;
+}
+
+/* --- 11.2 | Notentabelle und Formularabstände --- */
+
+#neue-note .form-grid {
+    margin-top: 10px;
+}
+
+.noten-tabelle .pill.offen {
+    background: #fff1e8;
+    color: #854d0e;
+}
+
+.noten-tabelle > p {
+    margin-bottom: 15px;
+}
+
+.noten-tabelle .tablewrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.noten-tabelle table {
+    min-width: 650px;
+}
+
+.noten-tabelle td:nth-child(2) {
+    min-width: 180px;
+    overflow-wrap: anywhere;
+}
+
+.noten-tabelle .pill {
+    white-space: nowrap;
+}
+
+/* --- 11.3 | Eingabefelder für eine neue Note --- */
+
 #neue-note select,
 #neue-note input {
     width: 100%;
@@ -1359,21 +2261,33 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     max-width: 100%;
     box-sizing: border-box;
 }
+
+/* --- 11.4 | Responsive Notentabelle --- */
+
 @media (max-width: 420px) {
     .noten-tabelle th,
     .noten-tabelle td {
         padding: 10px 8px;
     }
-    .noten-tabelle table { font-size: 12px; }
+
+    .noten-tabelle table {
+        font-size: 12px;
+    }
 }
 
-/* ===== 12 | Statistik und Klausuren (klausuren.html / noten.html) ===== */
+/* ============================================================================
+   12 | KLAUSUREN | Statistik, Termine und Lernstand (klausuren.html)
+   ============================================================================ */
+
+/* --- 12.1 | Statistikkarten --- */
+
 .k-statistik {
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
     margin-bottom: 24px;
 }
+
 .k-stat {
     flex: 1 1 150px;
     min-width: 0;
@@ -1383,9 +2297,27 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     padding: 16px 20px;
     overflow-wrap: anywhere;
 }
-.k-stat strong { display: block; font-size: clamp(26px, 3vw, 36px); line-height: 1.3; }
-.k-stat span, .k-stat b { display: block; font-size: 15px; }
-.k-start .k-stat { flex-basis: 210px; background: var(--navy); color: var(--white); }
+
+.k-stat strong {
+    display: block;
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.3;
+}
+
+.k-stat span,
+.k-stat b {
+    display: block;
+    font-size: 15px;
+}
+
+.k-start .k-stat {
+    flex-basis: 210px;
+    background: var(--navy);
+    color: var(--white);
+}
+
+/* --- 12.2 | Klausurtermine und verbleibende Zeit --- */
+
 .k-klausur {
     display: flex;
     flex-wrap: wrap;
@@ -1397,9 +2329,24 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     padding: 20px;
     margin-bottom: 16px;
 }
-.k-naechste { background: #ffdddd; border: 1px solid #e89a9a; border-left: 5px solid #c62828; }
-.k-termin { flex: 1 1 240px; min-width: 0; }
-.k-termin h2 { margin-bottom: 10px; font-size: 21px; overflow-wrap: anywhere; }
+
+.k-naechste {
+    background: #ffdddd;
+    border: 1px solid #e89a9a;
+    border-left: 5px solid #c62828;
+}
+
+.k-termin {
+    flex: 1 1 240px;
+    min-width: 0;
+}
+
+.k-termin h2 {
+    margin-bottom: 10px;
+    font-size: 21px;
+    overflow-wrap: anywhere;
+}
+
 .k-datum {
     display: flex;
     flex-wrap: wrap;
@@ -1407,6 +2354,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     align-items: center;
     font-size: 16px;
 }
+
 .k-icon {
     width: 20px;
     height: 20px;
@@ -1417,13 +2365,22 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     stroke-linecap: round;
     stroke-linejoin: round;
 }
+
 .k-tage {
     background: var(--mint);
     border-radius: 999px;
     padding: 4px 10px;
     font-size: 12px;
 }
-.k-naechste .k-tage { background: #f2c1bc; color: #8b2020; font-weight: 600; }
+
+.k-naechste .k-tage {
+    background: #f2c1bc;
+    color: #8b2020;
+    font-weight: 600;
+}
+
+/* --- 12.3 | Lernstand und Fortschrittskreis --- */
+
 .k-lernstand {
     flex: 1 1 290px;
     min-width: 0;
@@ -1435,7 +2392,11 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     padding-left: 20px;
     font-size: 14px;
 }
-.k-lernstand strong { font-size: 16px; }
+
+.k-lernstand strong {
+    font-size: 16px;
+}
+
 .k-ring {
     width: 96px;
     height: 96px;
@@ -1448,6 +2409,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     display: grid;
     place-items: center;
 }
+
 .k-ring span {
     display: grid;
     place-items: center;
@@ -1458,7 +2420,13 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     font-size: 22px;
     font-weight: 700;
 }
-.k-naechste .k-ring span { background: #ffe4e4; }
+
+.k-naechste .k-ring span {
+    background: #ffe4e4;
+}
+
+/* --- 12.4 | Schaltflächen und Hinweise --- */
+
 .k-knopf {
     display: block;
     text-align: center;
@@ -1468,7 +2436,11 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     font-size: 14px;
     flex: 0 1 175px;
 }
-.k-knopf[aria-disabled="true"] { cursor: default; }
+
+.k-knopf[aria-disabled="true"] {
+    cursor: default;
+}
+
 .k-hinweis {
     display: flex;
     gap: 10px;
@@ -1479,9 +2451,17 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     margin: 24px 0 0;
     font-size: 14px;
 }
-.k-hinweis-grau { background: #edf0f4; }
 
-/* ===== 13 | Krankmeldung (krankmeldung.html) ===== */
+.k-hinweis-grau {
+    background: #edf0f4;
+}
+
+/* ============================================================================
+   13 | KRANKMELDUNG | Übersicht, Formular, Ablauf und FAQ (krankmeldung.html)
+   ============================================================================ */
+
+/* --- 13.1 | Kennzahlenkarten und farbige Akzente --- */
+
 /* Dunkle Kennzahlen mit farbigen Statuspunkten und Akzentlinien. */
 .krank-uebersicht .card {
     background: var(--navy);
@@ -1490,10 +2470,24 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     padding: 14px 16px 10px;
     box-shadow: none;
 }
-.krank-uebersicht .peach { --status-akzent: #edcbab; }
-.krank-uebersicht .lavender { --status-akzent: #d4c7ea; }
-.krank-uebersicht .mint { --status-akzent: #8fcbbd; }
-.krank-uebersicht h2 { color: var(--white); margin-bottom: 8px; }
+
+.krank-uebersicht .peach {
+    --status-akzent: #edcbab;
+}
+
+.krank-uebersicht .lavender {
+    --status-akzent: #d4c7ea;
+}
+
+.krank-uebersicht .mint {
+    --status-akzent: #8fcbbd;
+}
+
+.krank-uebersicht h2 {
+    color: var(--white);
+    margin-bottom: 8px;
+}
+
 .krank-uebersicht h2::before {
     content: "";
     display: inline-block;
@@ -1504,12 +2498,14 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-radius: 50%;
     background: var(--status-akzent);
 }
+
 .krank-uebersicht .krank-anzahl {
     font-size: 26px;
     line-height: 1.15;
     font-weight: 700;
     color: var(--white);
 }
+
 .krank-uebersicht .card::after {
     content: "";
     display: block;
@@ -1518,7 +2514,13 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-radius: 999px;
     background: var(--status-akzent);
 }
-.krank-bereich { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+
+/* --- 13.2 | Krankmeldeformular und Modulauswahl --- */
+
+.krank-bereich {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
 .krank-auswahl {
     min-width: 0;
     border: 1px solid var(--line);
@@ -1526,7 +2528,12 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     padding: 12px;
     margin: 0 0 14px;
 }
-.krank-auswahl legend { font-size: 13px; font-weight: 700; }
+
+.krank-auswahl legend {
+    font-size: 13px;
+    font-weight: 700;
+}
+
 .krank-auswahl label {
     flex-direction: row;
     align-items: center;
@@ -1534,6 +2541,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     margin-bottom: 8px;
     overflow-wrap: anywhere;
 }
+
 .krank-auswahl input[type="checkbox"],
 .krank-auswahl input[type="radio"] {
     width: 24px;
@@ -1543,38 +2551,125 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     flex: none;
     accent-color: #08786d;
 }
-.krank-module { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
-.krank-klausur label { display: inline-flex; align-items: center; min-height: 24px; margin-right: 16px; vertical-align: middle; }
-.krank-klausur input[type="radio"] { vertical-align: middle; }
+
+.krank-module {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 12px;
+}
+
+.krank-klausur label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    margin-right: 16px;
+    vertical-align: middle;
+}
+
+.krank-klausur input[type="radio"] {
+    vertical-align: middle;
+}
+
+/* --- 13.3 | Bedingter Klausurhinweis und Nachweisfeld --- */
+
 .krank-klausurhinweis {
     display: none;
     background: #fff1e8;
     padding: 10px;
     border-radius: 9px;
 }
-#krank-ja:checked ~ .krank-klausurhinweis { display: block; }
-.krank-form input[type="file"] { max-width: 100%; font-size: 12px; }
-.krank-ablauf ol { padding-left: 24px; }
-.krank-ablauf li { margin-bottom: 18px; }
-.krank-status { color: var(--ink); }
-.krank-status.peach { background: #fff1e8; }
-.krank-status.lavender { background: #f1edf9; }
-.krank-status.mint { background: #ddf6ef; }
-.krank-status.danger { background: #ffe1e1; color: var(--ink); }
-.krank-tabelle { min-width: 620px; }
-.krank-faq details { border-bottom: 1px solid var(--line); padding: 14px 0; }
-.krank-faq summary { cursor: pointer; font-weight: 600; }
-.krank-faq details p { margin: 10px 0 0; }
-@media (max-width: 1100px) {
-    .krank-bereich { grid-template-columns: 1fr; }
-}
-@media (max-width: 760px) {
-    .krank-uebersicht, .krank-module { grid-template-columns: 1fr; }
+
+#krank-ja:checked ~ .krank-klausurhinweis {
+    display: block;
 }
 
-/* ===== 14 | Tarife (tarife.html) ===== */
-.tarif-karten .plan { gap: 16px; }
-.tarif-karten .plan.featured { padding-top: 24px; }
+.krank-form input[type="file"] {
+    max-width: 100%;
+    font-size: 12px;
+}
+
+/* --- 13.4 | Ablauf der Krankmeldung --- */
+
+.krank-ablauf ol {
+    padding-left: 24px;
+}
+
+.krank-ablauf li {
+    margin-bottom: 18px;
+}
+
+/* --- 13.5 | Statuskennzeichnungen und bisherige Krankmeldungen --- */
+
+.krank-status {
+    color: var(--ink);
+}
+
+.krank-status.peach {
+    background: #fff1e8;
+}
+
+.krank-status.lavender {
+    background: #f1edf9;
+}
+
+.krank-status.mint {
+    background: #ddf6ef;
+}
+
+.krank-status.danger {
+    background: #ffe1e1;
+    color: var(--ink);
+}
+
+.krank-tabelle {
+    min-width: 620px;
+}
+
+/* --- 13.6 | Häufig gestellte Fragen --- */
+
+.krank-faq details {
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0;
+}
+
+.krank-faq summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.krank-faq details p {
+    margin: 10px 0 0;
+}
+
+/* --- 13.7 | Responsive Darstellung --- */
+
+@media (max-width: 1100px) {
+    .krank-bereich {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    .krank-uebersicht,
+    .krank-module {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================================
+   14 | TARIFE | Lizenzmodelle, Leistungen und Vergleich (tarife.html)
+   ============================================================================ */
+
+/* --- 14.1 | Lizenzkarten und Tarifköpfe --- */
+
+.tarif-karten .plan {
+    gap: 16px;
+}
+
+.tarif-karten .plan.featured {
+    padding-top: 24px;
+}
+
 .tarif-kopf {
     padding: 10px 16px;
     border-radius: 12px;
@@ -1584,26 +2679,48 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     background: var(--navy);
     color: var(--white);
 }
+
+/* --- 14.2 | Tarifköpfe bei mittleren Bildschirmbreiten --- */
+
 @media (min-width: 800px) and (max-width: 1599px) {
-    .tarif-kopf { min-height: 111px; }
+    .tarif-kopf {
+        min-height: 111px;
+    }
 }
+
 @media (min-width: 761px) and (max-width: 800px) {
-    .tarif-kopf { min-height: 132px; }
+    .tarif-kopf {
+        min-height: 132px;
+    }
 }
-.tarif-kopf h2 { margin-bottom: 6px; color: var(--white); }
-.tarif-karten .tarif-kopf p { color: var(--white); margin-bottom: 8px; }
+
+/* --- 14.3 | Tarifbezeichnungen und farbige Akzente --- */
+
+.tarif-kopf h2 {
+    margin-bottom: 6px;
+    color: var(--white);
+}
+
+.tarif-karten .tarif-kopf p {
+    color: var(--white);
+    margin-bottom: 8px;
+}
+
 .tarif-kopf.peach,
 .tarif-tabelle thead .peach {
     --tarif-akzent: #edcbab;
 }
+
 .tarif-kopf.lavender,
 .tarif-tabelle thead .lavender {
     --tarif-akzent: #d4c7ea;
 }
+
 .tarif-kopf.mint,
 .tarif-tabelle thead .mint {
     --tarif-akzent: #8fcbbd;
 }
+
 .tarif-kopf h2::before {
     content: "";
     display: inline-block;
@@ -1614,6 +2731,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-radius: 50%;
     background: var(--tarif-akzent);
 }
+
 .tarif-kopf::after {
     content: "";
     display: block;
@@ -1623,27 +2741,56 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-radius: 999px;
     background: var(--tarif-akzent);
 }
-.tarif-karten .tarif-preis { color: var(--ink); font-weight: 700; margin: 0; }
+
+.tarif-karten .tarif-preis {
+    color: var(--ink);
+    font-weight: 700;
+    margin: 0;
+}
+
 .tarif-leistungen {
     list-style: none;
     padding: 0;
     margin: 0;
     font-size: 14px;
 }
-.tarif-leistungen li { display: flex; gap: 8px; margin-bottom: 10px; }
+
+/* --- 14.4 | Leistungen und Preise --- */
+
+.tarif-leistungen li {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
 .tarif-leistungen span,
 .tarif-haken {
     color: #14544b;
     font-weight: 700;
 }
-.tarif-abschluss { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
-.tarif-tabelle { min-width: 620px; }
+
+.tarif-abschluss {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.tarif-tabelle {
+    min-width: 620px;
+}
+
+/* --- 14.5 | Vergleichstabelle --- */
+
 /* Verankert Screenreader-Texte in den Zellen statt außerhalb der Tabelle. */
-.tarif-tabelle td { position: relative; }
+.tarif-tabelle td {
+    position: relative;
+}
+
 .tarif-tabelle td,
 .tarif-tabelle thead th:not(:first-child) {
     text-align: center;
 }
+
 .tarif-tabelle tbody th {
     background: white;
     color: var(--ink);
@@ -1652,22 +2799,46 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     letter-spacing: normal;
     font-weight: normal;
 }
-.tarif-tabelle thead th { color: var(--ink); }
+
+.tarif-tabelle thead th {
+    color: var(--ink);
+}
+
 .tarif-tabelle thead th:not(:first-child) {
     background: var(--navy);
     color: var(--white);
     box-shadow: inset 0 -6px 0 var(--tarif-akzent);
 }
-.tarif-haken { font-size: 18px; }
+
+.tarif-haken {
+    font-size: 18px;
+}
+
+/* --- 14.6 | Responsive Lizenzkarten --- */
+
 @media (max-width: 1100px) {
-    .tarif-karten .featured { grid-column: 1 / -1; }
+    .tarif-karten .featured {
+        grid-column: 1 / -1;
+    }
 }
+
 @media (max-width: 760px) {
-    .tarif-karten { grid-template-columns: 1fr; }
-    .tarif-kopf { min-height: 0; }
+    .tarif-karten {
+        grid-template-columns: 1fr;
+    }
+
+    .tarif-kopf {
+        min-height: 0;
+    }
 }
+
+/* --- 14.7 | Vorteile für Hochschulen --- */
+
 /* Inhaltliche Erweiterungen der Tarifseite */
-.tarif-vorteile .grid { margin-bottom: 0; }
+.tarif-vorteile .grid {
+    margin-bottom: 0;
+}
+
 .tarif-vorteil {
     background: #ddf6ef;
     border: 1px solid var(--line);
@@ -1675,7 +2846,12 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     padding: 16px;
 }
 
-/* ===== 15 | Theme-Umschalter und Dark Mode (alle Seiten) ===== */
+/* ============================================================================
+   15 | DARK MODE / TARIFE | Theme-Umschalter, dunkles Design und nachfolgende Tarifregeln
+   ============================================================================ */
+
+/* --- 15.1 | ALLGEMEIN – Theme-Umschalter und Fokus --- */
+
 .theme-toggle {
     display: inline-flex;
     align-items: center;
@@ -1687,6 +2863,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     flex-shrink: 0;
     cursor: pointer;
 }
+
 .theme-toggle-track {
     display: inline-flex;
     align-items: center;
@@ -1697,6 +2874,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     background: #dce2e7;
     transition: background .2s ease;
 }
+
 .theme-toggle-track span {
     width: 14px;
     height: 14px;
@@ -1704,11 +2882,15 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     background: #fff;
     transition: transform .2s ease;
 }
+
 #theme-toggle:focus-visible ~ .app .theme-toggle {
     outline: 2px solid #00675d;
     outline-offset: 4px;
     border-radius: 3px;
 }
+
+/* --- 15.2 | DARK MODE – Globale Farben und Aktivierung --- */
+
 #theme-toggle:checked ~ .app {
     --ink: #e7edf5;
     --muted: #a9b4c3;
@@ -1721,9 +2903,21 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     color: var(--ink);
     background: var(--page);
 }
-#theme-toggle:checked ~ .app .theme-toggle { color: var(--ink); }
-#theme-toggle:checked ~ .app .theme-toggle-track { background: #3aab9e; }
-#theme-toggle:checked ~ .app .theme-toggle-track span { transform: translateX(16px); }
+
+#theme-toggle:checked ~ .app .theme-toggle {
+    color: var(--ink);
+}
+
+#theme-toggle:checked ~ .app .theme-toggle-track {
+    background: #3aab9e;
+}
+
+#theme-toggle:checked ~ .app .theme-toggle-track span {
+    transform: translateX(16px);
+}
+
+/* --- 15.3 | DARK MODE – Karten, Navigation und gemeinsame Statusfarben --- */
+
 #theme-toggle:checked ~ .app .sidebar,
 #theme-toggle:checked ~ .app .topbar,
 #theme-toggle:checked ~ .app .card,
@@ -1742,8 +2936,16 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-color: #323b4b;
     color: var(--ink);
 }
-#theme-toggle:checked ~ .app .navlink { color: #b7c1ce; }
-#theme-toggle:checked ~ .app .navlink.active { background: #344253; color: #fff; }
+
+#theme-toggle:checked ~ .app .navlink {
+    color: #b7c1ce;
+}
+
+#theme-toggle:checked ~ .app .navlink.active {
+    background: #344253;
+    color: #fff;
+}
+
 #theme-toggle:checked ~ .app .navlink:hover,
 #theme-toggle:checked ~ .app .chipset span,
 #theme-toggle:checked ~ .app .chipset a,
@@ -1761,6 +2963,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-color: #3a4658;
     color: var(--ink);
 }
+
 #theme-toggle:checked ~ .app .mint,
 #theme-toggle:checked ~ .app .lavender,
 #theme-toggle:checked ~ .app .peach,
@@ -1786,6 +2989,9 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-color: #3a4658;
     color: #dce6f2;
 }
+
+/* --- 15.4 | DARK MODE – Semesteranzeige und Fortschrittsinnenflächen --- */
+
 #theme-toggle:checked ~ .app .term,
 #theme-toggle:checked ~ .app .dashboard-semester span,
 #theme-toggle:checked ~ .app .dashboard-ects-innen,
@@ -1794,6 +3000,9 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     background-color: #29394a;
     color: #e7edf5;
 }
+
+/* --- 15.5 | DARK MODE / DOKUMENTE – Übersicht, Suche, Filter und Ordner --- */
+
 #theme-toggle:checked ~ .app .dok-search,
 #theme-toggle:checked ~ .app .dok-courses,
 #theme-toggle:checked ~ .app .dok-details,
@@ -1802,31 +3011,55 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-color: #3a4658;
     color: var(--ink);
 }
-#theme-toggle:checked ~ .app .dok-overview-stats div { background-color: #29394a; border-color: #3a4658; }
-#theme-toggle:checked ~ .app .dok-search-form { background-color: #151b26; border-color: #3a4658; }
+
+#theme-toggle:checked ~ .app .dok-overview-stats div {
+    background-color: #29394a;
+    border-color: #3a4658;
+}
+
+#theme-toggle:checked ~ .app .dok-search-form {
+    background-color: #151b26;
+    border-color: #3a4658;
+}
+
 #theme-toggle:checked ~ .app .dok-search-icon,
 #theme-toggle:checked ~ .app .dok-count,
 #theme-toggle:checked ~ .app .dok-details,
 #theme-toggle:checked ~ .app .dok-folder summary small {
     color: var(--muted);
 }
-#theme-toggle:checked ~ .app .dok-filters a { background-color: #1b2230; border-color: #3a4658; color: #b7c1ce; }
+
+#theme-toggle:checked ~ .app .dok-filters a {
+    background-color: #1b2230;
+    border-color: #3a4658;
+    color: #b7c1ce;
+}
+
 #theme-toggle:checked ~ .app .dok-filters a.active,
 #theme-toggle:checked ~ .app .dok-filters a:hover {
     background-color: #29394a;
     border-color: #3aab9e;
     color: #e7edf5;
 }
-#theme-toggle:checked ~ .app .dok-folder-icon { background-color: #29394a; color: #b7d8d1; }
+
+#theme-toggle:checked ~ .app .dok-folder-icon {
+    background-color: #29394a;
+    color: #b7d8d1;
+}
+
+/* --- 15.6 | DARK MODE – Fortschrittskreise, Formulare, Tabellen und Buttons --- */
+
 #theme-toggle:checked ~ .app .k-ring span,
 #theme-toggle:checked ~ .app .k-naechste .k-ring span {
     background-color: #1b2230;
     color: var(--ink);
 }
+
 #theme-toggle:checked ~ .app .ects-ring,
 #theme-toggle:checked ~ .app .dashboard-ects-ring {
     background: conic-gradient(var(--teal) 0 var(--progress), #344253 var(--progress) 100%);
 }
+
 #theme-toggle:checked ~ .app .search-area input,
 #theme-toggle:checked ~ .app input:not([type="checkbox"]):not([type="radio"]),
 #theme-toggle:checked ~ .app select,
@@ -1836,10 +3069,12 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-color: var(--border-control);
     color: #e7edf5;
 }
+
 #theme-toggle:checked ~ .app input::placeholder,
 #theme-toggle:checked ~ .app textarea::placeholder {
     color: #8d99a9;
 }
+
 #theme-toggle:checked ~ .app table,
 #theme-toggle:checked ~ .app th,
 #theme-toggle:checked ~ .app td,
@@ -1848,23 +3083,33 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-color: #323b4b;
     color: var(--ink);
 }
-#theme-toggle:checked ~ .app th { background-color: #252e3d; color: #b8c3d1; }
+
+#theme-toggle:checked ~ .app th {
+    background-color: #252e3d;
+    color: #b8c3d1;
+}
+
 #theme-toggle:checked ~ .app .btn.dark,
 #theme-toggle:checked ~ .app .dok-search-form button,
 #theme-toggle:checked ~ .app .noodle-button {
     background-color: #344253;
     color: #fff;
 }
+
 #theme-toggle:checked ~ .app .stat-number,
 #theme-toggle:checked ~ .app .dashboard-notenschnitt,
 #theme-toggle:checked ~ .app .dok-search-form input::placeholder {
     color: var(--ink);
 }
+
+/* --- 15.7 | DARK MODE / STUNDENPLAN – Kalender, Termine und Dialoge --- */
+
 #theme-toggle:checked ~ .app .sp-calendar,
 #theme-toggle:checked ~ .app .sp-popup {
     background-color: #1b2230;
     color: var(--ink);
 }
+
 #theme-toggle:checked ~ .app .sp-day-title,
 #theme-toggle:checked ~ .app .sp-past-day .sp-day-title,
 #theme-toggle:checked ~ .app .sp-today .sp-day-title,
@@ -1875,20 +3120,33 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-color: #3a4658;
     color: #e7edf5;
 }
+
 #theme-toggle:checked ~ .app .sp-event,
 #theme-toggle:checked ~ .app .sp-normal {
     background-color: #173b3b;
     border-color: #3aab9e;
     color: #e7edf5;
 }
+
 #theme-toggle:checked ~ .app .sp-past,
 #theme-toggle:checked ~ .app .sp-past.sp-event {
     background-color: #2b3340;
     border-color: #667386;
     color: #e7edf5;
 }
-#theme-toggle:checked ~ .app .sp-exam { background-color: #462b33; border-color: #a65361; color: #ffe4e4; }
-#theme-toggle:checked ~ .app .sp-online { background-color: #25384a; border-color: #3c6575; color: #e7edf5; }
+
+#theme-toggle:checked ~ .app .sp-exam {
+    background-color: #462b33;
+    border-color: #a65361;
+    color: #ffe4e4;
+}
+
+#theme-toggle:checked ~ .app .sp-online {
+    background-color: #25384a;
+    border-color: #3c6575;
+    color: #e7edf5;
+}
+
 #theme-toggle:checked ~ .app .sp-day-events {
     border-color: #323b4b;
     background-image: repeating-linear-gradient(
@@ -1899,7 +3157,13 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
         transparent 6rem
     );
 }
-#theme-toggle:checked ~ .app .sp-today .sp-day-events { background-color: #172a2c; }
+
+#theme-toggle:checked ~ .app .sp-today .sp-day-events {
+    background-color: #172a2c;
+}
+
+/* --- 15.8 | TARIFE – Kostenübersicht und FAQ (Grundregeln, nicht nur Dark Mode) --- */
+
 .tarif-kosten tbody th {
     background: white;
     color: var(--ink);
@@ -1908,14 +3172,42 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     font-weight: normal;
     font-size: 16px;
 }
-.tarif-kosten td { font-size: 15px; }
-.tarif-kosten-bereich h2 { font-size: 24px; }
-.tarif-kosten-einleitung { font-size: 16px; line-height: 1.7; color: var(--ink); }
-.tarif-faq details { border-bottom: 1px solid var(--line); padding: 14px 0; }
-.tarif-faq summary { cursor: pointer; font-weight: 600; }
-.tarif-faq details p { margin: 10px 0 0; }
+
+.tarif-kosten td {
+    font-size: 15px;
+}
+
+.tarif-kosten-bereich h2 {
+    font-size: 24px;
+}
+
+.tarif-kosten-einleitung {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink);
+}
+
+.tarif-faq details {
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0;
+}
+
+.tarif-faq summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.tarif-faq details p {
+    margin: 10px 0 0;
+}
+
+/* --- 15.9 | GEMEINSAM – Demo-Hinweise (Abgaben, Noten, Krankmeldung, Tarife) --- */
+
 .demo-hinweis,
-.tarif-anfrage-hinweis { display: none; }
+.tarif-anfrage-hinweis {
+    display: none;
+}
+
 .demo-hinweis:target,
 .tarif-anfrage-hinweis:target {
     display: block;
@@ -1924,11 +3216,19 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     background: #ddf6ef;
     border-radius: 9px;
 }
+
+/* --- 15.10 | TARIFE – Responsive Lizenzanfrage --- */
+
 @media (max-width: 760px) {
-    #lizenzanfrage .form-grid { grid-template-columns: 1fr; }
+    #lizenzanfrage .form-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
-/* ===== 16 | Tarife: Lizenzvergleich ===== */
+/* ============================================================================
+   16 | TARIFE | Ergänzung: Gruppenüberschriften im Lizenzvergleich (tarife.html)
+   ============================================================================ */
+
 .tarif-tabelle .tarif-gruppe th {
     padding: 8px 12px;
     background: #f7f9fa;
@@ -1936,8 +3236,14 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     text-align: left;
 }
 
-/* ===== 17 | Impressum (impressum.html) ===== */
+/* ============================================================================
+   17 | IMPRESSUM | Projekt, Team, Vorteile und Kontakt (impressum.html)
+   ============================================================================ */
+
 /* Dunkler Einleitungsbereich mit NOODLE-Slogan */
+
+/* --- 17.1 | Einleitung und NOODLE-Slogan --- */
+
 .impressum-hero {
     background: var(--navy);
     border: 0;
@@ -1945,32 +3251,68 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     padding: 36px 42px;
     color: var(--white);
 }
-.impressum-hero .eyebrow { color: #7fdfd0; }
+
+.impressum-hero .eyebrow {
+    color: #7fdfd0;
+}
+
 .impressum-hero h2 {
     color: var(--white);
     font-size: clamp(24px, 3vw, 34px);
     margin-bottom: 14px;
     line-height: 1.2;
 }
-.impressum-hero p { color: #c7cbd6; font-size: 15px; margin-bottom: 8px; }
+
+.impressum-hero p {
+    color: #c7cbd6;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
 /* Inhaltsbereiche und Textabstaende */
-.impressum-card { margin-bottom: 20px; padding: 30px; }
-.impressum-card h2 { font-size: 22px; margin-bottom: 15px; }
-.impressum-card p { font-size: 14px; line-height: 1.7; margin-bottom: 12px; }
-.impressum-card .eyebrow { color: #00675d; font-size: 11px; margin-bottom: 9px; }
+
+/* --- 17.2 | Inhaltskarten --- */
+
+.impressum-card {
+    margin-bottom: 20px;
+    padding: 30px;
+}
+
+.impressum-card h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.impressum-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.impressum-card .eyebrow {
+    color: #00675d;
+    font-size: 11px;
+    margin-bottom: 9px;
+}
+
 /* Teammitglieder: fuenf gleich breite Karten */
+
+/* --- 17.3 | Teammitglieder und Fotos --- */
+
 .team-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 16px;
     margin-top: 20px;
 }
+
 .team-member {
     min-width: 0;
     padding: 14px;
     border-radius: 16px;
     text-align: center;
 }
+
 /* Einheitliches Hochformat ohne Verzerrung */
 .team-photo {
     display: block;
@@ -1981,24 +3323,61 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-radius: 12px;
     margin: 0 auto 14px;
 }
-.team-member h3 { font-size: 17px; margin: 0 0 4px; }
-.team-member span { font-size: 13px; color: #46515b; }
+
+.team-member h3 {
+    font-size: 17px;
+    margin: 0 0 4px;
+}
+
+.team-member span {
+    font-size: 13px;
+    color: #46515b;
+}
+
 /* Pastellfarben fuer Vorteile */
-.team-mint { background: #ddf6ef; }
-.team-pink { background: #f8e3ed; }
-.team-lavender { background: #f1edf9; }
-.team-blue { background: #e9f0fa; }
-.team-peach { background: #fff1e8; }
+.team-mint {
+    background: #ddf6ef;
+}
+
+.team-pink {
+    background: #f8e3ed;
+}
+
+.team-lavender {
+    background: #f1edf9;
+}
+
+.team-blue {
+    background: #e9f0fa;
+}
+
+.team-peach {
+    background: #fff1e8;
+}
+
 /* Einheitliche, neutrale Teamkarten */
-.team-grid .team-member { background: #f7f9fa; border: 1px solid var(--line); }
+.team-grid .team-member {
+    background: #f7f9fa;
+    border: 1px solid var(--line);
+}
+
 /* Drei Vorteilskarten */
+
+/* --- 17.4 | Vorteilskarten --- */
+
 .benefit-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
     margin-top: 20px;
 }
-.benefit-card { min-width: 0; padding: 22px; border-radius: 16px; }
+
+.benefit-card {
+    min-width: 0;
+    padding: 22px;
+    border-radius: 16px;
+}
+
 .benefit-icon {
     display: grid;
     place-items: center;
@@ -2010,8 +3389,16 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     font-size: 25px;
     margin-bottom: 14px;
 }
-.benefit-card p { color: #46515b; margin-bottom: 0; }
+
+.benefit-card p {
+    color: #46515b;
+    margin-bottom: 0;
+}
+
 /* Hochschulbereich: Claim und Verlinkung zur Tarifseite */
+
+/* --- 17.5 | Hochschulbereich und Tariflink --- */
+
 .impressum-card .noodle-claim {
     background: #ddf6ef;
     color: var(--ink);
@@ -2021,6 +3408,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-radius: 12px;
     margin: 12px 0 20px;
 }
+
 .noodle-button {
     display: inline-block;
     align-self: flex-start;
@@ -2032,9 +3420,21 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     font-weight: 700;
     transition: background .2s ease;
 }
-.noodle-button:hover { background: #245d57; }
+
+.noodle-button:hover {
+    background: #245d57;
+}
+
 /* Kontaktinformationen in zwei Boxen */
-.contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+/* --- 17.6 | Kontaktinformationen --- */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
 .contact-box {
     min-width: 0;
     background: var(--page);
@@ -2043,15 +3443,26 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     padding: 20px;
     overflow-wrap: anywhere;
 }
-.contact-box p { margin-bottom: 8px; }
+
+.contact-box p {
+    margin-bottom: 8px;
+}
+
 .contact-mail {
     color: #00675d;
     font-size: 13px;
     font-weight: 700;
     overflow-wrap: anywhere;
 }
-.contact-mail:hover { text-decoration: underline; }
+
+.contact-mail:hover {
+    text-decoration: underline;
+}
+
 /* Hinweis zum studentischen Projekt */
+
+/* --- 17.7 | Projekthinweis --- */
+
 .project-notice {
     margin-top: 20px;
     padding: 18px 20px;
@@ -2060,8 +3471,17 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-left: 5px solid #c62828;
     border-radius: 10px;
 }
-.project-notice p { color: #46515b; margin-bottom: 8px; }
-.impressum-card a:focus-visible { outline: 3px solid #00675d; outline-offset: 4px; }
+
+.project-notice p {
+    color: #46515b;
+    margin-bottom: 8px;
+}
+
+.impressum-card a:focus-visible {
+    outline: 3px solid #00675d;
+    outline-offset: 4px;
+}
+
 /* Bisherige Teamfoto-Klasse bleibt erhalten */
 .teamfoto {
     display: block;
@@ -2071,46 +3491,88 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-radius: 15px;
     margin-top: 20px;
 }
+
 /* Responsive Darstellung der Impressumsseite */
+
+/* --- 17.8 | Responsive Darstellung --- */
+
 @media (max-width: 1200px) {
-    .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .team-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
 }
+
 @media (max-width: 900px) {
-    .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .benefit-grid,
     .contact-grid {
         grid-template-columns: 1fr;
     }
 }
+
 @media (max-width: 760px) {
     .impressum-hero,
     .impressum-card {
         padding: 24px;
     }
 }
+
 @media (max-width: 500px) {
-    .team-grid { grid-template-columns: 1fr; }
-    .team-photo { max-width: 250px; }
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .team-photo {
+        max-width: 250px;
+    }
+
     .impressum-hero,
     .impressum-card {
         padding: 20px;
     }
 }
 
-/* ===== 18 | Module (module.html) ===== */
-.module-anzahl { text-align: center; }
+/* ============================================================================
+   18 | MODULE | Studienjahre, Modulkarten und Notizen (module.html)
+   ============================================================================ */
+
+/* --- 18.1 | Modulanzahl und Hero-Bereich --- */
+
+.module-anzahl {
+    text-align: center;
+}
+
 .module-anzahl strong {
     display: block;
     font-size: 60px;
     color: var(--mint);
     line-height: 1.2;
 }
-.module-anzahl span { font-size: 14px; }
-@media (max-width: 760px) {
-    .module-hero { flex-direction: column; align-items: flex-start; }
-    .module-anzahl { text-align: left; }
+
+.module-anzahl span {
+    font-size: 14px;
 }
-.studienjahr { margin-bottom: 20px; }
+
+@media (max-width: 760px) {
+    .module-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .module-anzahl {
+        text-align: left;
+    }
+}
+
+/* --- 18.2 | Aufklappbare Studienjahre --- */
+
+.studienjahr {
+    margin-bottom: 20px;
+}
+
 .studienjahr > summary {
     background: var(--navy);
     color: var(--white);
@@ -2118,14 +3580,50 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     padding: 20px;
     cursor: pointer;
 }
-.studienjahr > summary h2 { display: inline; font-size: 20px; color: var(--white); }
-.studienjahr > summary span { display: block; font-size: 14px; margin-top: 8px; }
-.studienjahr[open] > summary { margin-bottom: 20px; }
-.studienjahr > summary:hover { background: #303649; }
-.studienjahr > summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.module-karten h3 { font-size: 19px; margin-bottom: 12px; overflow-wrap: anywhere; }
-.module-karten p { margin-bottom: 12px; }
-.module-karten .btn { margin-top: auto; }
+
+.studienjahr > summary h2 {
+    display: inline;
+    font-size: 20px;
+    color: var(--white);
+}
+
+.studienjahr > summary span {
+    display: block;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.studienjahr[open] > summary {
+    margin-bottom: 20px;
+}
+
+.studienjahr > summary:hover {
+    background: #303649;
+}
+
+.studienjahr > summary:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+
+/* --- 18.3 | Modulkarten --- */
+
+.module-karten h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.module-karten p {
+    margin-bottom: 12px;
+}
+
+.module-karten .btn {
+    margin-top: auto;
+}
+
+/* --- 18.4 | Modulauswahl und Notizfeld --- */
+
 #notiz-modul,
 #modul-notiz {
     width: 100%;
@@ -2138,28 +3636,64 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     color: var(--ink);
     font: inherit;
 }
-#modul-notiz { resize: vertical; }
+
+#modul-notiz {
+    resize: vertical;
+}
+
 #notiz-modul:focus-visible,
 #modul-notiz:focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: 2px;
 }
-.module-karten .card { background: #ddf6ef; min-width: 0; }
-.studienjahr > summary { overflow-wrap: anywhere; }
+
+/* --- 18.5 | Ergänzungen für Karten und Textumbruch --- */
+
+.module-karten .card {
+    background: #ddf6ef;
+    min-width: 0;
+}
+
+.studienjahr > summary {
+    overflow-wrap: anywhere;
+}
+
 #notiz-modul,
 #modul-notiz {
     max-width: 100%;
     box-sizing: border-box;
 }
+
+/* --- 18.6 | Responsive Darstellung auf kleinen Displays --- */
+
 @media (max-width: 420px) {
-    .module-karten h3 { font-size: 17px; }
-    .studienjahr > summary { padding: 16px; }
-    .studienjahr > summary h2 { font-size: 18px; }
-    .studienjahr > summary span { font-size: 13px; }
-    .module-anzahl strong { font-size: 48px; }
+    .module-karten h3 {
+        font-size: 17px;
+    }
+
+    .studienjahr > summary {
+        padding: 16px;
+    }
+
+    .studienjahr > summary h2 {
+        font-size: 18px;
+    }
+
+    .studienjahr > summary span {
+        font-size: 13px;
+    }
+
+    .module-anzahl strong {
+        font-size: 48px;
+    }
 }
 
-/* ===== 19 | Dokumente (dokumente.html) ===== */
+/* ============================================================================
+   19 | DOKUMENTE | Übersicht, Suche, Filter und Kursordner (dokumente.html)
+   ============================================================================ */
+
+/* --- 19.1 | Dokumentenübersicht und Kennzahlen --- */
+
 .dok-overview {
     min-height: 190px;
     margin-bottom: 20px;
@@ -2173,6 +3707,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     justify-content: space-between;
     gap: 30px;
 }
+
 .dok-kicker {
     display: block;
     margin-bottom: 8px;
@@ -2181,19 +3716,27 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     font-weight: 700;
     letter-spacing: 1.5px;
 }
+
 .dok-overview h2 {
     max-width: 520px;
     margin-bottom: 8px;
     font-size: clamp(24px, 3vw, 29px);
     line-height: 1.15;
 }
-.dok-overview-copy p { margin: 0; color: #c7cbd6; font-size: 13px; }
+
+.dok-overview-copy p {
+    margin: 0;
+    color: #c7cbd6;
+    font-size: 13px;
+}
+
 .dok-overview-stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(92px, 1fr));
     gap: 8px;
     flex: none;
 }
+
 .dok-overview-stats div {
     min-width: 92px;
     min-height: 92px;
@@ -2207,8 +3750,20 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     flex-direction: column;
     justify-content: center;
 }
-.dok-overview-stats strong { font-size: 27px; line-height: 1; }
-.dok-overview-stats span { margin-top: 7px; color: #c7cbd6; font-size: 13px; }
+
+.dok-overview-stats strong {
+    font-size: 27px;
+    line-height: 1;
+}
+
+.dok-overview-stats span {
+    margin-top: 7px;
+    color: #c7cbd6;
+    font-size: 13px;
+}
+
+/* --- 19.2 | Dokumentensuche und Dateitypfilter --- */
+
 .dok-search {
     margin-bottom: 20px;
     padding: 14px;
@@ -2216,6 +3771,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-radius: 17px;
     background: #fff;
 }
+
 .dok-search-form {
     min-height: 48px;
     display: grid;
@@ -2225,7 +3781,13 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-radius: 12px;
     background: #fafbfb;
 }
-.dok-search-icon { padding-left: 14px; color: #475569; font-size: 20px; }
+
+.dok-search-icon {
+    padding-left: 14px;
+    color: #475569;
+    font-size: 20px;
+}
+
 .dok-search-form input {
     min-height: 46px;
     min-width: 0;
@@ -2234,7 +3796,11 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     background: transparent;
     color: var(--ink);
 }
-.dok-search-form input::placeholder { color: #475569; }
+
+.dok-search-form input::placeholder {
+    color: #475569;
+}
+
 .dok-search-form button {
     min-height: 38px;
     margin-right: 5px;
@@ -2246,12 +3812,14 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     font-size: 12px;
     font-weight: 800;
 }
+
 .dok-filters {
     display: flex;
     gap: 7px;
     margin-top: 10px;
     flex-wrap: wrap;
 }
+
 .dok-filters a {
     flex: none;
     padding: 7px 12px;
@@ -2262,18 +3830,23 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     font-size: 12px;
     font-weight: 700;
 }
+
 .dok-filters a.active,
 .dok-filters a:hover {
     border-color: #bfe6de;
     background: #eaf7f3;
     color: #315f57;
 }
+
+/* --- 19.3 | Seitenraster und Dokumentliste --- */
+
 .dok-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.75fr) minmax(260px, .75fr);
     gap: 20px;
     align-items: start;
 }
+
 .dok-files,
 .dok-module-card,
 .dok-tip {
@@ -2281,19 +3854,44 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-radius: var(--radius);
     background: #fff;
 }
-.dok-files { padding: 24px; }
+
+.dok-files {
+    padding: 24px;
+}
+
 .dok-section-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
 }
-.dok-section-heading .eyebrow { margin-bottom: 4px; }
-.dok-section-heading h2 { margin: 0; }
-.dok-count { flex: none; color: #475569; font-size: 12px; }
-.dok-list { margin-top: 10px; }
-.dok-row { border-top: 1px solid #edf0f2; }
-.dok-row:last-child { border-bottom: 1px solid #edf0f2; }
+
+.dok-section-heading .eyebrow {
+    margin-bottom: 4px;
+}
+
+.dok-section-heading h2 {
+    margin: 0;
+}
+
+.dok-count {
+    flex: none;
+    color: #475569;
+    font-size: 12px;
+}
+
+.dok-list {
+    margin-top: 10px;
+}
+
+.dok-row {
+    border-top: 1px solid #edf0f2;
+}
+
+.dok-row:last-child {
+    border-bottom: 1px solid #edf0f2;
+}
+
 .dok-row summary {
     min-height: 82px;
     display: grid;
@@ -2303,7 +3901,13 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     cursor: pointer;
     list-style: none;
 }
-.dok-row summary::-webkit-details-marker { display: none; }
+
+.dok-row summary::-webkit-details-marker {
+    display: none;
+}
+
+/* --- 19.4 | Dateisymbole, Dateiinformationen und Details --- */
+
 .dok-file-icon {
     width: 42px;
     height: 48px;
@@ -2314,16 +3918,42 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     font-weight: 900;
     letter-spacing: .4px;
 }
-.dok-pdf { background: #ffe8e5; color: #8b2020; }
-.dok-ppt { background: #fff0d9; color: #854d0e; }
-.dok-doc { background: #e8effa; color: #174d80; }
-.dok-file-info { min-width: 0; }
+
+.dok-pdf {
+    background: #ffe8e5;
+    color: #8b2020;
+}
+
+.dok-ppt {
+    background: #fff0d9;
+    color: #854d0e;
+}
+
+.dok-doc {
+    background: #e8effa;
+    color: #174d80;
+}
+
+.dok-file-info {
+    min-width: 0;
+}
+
 .dok-file-info strong,
 .dok-file-info small {
     display: block;
 }
-.dok-file-info strong { margin-bottom: 4px; overflow-wrap: anywhere; font-size: 14px; }
-.dok-file-info small { color: var(--muted); font-size: 12px; }
+
+.dok-file-info strong {
+    margin-bottom: 4px;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+.dok-file-info small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
 .dok-new {
     padding: 5px 9px;
     border-radius: 999px;
@@ -2332,13 +3962,18 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     font-size: 10px;
     font-weight: 800;
 }
+
 .dok-chevron {
     color: #475569;
     font-size: 24px;
     text-align: center;
     transition: transform .18s ease;
 }
-.dok-row[open] .dok-chevron { transform: rotate(90deg); }
+
+.dok-row[open] .dok-chevron {
+    transform: rotate(90deg);
+}
+
 .dok-details {
     margin: -4px 32px 14px 58px;
     padding: 12px 14px;
@@ -2350,11 +3985,32 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     color: #475569;
     font-size: 11px;
 }
-.dok-sidebar { display: grid; gap: 20px; }
-.dok-module-card { padding: 22px; }
-.dok-module-card .dok-section-heading h2 { font-size: 17px; }
-.dok-module-card .dok-section-heading a { color: #00675d; font-size: 12px; font-weight: 800; }
-.dok-module-list { margin-top: 12px; }
+
+/* --- 19.5 | Modulübersicht und Hinweisbox --- */
+
+.dok-sidebar {
+    display: grid;
+    gap: 20px;
+}
+
+.dok-module-card {
+    padding: 22px;
+}
+
+.dok-module-card .dok-section-heading h2 {
+    font-size: 17px;
+}
+
+.dok-module-card .dok-section-heading a {
+    color: #00675d;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.dok-module-list {
+    margin-top: 12px;
+}
+
 .dok-module-list a {
     min-height: 48px;
     border-top: 1px solid #edf0f2;
@@ -2364,7 +4020,11 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     gap: 12px;
     font-size: 12px;
 }
-.dok-module-list a:last-child { border-bottom: 1px solid #edf0f2; }
+
+.dok-module-list a:last-child {
+    border-bottom: 1px solid #edf0f2;
+}
+
 .dok-module-list strong {
     min-width: 28px;
     height: 28px;
@@ -2374,6 +4034,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     place-items: center;
     font-size: 11px;
 }
+
 .dok-tip {
     padding: 18px;
     background: #191d2d;
@@ -2383,6 +4044,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     align-items: flex-start;
     gap: 12px;
 }
+
 .dok-tip-icon {
     width: 28px;
     height: 28px;
@@ -2395,22 +4057,41 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     font-size: 12px;
     font-weight: 900;
 }
-.dok-tip strong { display: block; margin-bottom: 4px; font-size: 13px; }
+
+.dok-tip strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+}
+
 .dok-tip p {
     margin: 0;
     color: #cbd1dd;
     font-size: 12px;
     line-height: 1.55;
 }
+
+/* --- 19.6 | Dokumente nach Kursen und Kursordner --- */
+
 .dok-courses {
     padding: 24px;
     border: 1px solid #ebedef;
     border-radius: var(--radius);
     background: #fff;
 }
-.dok-course-list { margin-top: 12px; }
-.dok-course { border-top: 1px solid #edf0f2; }
-.dok-course:last-child { border-bottom: 1px solid #edf0f2; }
+
+.dok-course-list {
+    margin-top: 12px;
+}
+
+.dok-course {
+    border-top: 1px solid #edf0f2;
+}
+
+.dok-course:last-child {
+    border-bottom: 1px solid #edf0f2;
+}
+
 .dok-course > summary {
     min-height: 82px;
     display: grid;
@@ -2420,10 +4101,12 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     cursor: pointer;
     list-style: none;
 }
+
 .dok-course > summary::-webkit-details-marker,
 .dok-folder summary::-webkit-details-marker {
     display: none;
 }
+
 .dok-course-icon {
     width: 46px;
     height: 46px;
@@ -2433,19 +4116,56 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     font-size: 12px;
     font-weight: 900;
 }
-.dok-course-mint { background: #dff5ef; color: #14544b; }
-.dok-course-peach { background: #ffe8dc; color: #854d0e; }
-.dok-course-lavender { background: #eae8f8; color: #51457d; }
-.dok-course-blue { background: #e7effa; color: #174d80; }
-.dok-course-yellow { background: #fff0cd; color: #854d0e; }
-.dok-course-pink { background: #f8e4ee; color: #783b59; }
-.dok-course-info { min-width: 0; }
+
+.dok-course-mint {
+    background: #dff5ef;
+    color: #14544b;
+}
+
+.dok-course-peach {
+    background: #ffe8dc;
+    color: #854d0e;
+}
+
+.dok-course-lavender {
+    background: #eae8f8;
+    color: #51457d;
+}
+
+.dok-course-blue {
+    background: #e7effa;
+    color: #174d80;
+}
+
+.dok-course-yellow {
+    background: #fff0cd;
+    color: #854d0e;
+}
+
+.dok-course-pink {
+    background: #f8e4ee;
+    color: #783b59;
+}
+
+.dok-course-info {
+    min-width: 0;
+}
+
 .dok-course-info strong,
 .dok-course-info small {
     display: block;
 }
-.dok-course-info strong { margin-bottom: 4px; font-size: 15px; }
-.dok-course-info small { color: var(--muted); font-size: 12px; }
+
+.dok-course-info strong {
+    margin-bottom: 4px;
+    font-size: 15px;
+}
+
+.dok-course-info small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
 .dok-course-new {
     padding: 5px 9px;
     border-radius: 999px;
@@ -2454,15 +4174,28 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     font-size: 10px;
     font-weight: 800;
 }
-.dok-course[open] > summary .dok-chevron { transform: rotate(90deg); }
+
+.dok-course[open] > summary .dok-chevron {
+    transform: rotate(90deg);
+}
+
 .dok-course-content {
     margin: 0 0 16px 66px;
     padding: 8px 14px 10px;
     border-radius: 14px;
     background: #f7f9f9;
 }
-.dok-folder { border-bottom: 1px solid #e7ebed; }
-.dok-folder:last-child { border-bottom: 0; }
+
+/* --- 19.7 | Aufklappbare Ordner und Dateien --- */
+
+.dok-folder {
+    border-bottom: 1px solid #e7ebed;
+}
+
+.dok-folder:last-child {
+    border-bottom: 0;
+}
+
 .dok-folder summary {
     min-height: 52px;
     display: grid;
@@ -2472,7 +4205,11 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     cursor: pointer;
     list-style: none;
 }
-.dok-folder summary > span { color: #00675d; }
+
+.dok-folder summary > span {
+    color: #00675d;
+}
+
 .dok-folder-icon {
     width: 26px;
     height: 26px;
@@ -2484,11 +4221,30 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     font-size: 12px;
     font-weight: 900;
 }
-.dok-folder summary strong { font-size: 13px; }
-.dok-folder summary small { color: #475569; font-size: 11px; }
-.dok-folder summary b { color: #475569; font-size: 19px; transform: rotate(90deg); }
-.dok-folder[open] summary b { transform: rotate(-90deg); }
-.dok-folder-files { padding: 2px 0 10px 34px; }
+
+.dok-folder summary strong {
+    font-size: 13px;
+}
+
+.dok-folder summary small {
+    color: #475569;
+    font-size: 11px;
+}
+
+.dok-folder summary b {
+    color: #475569;
+    font-size: 19px;
+    transform: rotate(90deg);
+}
+
+.dok-folder[open] summary b {
+    transform: rotate(-90deg);
+}
+
+.dok-folder-files {
+    padding: 2px 0 10px 34px;
+}
+
 .dok-folder-files > div {
     min-height: 58px;
     display: grid;
@@ -2497,20 +4253,53 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     gap: 10px;
     border-top: 1px solid #edf0f2;
 }
-.dok-folder-files .dok-file-icon { width: 34px; height: 40px; }
-.dok-folder-files p { min-width: 0; margin: 0; }
+
+.dok-folder-files .dok-file-icon {
+    width: 34px;
+    height: 40px;
+}
+
+.dok-folder-files p {
+    min-width: 0;
+    margin: 0;
+}
+
 .dok-folder-files p strong,
 .dok-folder-files p small {
     display: block;
 }
-.dok-folder-files p strong { margin-bottom: 2px; overflow-wrap: anywhere; font-size: 12px; }
-.dok-folder-files p small { color: #475569; font-size: 10px; }
-@media (max-width: 1100px) {
-    .dok-overview { align-items: flex-end; }
-    .dok-overview-stats { grid-template-columns: repeat(3, 78px); }
-    .dok-overview-stats div { min-width: 78px; }
-    .dok-layout { grid-template-columns: minmax(0, 1.55fr) minmax(230px, .65fr); }
+
+.dok-folder-files p strong {
+    margin-bottom: 2px;
+    overflow-wrap: anywhere;
+    font-size: 12px;
 }
+
+.dok-folder-files p small {
+    color: #475569;
+    font-size: 10px;
+}
+
+/* --- 19.8 | Responsive Darstellung --- */
+
+@media (max-width: 1100px) {
+    .dok-overview {
+        align-items: flex-end;
+    }
+
+    .dok-overview-stats {
+        grid-template-columns: repeat(3, 78px);
+    }
+
+    .dok-overview-stats div {
+        min-width: 78px;
+    }
+
+    .dok-layout {
+        grid-template-columns: minmax(0, 1.55fr) minmax(230px, .65fr);
+    }
+}
+
 @media (max-width: 760px) {
     .dok-overview {
         min-height: 0;
@@ -2518,36 +4307,117 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
         align-items: stretch;
         flex-direction: column;
     }
-    .dok-overview-stats { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .dok-overview-stats div { min-width: 0; }
-    .dok-layout { grid-template-columns: 1fr; }
-    .dok-files { padding: 20px 16px; }
-    .dok-row summary { grid-template-columns: 42px minmax(0, 1fr) 20px; }
-    .dok-new { display: none; }
-    .dok-details { margin-left: 54px; }
-    .dok-search-form { grid-template-columns: 34px minmax(0, 1fr) auto; }
-    .dok-courses { padding: 20px 16px; }
-    .dok-course > summary { grid-template-columns: 46px minmax(0, 1fr) 20px; gap: 10px; }
-    .dok-course-icon { width: 42px; height: 42px; }
-    .dok-course-new { display: none; }
-    .dok-course-content { margin-left: 0; }
+
+    .dok-overview-stats {
+        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .dok-overview-stats div {
+        min-width: 0;
+    }
+
+    .dok-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .dok-files {
+        padding: 20px 16px;
+    }
+
+    .dok-row summary {
+        grid-template-columns: 42px minmax(0, 1fr) 20px;
+    }
+
+    .dok-new {
+        display: none;
+    }
+
+    .dok-details {
+        margin-left: 54px;
+    }
+
+    .dok-search-form {
+        grid-template-columns: 34px minmax(0, 1fr) auto;
+    }
+
+    .dok-courses {
+        padding: 20px 16px;
+    }
+
+    .dok-course > summary {
+        grid-template-columns: 46px minmax(0, 1fr) 20px;
+        gap: 10px;
+    }
+
+    .dok-course-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .dok-course-new {
+        display: none;
+    }
+
+    .dok-course-content {
+        margin-left: 0;
+    }
 }
+
 @media (max-width: 420px) {
-    .dok-overview-stats div { min-height: 78px; padding: 12px 4px; }
-    .dok-overview-stats strong { font-size: 22px; }
-    .dok-search-form button { padding: 0 12px; }
-    .dok-file-info strong { font-size: 13px; }
-    .dok-file-info small { font-size: 11px; }
-    .dok-details { margin-left: 0; flex-direction: column; }
+    .dok-overview-stats div {
+        min-height: 78px;
+        padding: 12px 4px;
+    }
+
+    .dok-overview-stats strong {
+        font-size: 22px;
+    }
+
+    .dok-search-form button {
+        padding: 0 12px;
+    }
+
+    .dok-file-info strong {
+        font-size: 13px;
+    }
+
+    .dok-file-info small {
+        font-size: 11px;
+    }
+
+    .dok-details {
+        margin-left: 0;
+        flex-direction: column;
+    }
 }
 
-/* ===== 20 | Abgaben: aufklappbare Einreichung ===== */
-.abgaben-einreichung { display: block; }
-.abgaben-einreichung > summary { cursor: pointer; color: var(--ink); }
-.abgaben-einreichung > summary h2 { display: inline; margin: 0; }
-.abgaben-einreichung[open] > summary { margin-bottom: 14px; }
+/* ============================================================================
+   20 | ABGABEN | Ergänzung: aufklappbare Einreichung (abgaben.html)
+   ============================================================================ */
 
-/* ===== 21 | Noten: Kennzahlenkarten ===== */
+.abgaben-einreichung {
+    display: block;
+}
+
+.abgaben-einreichung > summary {
+    cursor: pointer;
+    color: var(--ink);
+}
+
+.abgaben-einreichung > summary h2 {
+    display: inline;
+    margin: 0;
+}
+
+.abgaben-einreichung[open] > summary {
+    margin-bottom: 14px;
+}
+
+/* ============================================================================
+   21 | NOTEN | Ergänzung: Kennzahlenkarten (noten.html)
+   ============================================================================ */
+
 /* Dunkle Kennzahlenkarten wie bei den Abgaben; nur "Bestandene Module" erhält einen Farbakzent. */
 .noten-uebersicht .card {
     background: var(--navy);
@@ -2555,12 +4425,18 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     color: var(--white);
     box-shadow: none;
 }
-.noten-uebersicht h2, .noten-uebersicht .stat-number,
+
+.noten-uebersicht h2,
+.noten-uebersicht .stat-number,
 .noten-uebersicht .stat-unit,
 .noten-uebersicht .card p {
     color: var(--white);
 }
-.noten-uebersicht .mint { --status-akzent: #8fcbbd; }
+
+.noten-uebersicht .mint {
+    --status-akzent: #8fcbbd;
+}
+
 .noten-uebersicht .mint h2::before {
     content: "";
     display: inline-block;
@@ -2571,6 +4447,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-radius: 50%;
     background: var(--status-akzent);
 }
+
 .noten-uebersicht .mint::after {
     content: "";
     display: block;
@@ -2580,7 +4457,12 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     background: var(--status-akzent);
 }
 
-/* ===== 22 | Barrierefreiheit und Kontraste ===== */
+/* ============================================================================
+   22 | WCAG / ALLGEMEIN | Sprunglinks, Fokus, Kontraste und Bedienflächen
+   ============================================================================ */
+
+/* --- 22.1 | ALLGEMEIN – Sprunglink und Tastaturfokus --- */
+
 .skip-link {
     position: fixed;
     top: 12px;
@@ -2592,71 +4474,194 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     border-radius: 8px;
     transform: translateY(-200%);
 }
-.skip-link:focus { transform: translateY(0); }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
-#theme-toggle:not(:checked) ~ .app :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
-#theme-toggle:not(:checked) ~ .app :is(.dok-search-form, .dok-filters a) { border-color: var(--border-control); }
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #fff;
+}
+
+/* --- 22.2 | LIGHT MODE – Platzhalter, Dokumentensuche und Theme-Umschalter --- */
+
+#theme-toggle:not(:checked) ~ .app :is(input, textarea)::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+#theme-toggle:not(:checked) ~ .app :is(.dok-search-form, .dok-filters a) {
+    border-color: var(--border-control);
+}
+
 #theme-toggle:not(:checked) ~ .app .dok-search-form input:focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: -3px;
 }
-#theme-toggle:not(:checked) ~ .app .theme-toggle-track { background: #64748b; }
-#theme-toggle:not(:checked) ~ .app .footer-link { text-decoration: underline; }
-.footer, .demo-label, .eyebrow { font-size: .875rem; }
-.notification, .btn { min-height: 44px; min-width: 44px; }
-.theme-toggle { min-height: 24px; }
-@media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .app, .app * { transition-duration: .01ms; }
+
+#theme-toggle:not(:checked) ~ .app .theme-toggle-track {
+    background: #64748b;
 }
 
-/* ===== 23 | Light Mode: Pastellfarben und Layout ===== */
+#theme-toggle:not(:checked) ~ .app .footer-link {
+    text-decoration: underline;
+}
+
+/* --- 22.3 | ALLGEMEIN – Schriftgrößen und Mindestbedienflächen --- */
+
+.footer,
+.demo-label,
+.eyebrow {
+    font-size: .875rem;
+}
+
+.notification,
+.btn {
+    min-height: 44px;
+    min-width: 44px;
+}
+
+.theme-toggle {
+    min-height: 24px;
+}
+
+/* --- 22.4 | ALLGEMEIN – Reduzierte Bewegung nach Systemeinstellung --- */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .app,
+    .app * {
+        transition-duration: .01ms;
+    }
+}
+
+/* ============================================================================
+   23 | LIGHT MODE | Gemeinsame und seitenspezifische Farb- und Layoutregeln
+   ============================================================================ */
+
+/* --- 23.1 | LIGHT MODE – Globale Farben und Fortschrittsanzeigen (Dashboard, Noten, Klausuren) --- */
+
 #theme-toggle:not(:checked) ~ .app {
     --pastel-progress: #bceee4;
     --progress-track: #475569;
     --focus: #1c2231;
     --link: #1c2231;
 }
+
 #theme-toggle:not(:checked) ~ .app :is(.track, .dashboard-fortschritt-balken) {
     background: var(--progress-track);
     box-shadow: 0 0 0 1px var(--progress-track);
 }
+
 #theme-toggle:not(:checked) ~ .app :is(.fill, .dashboard-fortschritt-fuellung) {
     background: var(--pastel-progress);
 }
+
 #theme-toggle:not(:checked) ~ .app :is(.ects-ring, .dashboard-ects-ring, .k-ring) {
     background: conic-gradient(var(--pastel-progress) 0 var(--progress), var(--progress-track) var(--progress) 100%);
 }
-#theme-toggle:not(:checked) ~ .app .dok-tip-icon { background: var(--pastel-progress); color: var(--ink); }
-#theme-toggle:not(:checked) ~ .app .search-link, #theme-toggle:not(:checked) ~ .app .term, #theme-toggle:not(:checked) ~ .app .eyebrow, #theme-toggle:not(:checked) ~ .app .pill.success, #theme-toggle:not(:checked) ~ .app .pill.warning, #theme-toggle:not(:checked) ~ .app .pill.danger, #theme-toggle:not(:checked) ~ .app .file-icon, #theme-toggle:not(:checked) ~ .app .sp-today .sp-day-title, #theme-toggle:not(:checked) ~ .app .sp-exam, #theme-toggle:not(:checked) ~ .app .sp-online, #theme-toggle:not(:checked) ~ .app .sp-info, #theme-toggle:not(:checked) ~ .app .noten-tabelle .pill.offen, #theme-toggle:not(:checked) ~ .app .impressum-card .eyebrow, #theme-toggle:not(:checked) ~ .app .dok-pdf, #theme-toggle:not(:checked) ~ .app .dok-ppt, #theme-toggle:not(:checked) ~ .app .dok-doc, #theme-toggle:not(:checked) ~ .app .dok-new, #theme-toggle:not(:checked) ~ .app .dok-course-mint, #theme-toggle:not(:checked) ~ .app .dok-course-peach, #theme-toggle:not(:checked) ~ .app .dok-course-lavender, #theme-toggle:not(:checked) ~ .app .dok-course-blue, #theme-toggle:not(:checked) ~ .app .dok-course-yellow, #theme-toggle:not(:checked) ~ .app .dok-course-pink, #theme-toggle:not(:checked) ~ .app .dok-course-new {
+
+/* --- 23.2 | LIGHT MODE – Gemeinsame Texte und seitenspezifische Akzente --- */
+
+#theme-toggle:not(:checked) ~ .app .dok-tip-icon {
+    background: var(--pastel-progress);
     color: var(--ink);
 }
+
+#theme-toggle:not(:checked) ~ .app .search-link,
+#theme-toggle:not(:checked) ~ .app .term,
+#theme-toggle:not(:checked) ~ .app .eyebrow,
+#theme-toggle:not(:checked) ~ .app .pill.success,
+#theme-toggle:not(:checked) ~ .app .pill.warning,
+#theme-toggle:not(:checked) ~ .app .pill.danger,
+#theme-toggle:not(:checked) ~ .app .file-icon,
+#theme-toggle:not(:checked) ~ .app .sp-today .sp-day-title,
+#theme-toggle:not(:checked) ~ .app .sp-exam,
+#theme-toggle:not(:checked) ~ .app .sp-online,
+#theme-toggle:not(:checked) ~ .app .sp-info,
+#theme-toggle:not(:checked) ~ .app .noten-tabelle .pill.offen,
+#theme-toggle:not(:checked) ~ .app .impressum-card .eyebrow,
+#theme-toggle:not(:checked) ~ .app .dok-pdf,
+#theme-toggle:not(:checked) ~ .app .dok-ppt,
+#theme-toggle:not(:checked) ~ .app .dok-doc,
+#theme-toggle:not(:checked) ~ .app .dok-new,
+#theme-toggle:not(:checked) ~ .app .dok-course-mint,
+#theme-toggle:not(:checked) ~ .app .dok-course-peach,
+#theme-toggle:not(:checked) ~ .app .dok-course-lavender,
+#theme-toggle:not(:checked) ~ .app .dok-course-blue,
+#theme-toggle:not(:checked) ~ .app .dok-course-yellow,
+#theme-toggle:not(:checked) ~ .app .dok-course-pink,
+#theme-toggle:not(:checked) ~ .app .dok-course-new {
+    color: var(--ink);
+}
+
 /* Einheitliche Pastellflaechen und gut lesbare Texte (heller Modus). */
-#theme-toggle:not(:checked) ~ .app { --muted: #334155; --pastel-card: #ddf6ef; }
+
+/* --- 23.3 | LIGHT MODE – Pastellflächen und Textkontraste --- */
+
+#theme-toggle:not(:checked) ~ .app {
+    --muted: #334155;
+    --pastel-card: #ddf6ef;
+}
+
 #theme-toggle:not(:checked) ~ .app :is(.dashboard-module-grid span, .benefit-grid .benefit-card) {
     background: var(--pastel-card);
     color: var(--ink);
 }
+
 #theme-toggle:not(:checked) ~ .app :is(.benefit-card p, .module-grid span, .chipset span, .chipset a, .progresslabel, .dashboard-fortschritt-beschriftung, .pill, .team-member span, .project-notice p, .k-lernstand, .k-ring span) {
     color: var(--ink);
 }
-#theme-toggle:not(:checked) ~ .app :is(.progresslabel, .dashboard-fortschritt-beschriftung) { font-size: .875rem; }
-#theme-toggle:not(:checked) ~ .app .k-naechste .k-ring span { background: var(--white); }
-#theme-toggle:not(:checked) ~ .app .k-naechste .k-lernstand { border-left-color: var(--progress-track); }
-#theme-toggle:not(:checked) ~ .app .impressum-hero .eyebrow { color: var(--mint); }
+
+#theme-toggle:not(:checked) ~ .app :is(.progresslabel, .dashboard-fortschritt-beschriftung) {
+    font-size: .875rem;
+}
+
+#theme-toggle:not(:checked) ~ .app .k-naechste .k-ring span {
+    background: var(--white);
+}
+
+#theme-toggle:not(:checked) ~ .app .k-naechste .k-lernstand {
+    border-left-color: var(--progress-track);
+}
+
+#theme-toggle:not(:checked) ~ .app .impressum-hero .eyebrow {
+    color: var(--mint);
+}
+
 /* Kontur trennt den hellen Fortschrittsanteil auch von Pastellflaechen. */
 #theme-toggle:not(:checked) ~ .app :is(.k-ring, .ects-ring, .dashboard-ects-ring) {
     box-shadow: 0 0 0 1px var(--progress-track);
 }
+
 /* Layout-Feinschliff: nur heller Modus. */
-#theme-toggle:not(:checked) ~ .app { --mint-heading: #39786d; }
+
+/* --- 23.4 | LIGHT MODE – Überschriften (allgemein und Impressum) --- */
+
+#theme-toggle:not(:checked) ~ .app {
+    --mint-heading: #39786d;
+}
+
 #theme-toggle:not(:checked) ~ .app .eyebrow,
 #theme-toggle:not(:checked) ~ .app .impressum-card .eyebrow {
     color: var(--mint-heading);
 }
-#theme-toggle:not(:checked) ~ .app .impressum-hero .eyebrow { color: var(--mint); }
 
-/* ===== 24 | Dark Mode: Textkontraste ===== */
+#theme-toggle:not(:checked) ~ .app .impressum-hero .eyebrow {
+    color: var(--mint);
+}
+
+/* ============================================================================
+   24 | DARK MODE | Ergänzung: Textkontraste und Kartenrahmen
+   ============================================================================ */
+
+/* --- 24.1 | DARK MODE – Textkontraste mehrerer Seiten --- */
+
 #theme-toggle:checked ~ .app .eyebrow,
 #theme-toggle:checked ~ .app .progresslabel,
 #theme-toggle:checked ~ .app .dashboard-fortschritt-beschriftung,
@@ -2673,14 +4678,37 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
 #theme-toggle:checked ~ .app .sp-time-axis {
     color: var(--muted);
 }
-#theme-toggle:checked ~ .app .impressum-hero .eyebrow { color: #7fdfd0; }
-#theme-toggle:checked ~ .app .notification { color: #ffdddd; }
-#theme-toggle:checked ~ .app .notification--neutral { color: var(--muted); }
-#theme-toggle:checked ~ .app .footer span { color: #ffdddd; }
-#theme-toggle:checked ~ .app .benefit-icon, #theme-toggle:checked ~ .app .impressum-card .noodle-claim {
+
+/* --- 24.2 | DARK MODE – Impressum, Benachrichtigungen, Fußzeile und Suche --- */
+
+#theme-toggle:checked ~ .app .impressum-hero .eyebrow {
+    color: #7fdfd0;
+}
+
+#theme-toggle:checked ~ .app .notification {
+    color: #ffdddd;
+}
+
+#theme-toggle:checked ~ .app .notification--neutral {
+    color: var(--muted);
+}
+
+#theme-toggle:checked ~ .app .footer span {
+    color: #ffdddd;
+}
+
+#theme-toggle:checked ~ .app .benefit-icon,
+#theme-toggle:checked ~ .app .impressum-card .noodle-claim {
     color: #1c2231;
 }
-#theme-toggle:checked ~ .app .contact-mail, #theme-toggle:checked ~ .app .search-link { color: #7fdfd0; }
+
+#theme-toggle:checked ~ .app .contact-mail,
+#theme-toggle:checked ~ .app .search-link {
+    color: #7fdfd0;
+}
+
+/* --- 24.3 | DARK MODE – Rahmen für Übersichts- und Studienjahrkarten --- */
+
 #theme-toggle:checked ~ .app .hero,
 #theme-toggle:checked ~ .app .dok-overview,
 #theme-toggle:checked ~ .app .dashboard-studienfortschritt,
@@ -2688,15 +4716,30 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
 #theme-toggle:checked ~ .app .studienjahr > summary {
     border: 1px solid #323b4b;
 }
+
+/* --- 24.4 | DARK MODE – Tarife und Stundenplan-Links --- */
+
 #theme-toggle:checked ~ .app .tarif-leistungen span,
 #theme-toggle:checked ~ .app .tarif-haken,
 #theme-toggle:checked ~ .app .sp-module-link {
     color: var(--ink);
 }
 
-/* ===== 25 | Abschliessende Button- und Layoutkorrekturen ===== */
-#theme-toggle:not(:checked) ~ .app .module-karten .btn { min-height: 24px; min-width: 24px; }
+/* ============================================================================
+   25 | LIGHT MODE | Ergänzung: Buttons und Modulkarten
+   ============================================================================ */
+
+/* --- 25.1 | MODULE – Mindestgröße der Modulbuttons --- */
+
+#theme-toggle:not(:checked) ~ .app .module-karten .btn {
+    min-height: 24px;
+    min-width: 24px;
+}
+
 /* Layoutkorrekturen im hellen Modus: mittige Buttons. */
+
+/* --- 25.2 | GEMEINSAM – Button-Ausrichtung (Light Mode) --- */
+
 #theme-toggle:not(:checked) ~ .app :is(.btn, .noodle-button, .k-knopf) {
     display: inline-flex;
     align-items: center;
@@ -2704,27 +4747,66 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     text-align: center;
 }
 
-/* ===== 26 | WCAG 2.2: Kontraste, Fokus und Bedienflächen ===== */
+/* ============================================================================
+   26 | WCAG 2.2 | Ergänzung: Kontraste, Dialoge, Fokus und Textumbruch
+   ============================================================================ */
+
+/* --- 26.1 | DARK MODE – Rahmen der Dokumenten- und Stundenplan-Bedienelemente --- */
+
 #theme-toggle:checked ~ .app :is(.dok-search-form, .dok-filters a, .sp-info, .sp-popup-header button) {
     border-color: var(--border-control);
 }
+
 #theme-toggle:checked ~ .app .dok-search-form input:focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: -3px;
 }
+
+/* --- 26.2 | ALLGEMEIN – Tastaturfokus des Theme-Umschalters --- */
+
 #theme-toggle:checked:focus-visible ~ .app .theme-toggle {
     outline-color: #7fdfd0;
 }
-.sp-popup::backdrop { background: #10172280; }
-.sp-popup-header button { min-width: 40px; }
-.demo-hinweis:focus, .tarif-anfrage-hinweis:focus {
+
+/* --- 26.3 | STUNDENPLAN – Modaler Hintergrund und Schließen-Button --- */
+
+.sp-popup::backdrop {
+    background: #10172280;
+}
+
+.sp-popup-header button {
+    min-width: 40px;
+}
+
+/* --- 26.4 | GEMEINSAM – Fokus der Demo-Hinweise --- */
+
+.demo-hinweis:focus,
+.tarif-anfrage-hinweis:focus {
     outline: 3px solid var(--focus);
     outline-offset: 3px;
 }
-.footer { flex-wrap: wrap; }
 
-.hero-info h2, .dashboard-studieninfo h2 { overflow-wrap: anywhere; }
+/* --- 26.5 | ALLGEMEIN – Umbruch der Fußzeile --- */
 
-#theme-toggle:checked ~ .app .sp-popup p { color: var(--ink); }
+.footer {
+    flex-wrap: wrap;
+}
 
-.module-karten p { overflow-wrap: anywhere; }
+/* --- 26.6 | DASHBOARD, MODULE, NOTEN – Umbruch langer Überschriften --- */
+
+.hero-info h2,
+.dashboard-studieninfo h2 {
+    overflow-wrap: anywhere;
+}
+
+/* --- 26.7 | STUNDENPLAN – Textkontrast im Dialog (Dark Mode) --- */
+
+#theme-toggle:checked ~ .app .sp-popup p {
+    color: var(--ink);
+}
+
+/* --- 26.8 | MODULE – Umbruch langer Kartentexte --- */
+
+.module-karten p {
+    overflow-wrap: anywhere;
+}
