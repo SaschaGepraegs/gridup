@@ -88,6 +88,7 @@
         <div class="search-area">
           <label class="sr-only" for="global-search">Zentrale Suche</label>
           <input aria-describedby="search-help" id="global-search" placeholder="Suche nach Modulen, Dokumenten, Aufgaben …" type="search"/>
+          <p class="sr-only" id="search-help">Die zentrale Suche dient in diesem Prototyp nur zur Demonstration. Es werden keine Suchergebnisse berechnet.</p>
           <a class="search-link" href="dokumente.html#dok-suche">
             Suche &amp; Filter
             <span aria-hidden="true">↗</span>
@@ -192,7 +193,7 @@
         <!-- # Vergleich der Lizenzmodelle # -->
         <article class="card" id="tarifvergleich">
           <h2>Unsere Lizenzmodelle im Vergleich</h2>
-          <div class="tablewrap">
+          <div class="tablewrap" tabindex="0" role="region" aria-label="Unsere Lizenzmodelle im Vergleich – Tabelle, bei Bedarf horizontal scrollbar">
             <table class="tarif-tabelle">
               <thead>
                 <tr>
@@ -481,7 +482,7 @@
         <section class="card tarif-kosten-bereich">
           <h2>Wie setzen sich die Lizenzkosten zusammen?</h2>
           <p class="tarif-kosten-einleitung">Die Preise werden im vorgesehenen Geschäftsmodell individuell kalkuliert. Folgende Faktoren sind dabei entscheidend:</p>
-          <div class="tablewrap">
+          <div class="tablewrap" tabindex="0" role="region" aria-label="Einflussfaktoren der Lizenzkosten – Tabelle, bei Bedarf horizontal scrollbar">
             <table class="tarif-kosten">
               <thead>
                 <tr>
@@ -553,15 +554,15 @@
             <div class="form-grid">
               <label>
                 Name der Hochschule *
-                <input type="text" required placeholder="Name der Bildungseinrichtung">
+                <input type="text" autocomplete="organization" required placeholder="Name der Bildungseinrichtung">
               </label>
               <label>
                 Ansprechpartner/in *
-                <input type="text" required placeholder="Vor- und Nachname">
+                <input type="text" autocomplete="name" required placeholder="Vor- und Nachname">
               </label>
               <label>
                 E-Mail-Adresse *
-                <input type="email" required placeholder="name@hochschule.de">
+                <input type="email" autocomplete="email" required placeholder="name@hochschule.de">
               </label>
               <label>
                 Studierendenanzahl
@@ -590,7 +591,7 @@
             <button class="btn dark" type="submit">Anfrage senden</button>
           </form>
           <!-- Demo-Hinweis wird nach dem Absenden über den CSS-Selektor :target eingeblendet -->
-          <p class="tarif-anfrage-hinweis" id="tarif-anfrage-hinweis">Das Formular wurde geprüft. Es wurde keine Anfrage übermittelt.</p>
+          <p class="tarif-anfrage-hinweis" id="tarif-anfrage-hinweis" role="status" tabindex="-1">Das Formular wurde geprüft. Es wurde keine Anfrage übermittelt.</p>
         </section>
         <footer class="footer">
           <span>NOODLE · HTML/CSS Studentenprojekt der DHBW Heidenheim · Keine echte Anmeldung, Speicherung oder Dateiübertragung.</span>

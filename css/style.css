@@ -229,7 +229,7 @@ h3 { font-size: 16px; margin-bottom: 8px; }
 .search-area input {
     width: 100%;
     min-width: 120px;
-    border: 1px solid #e3e8ec;
+    border: 1px solid var(--border-control);
     background: #f7f9fa;
     border-radius: 12px;
     padding: 12px 15px;
@@ -746,25 +746,20 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
         position: relative;
         width: 100%;
         height: auto;
-        max-height: 100vh;
+        max-height: none;
+        overflow: visible;
         padding: 15px;
     }
     /* Fixierte linke Navigation mit eigener Breite und vertikaler Anordnung. */
     .sidebar nav {
-        display: flex;
-        flex-direction: row;
-        overflow-x: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
         padding-bottom: 6px;
     }
     /* Einzelner Navigationslink mit Icon und Text. */
-    .navlink { white-space: nowrap; font-size: 12px; padding: 9px 11px; }
+    .navlink { min-width: 0; white-space: normal; overflow-wrap: anywhere; font-size: 12px; padding: 9px 8px; gap: 7px; }
     .navlink[href$="tarife.html"]::before {
-        top: 25%;
-        right: auto;
-        bottom: 25%;
-        left: -3.5px;
-        width: 1px;
-        height: auto;
+        display: none;
     }
     /* Benutzerinformationen am unteren Ende der Navigation; margin-top: auto schiebt sie nach unten. */
     .sidebar-bottom,.brand-caption { display: none; }
@@ -773,9 +768,10 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     /* Obere Leiste mit Suche, Semester und Benachrichtigung. */
     .topbar { padding: 13px 16px; min-height: 64px; }
     /* Flex-Container für Suchfeld und Filterlink. */
-    .search-area { max-width: none; }
+    .search-area { max-width: none; min-width: 0; flex-wrap: wrap; }
+    .search-area input { min-width: 0; }
     /* Link zur Such- und Filterhilfe. */
-    .search-link { display: none; }
+    .search-link { display: inline-flex; align-items: center; min-height: 24px; white-space: normal; }
     /* Hauptinhalt mit maximaler Breite und flexiblen Seitenabständen. */
     .content { padding: 25px 16px; }
     /* Allgemeine große Informationsbox; für bestehende Unterseiten erhalten. */
@@ -802,7 +798,9 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     .hero { flex-direction: column-reverse; align-items: center; }
     .hero-info { width: 100%; }
     /* Gruppiert Semesteranzeige und Benachrichtigung. */
-    .top-actions { display: flex; }
+    .topbar { flex-wrap: wrap; gap: 8px; }
+    .search-area { flex-basis: 100%; }
+    .top-actions { display: flex; margin-left: auto; }
 }
 
 /* ===== 07 | Dashboard (index.html): Modulraster ===== */
@@ -1146,7 +1144,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     cursor: pointer;
 }
 .sp-info:hover { background: #c9f0e7; }
-.sp-popup[popover] {
+.sp-popup {
     position: fixed;
     inset: 0;
     margin: auto;
@@ -1239,7 +1237,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
 .sp-key.sp-exam { border-color: #b42323; }
 .sp-key.sp-past { border-color: #727d89; }
 /* Barrierefreiheit */
-.noodle-schedule-page :focus-visible { outline: 3px solid #075985; outline-offset: 3px; }
+.noodle-schedule-page :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .sp-skip {
     position: absolute;
     top: -10rem;
@@ -1320,13 +1318,14 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     align-items: center;
     gap: 10px;
 }
-.persoenliche-aufgabe input { accent-color: #08786d; }
-.persoenliche-aufgabe label { cursor: pointer; }
+.persoenliche-aufgabe input { width: 24px; height: 24px; flex: none; margin: 0; accent-color: #08786d; }
+.persoenliche-aufgabe label { display: inline-flex; align-items: center; min-height: 24px; cursor: pointer; }
+.aufgaben-status { font-weight: 600; }
 .persoenliche-aufgabe .status-erledigt,
-.persoenliche-aufgabe input:checked + label .status-offen {
+.persoenliche-aufgabe input:checked ~ .aufgaben-status .status-offen {
     display: none;
 }
-.persoenliche-aufgabe input:checked + label .status-erledigt { display: inline; }
+.persoenliche-aufgabe input:checked ~ .aufgaben-status .status-erledigt { display: inline; }
 .persoenliche-tabelle tr:has(input:checked) td:first-child { text-decoration: line-through; }
 @media (max-width: 1100px) {
     .abgaben-formular { grid-template-columns: 1fr; }
@@ -1537,12 +1536,16 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
 }
 .krank-auswahl input[type="checkbox"],
 .krank-auswahl input[type="radio"] {
-    width: auto;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    margin: 0;
     flex: none;
     accent-color: #08786d;
 }
 .krank-module { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
-.krank-klausur label { display: inline-block; margin-right: 16px; }
+.krank-klausur label { display: inline-flex; align-items: center; min-height: 24px; margin-right: 16px; vertical-align: middle; }
+.krank-klausur input[type="radio"] { vertical-align: middle; }
 .krank-klausurhinweis {
     display: none;
     background: #fff1e8;
@@ -1710,6 +1713,8 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     --ink: #e7edf5;
     --muted: #a9b4c3;
     --line: #323b4b;
+    --border-control: #8492a6;
+    --focus: #7fdfd0;
     --page: #11151d;
     --navy: #101722;
     color-scheme: dark;
@@ -1828,7 +1833,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
 #theme-toggle:checked ~ .app textarea,
 #theme-toggle:checked ~ .app .dok-search-form input {
     background-color: #151b26;
-    border-color: #3a4658;
+    border-color: var(--border-control);
     color: #e7edf5;
 }
 #theme-toggle:checked ~ .app input::placeholder,
@@ -1856,7 +1861,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     color: var(--ink);
 }
 #theme-toggle:checked ~ .app .sp-calendar,
-#theme-toggle:checked ~ .app .sp-popup[popover] {
+#theme-toggle:checked ~ .app .sp-popup {
     background-color: #1b2230;
     color: var(--ink);
 }
@@ -2212,7 +2217,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     background: #fff;
 }
 .dok-search-form {
-    height: 48px;
+    min-height: 48px;
     display: grid;
     grid-template-columns: 34px minmax(0, 1fr) auto;
     align-items: center;
@@ -2222,7 +2227,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
 }
 .dok-search-icon { padding-left: 14px; color: #475569; font-size: 20px; }
 .dok-search-form input {
-    height: 46px;
+    min-height: 46px;
     min-width: 0;
     border: 0;
     outline: 0;
@@ -2231,7 +2236,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
 }
 .dok-search-form input::placeholder { color: #475569; }
 .dok-search-form button {
-    height: 38px;
+    min-height: 38px;
     margin-right: 5px;
     padding: 0 18px;
     border: 0;
@@ -2245,7 +2250,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     display: flex;
     gap: 7px;
     margin-top: 10px;
-    overflow-x: auto;
+    flex-wrap: wrap;
 }
 .dok-filters a {
     flex: none;
@@ -2698,3 +2703,28 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
     justify-content: center;
     text-align: center;
 }
+
+/* ===== 26 | WCAG 2.2: Kontraste, Fokus und Bedienflächen ===== */
+#theme-toggle:checked ~ .app :is(.dok-search-form, .dok-filters a, .sp-info, .sp-popup-header button) {
+    border-color: var(--border-control);
+}
+#theme-toggle:checked ~ .app .dok-search-form input:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: -3px;
+}
+#theme-toggle:checked:focus-visible ~ .app .theme-toggle {
+    outline-color: #7fdfd0;
+}
+.sp-popup::backdrop { background: #10172280; }
+.sp-popup-header button { min-width: 40px; }
+.demo-hinweis:focus, .tarif-anfrage-hinweis:focus {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+.footer { flex-wrap: wrap; }
+
+.hero-info h2, .dashboard-studieninfo h2 { overflow-wrap: anywhere; }
+
+#theme-toggle:checked ~ .app .sp-popup p { color: var(--ink); }
+
+.module-karten p { overflow-wrap: anywhere; }

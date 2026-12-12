@@ -121,7 +121,8 @@
       <label class="sr-only" for="global-search">
        Zentrale Suche
       </label>
-      <input id="global-search" placeholder="Suche nach Modulen, Dokumenten, Aufgaben …" type="search"/>
+      <input id="global-search" aria-describedby="search-help" placeholder="Suche nach Modulen, Dokumenten, Aufgaben …" type="search"/>
+      <p class="sr-only" id="search-help">Die zentrale Suche dient in diesem Prototyp nur zur Demonstration. Es werden keine Suchergebnisse berechnet.</p>
       <a class="search-link" href="dokumente.html#dok-suche">
        Suche &amp; Filter
        <span aria-hidden="true">
@@ -229,15 +230,15 @@
 
                     <button class="sp-info"
                             type="button"
-                            popovertarget="info-wi-mo"
+                            commandfor="info-wi-mo"
+                            command="show-modal"
+                            aria-haspopup="dialog"
                             aria-label="Informationen zu Grundlegende Methoden der Wirtschaftsinformatik">
                         i
                     </button>
 
-                    <div class="sp-popup"
+                    <dialog class="sp-popup"
                          id="info-wi-mo"
-                         popover
-                         role="dialog"
                          aria-labelledby="titel-wi-mo">
 
                         <div class="sp-popup-header">
@@ -246,8 +247,9 @@
                             </h3>
 
                             <button type="button"
-                                    popovertarget="info-wi-mo"
-                                    popovertargetaction="hide"
+                                    commandfor="info-wi-mo"
+                                    command="close"
+                                    autofocus
                                     aria-label="Infofenster schließen">
                                 &times;
                             </button>
@@ -266,7 +268,7 @@
                             Zur Modulübersicht ↗
                         </a>
 
-                    </div>
+                    </dialog>
                 </div>
 
                 <div class="sp-event sp-past"
@@ -279,15 +281,15 @@
 
                     <button class="sp-info"
                             type="button"
-                            popovertarget="info-mathe-mo"
+                            commandfor="info-mathe-mo"
+                            command="show-modal"
+                            aria-haspopup="dialog"
                             aria-label="Informationen zu Mathematik I">
                         i
                     </button>
 
-                    <div class="sp-popup"
+                    <dialog class="sp-popup"
                          id="info-mathe-mo"
-                         popover
-                         role="dialog"
                          aria-labelledby="titel-mathe-mo">
 
                         <div class="sp-popup-header">
@@ -296,8 +298,9 @@
                             </h3>
 
                             <button type="button"
-                                    popovertarget="info-mathe-mo"
-                                    popovertargetaction="hide"
+                                    commandfor="info-mathe-mo"
+                                    command="close"
+                                    autofocus
                                     aria-label="Infofenster schließen">
                                 &times;
                             </button>
@@ -316,7 +319,7 @@
                             Zur Modulübersicht ↗
                         </a>
 
-                    </div>
+                    </dialog>
                 </div>
 
             </div>
@@ -342,23 +345,24 @@
 
                     <button class="sp-info"
                             type="button"
-                            popovertarget="info-bwl-di"
+                            commandfor="info-bwl-di"
+                            command="show-modal"
+                            aria-haspopup="dialog"
                             aria-label="Informationen zu Grundlagen der BWL">
                         i
                     </button>
 
-                    <div class="sp-popup"
+                    <dialog class="sp-popup"
                          id="info-bwl-di"
-                         popover
-                         role="dialog"
                          aria-labelledby="titel-bwl-di">
 
                         <div class="sp-popup-header">
                             <h3 id="titel-bwl-di">Grundlagen der BWL</h3>
 
                             <button type="button"
-                                    popovertarget="info-bwl-di"
-                                    popovertargetaction="hide"
+                                    commandfor="info-bwl-di"
+                                    command="close"
+                                    autofocus
                                     aria-label="Infofenster schließen">
                                 &times;
                             </button>
@@ -377,7 +381,7 @@
                             Zur Modulübersicht ↗
                         </a>
 
-                    </div>
+                    </dialog>
                 </div>
 
             </div>
@@ -403,23 +407,24 @@
 
                     <button class="sp-info"
                             type="button"
-                            popovertarget="info-mathe-mi"
+                            commandfor="info-mathe-mi"
+                            command="show-modal"
+                            aria-haspopup="dialog"
                             aria-label="Informationen zu Mathematik I">
                         i
                     </button>
 
-                    <div class="sp-popup"
+                    <dialog class="sp-popup"
                          id="info-mathe-mi"
-                         popover
-                         role="dialog"
                          aria-labelledby="titel-mathe-mi">
 
                         <div class="sp-popup-header">
                             <h3 id="titel-mathe-mi">Mathematik I</h3>
 
                             <button type="button"
-                                    popovertarget="info-mathe-mi"
-                                    popovertargetaction="hide"
+                                    commandfor="info-mathe-mi"
+                                    command="close"
+                                    autofocus
                                     aria-label="Infofenster schließen">
                                 &times;
                             </button>
@@ -438,7 +443,7 @@
                             Zur Modulübersicht ↗
                         </a>
 
-                    </div>
+                    </dialog>
                 </div>
 
             </div>
@@ -461,23 +466,24 @@
 
                     <button class="sp-info"
                             type="button"
-                            popovertarget="info-wi-do"
+                            commandfor="info-wi-do"
+                            command="show-modal"
+                            aria-haspopup="dialog"
                             aria-label="Informationen zu Grundlegende Methoden der Wirtschaftsinformatik">
                         i
                     </button>
 
-                    <div class="sp-popup"
+                    <dialog class="sp-popup"
                          id="info-wi-do"
-                         popover
-                         role="dialog"
                          aria-labelledby="titel-wi-do">
 
                         <div class="sp-popup-header">
                             <h3 id="titel-wi-do">Grundlegende Methoden der Wirtschaftsinformatik</h3>
 
                             <button type="button"
-                                    popovertarget="info-wi-do"
-                                    popovertargetaction="hide"
+                                    commandfor="info-wi-do"
+                                    command="close"
+                                    autofocus
                                     aria-label="Infofenster schließen">
                                 &times;
                             </button>
@@ -496,7 +502,7 @@
                             Zur Modulübersicht ↗
                         </a>
 
-                    </div>
+                    </dialog>
                 </div>
 
                 <div class="sp-event sp-exam"
@@ -510,23 +516,24 @@
 
                     <button class="sp-info"
                             type="button"
-                            popovertarget="info-klausur"
+                            commandfor="info-klausur"
+                            command="show-modal"
+                            aria-haspopup="dialog"
                             aria-label="Informationen zur BWL-Klausur">
                         i
                     </button>
 
-                    <div class="sp-popup"
+                    <dialog class="sp-popup"
                          id="info-klausur"
-                         popover
-                         role="dialog"
                          aria-labelledby="titel-klausur">
 
                         <div class="sp-popup-header">
                             <h3 id="titel-klausur">Klausur · Grundlagen der BWL</h3>
 
                             <button type="button"
-                                    popovertarget="info-klausur"
-                                    popovertargetaction="hide"
+                                    commandfor="info-klausur"
+                                    command="close"
+                                    autofocus
                                     aria-label="Infofenster schließen">
                                 &times;
                             </button>
@@ -544,7 +551,7 @@
                             Zur Modulübersicht ↗
                         </a>
 
-                    </div>
+                    </dialog>
                 </div>
 
             </div>
@@ -567,15 +574,15 @@
 
                     <button class="sp-info"
                             type="button"
-                            popovertarget="info-praesentation"
+                            commandfor="info-praesentation"
+                            command="show-modal"
+                            aria-haspopup="dialog"
                             aria-label="Informationen zu Präsentationstechniken">
                         i
                     </button>
 
-                    <div class="sp-popup"
+                    <dialog class="sp-popup"
                          id="info-praesentation"
-                         popover
-                         role="dialog"
                          aria-labelledby="titel-praesentation">
 
                         <div class="sp-popup-header">
@@ -584,8 +591,9 @@
                             </h3>
 
                             <button type="button"
-                                    popovertarget="info-praesentation"
-                                    popovertargetaction="hide"
+                                    commandfor="info-praesentation"
+                                    command="close"
+                                    autofocus
                                     aria-label="Infofenster schließen">
                                 &times;
                             </button>
@@ -604,7 +612,7 @@
                             Zur Modulübersicht ↗
                         </a>
 
-                    </div>
+                    </dialog>
                 </div>
 
                 <div class="sp-event sp-online"
@@ -618,15 +626,15 @@
 
                     <button class="sp-info"
                             type="button"
-                            popovertarget="info-online"
+                            commandfor="info-online"
+                            command="show-modal"
+                            aria-haspopup="dialog"
                             aria-label="Informationen zur Online-Vorlesung">
                         i
                     </button>
 
-                    <div class="sp-popup"
+                    <dialog class="sp-popup"
                          id="info-online"
-                         popover
-                         role="dialog"
                          aria-labelledby="titel-online">
 
                         <div class="sp-popup-header">
@@ -635,8 +643,9 @@
                             </h3>
 
                             <button type="button"
-                                    popovertarget="info-online"
-                                    popovertargetaction="hide"
+                                    commandfor="info-online"
+                                    command="close"
+                                    autofocus
                                     aria-label="Infofenster schließen">
                                 &times;
                             </button>
@@ -655,7 +664,7 @@
                             Zur Modulübersicht ↗
                         </a>
 
-                    </div>
+                    </dialog>
                 </div>
 
             </div>

@@ -41,7 +41,8 @@
         <div class="mobile-brand">noodle<span>.</span></div>
         <div class="search-area">
           <label class="sr-only" for="global-search">Zentrale Suche</label>
-          <input id="global-search" placeholder="Suche nach Modulen, Dokumenten, Aufgaben …" type="search">
+          <input id="global-search" aria-describedby="search-help" placeholder="Suche nach Modulen, Dokumenten, Aufgaben …" type="search">
+          <p class="sr-only" id="search-help">Die zentrale Suche dient in diesem Prototyp nur zur Demonstration. Es werden keine Suchergebnisse berechnet.</p>
           <a class="search-link" href="#dok-suche">Suche &amp; Filter <span aria-hidden="true">↗</span></a>
         </div>
         <div class="top-actions">
@@ -86,9 +87,10 @@
           <form class="dok-search-form" action="#dok-dateien">
             <label class="sr-only" for="docsearch">Dokumente durchsuchen</label>
             <span class="dok-search-icon" aria-hidden="true">⌕</span>
-            <input id="docsearch" type="search" placeholder="Titel, Modul oder Dateityp suchen">
+            <input id="docsearch" aria-describedby="docsearch-help" type="search" placeholder="Titel, Modul oder Dateityp suchen">
             <button type="submit">Suchen</button>
           </form>
+          <p class="sr-only" id="docsearch-help">Suche und Filter sind Demo-Funktionen. Sie führen zur Dokumentenübersicht, ohne Ergebnisse zu filtern.</p>
           <div class="dok-filters" aria-label="Dateityp-Filter">
             <a class="active" href="#dok-dateien">Alle</a>
             <a href="#dok-dateien">Skripte</a>

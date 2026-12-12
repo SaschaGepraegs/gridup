@@ -116,6 +116,7 @@
        Zentrale Suche
       </label>
       <input aria-describedby="search-help" id="global-search" placeholder="Suche nach Modulen, Dokumenten, Aufgaben …" type="search"/>
+      <p class="sr-only" id="search-help">Die zentrale Suche dient in diesem Prototyp nur zur Demonstration. Es werden keine Suchergebnisse berechnet.</p>
       <a class="search-link" href="dokumente.html#dok-suche">
        Suche &amp; Filter
        <span aria-hidden="true">
@@ -200,7 +201,7 @@
   <h2>Meine Noten – 1. Studienjahr</h2>
   <p>11 Module · 70 mögliche ECTS</p>
 
-  <div class="tablewrap">
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Meine Noten – 1. Studienjahr – Tabelle, bei Bedarf horizontal scrollbar">
     <table>
       <thead>
         <tr>
@@ -358,7 +359,7 @@
       Eintrag vorbereiten 
     </button>
   </form>
-  <p class="demo-hinweis" id="noten-hinweis">Das Formular wurde geprüft. Es wurde keine Note gespeichert.</p>
+  <p class="demo-hinweis" id="noten-hinweis" role="status" tabindex="-1">Das Formular wurde geprüft. Es wurde keine Note gespeichert.</p>
 </article>
     <!-- Footer -->
 <footer class="footer">
