@@ -1,311 +1,273 @@
-Bei diesem Projekt handelt es sich um unser Website-Projekt.
+# NOODLE – dein Studi-Campus
 
-Aufgabenverteilung der Pages:
+**Projektdokumentation des Quellcodes**  
+DHBW Heidenheim · Wirtschaftsinformatik · Webprogrammierung  
+Stand: 12. Dezember 2026
 
-Julia:	Dashboard, Impressum
-Sascha:	Dokumente, Login (Login fällt raus jetzt)
-Noemi:	Stundenplan, Klausuren
-Laura:	Noten, Module
-Tara:	Krankmeldung, Abgaben, Noodle Hochschulen
+## 1. Projektbeschreibung
 
+NOODLE ist ein responsiver Frontend-Prototyp für den digitalen Studienalltag. Die Idee entstand aus unseren eigenen Erfahrungen zu Studienbeginn: Stundenpläne, Abgaben, Noten und Lernmaterialien sollen an einer zentralen Stelle übersichtlich zugänglich sein. Studierende sind die Nutzenden; Hochschulen sind die potenziellen Kunden der vorgestellten Lizenzmodelle.
 
-++++++++++++++++++++++++++++++++++++++++++
+Ziel des Studienprojekts ist es, eine verständliche, einheitliche und möglichst barrierearme Benutzeroberfläche ausschließlich mit HTML und CSS umzusetzen. Die Webseite verwendet Beispieldaten und ist kein produktives Hochschulportal.
 
-Ordnerstruktur Stand 05.11.2026:
+### Aufgabenverteilung
 
+Die bisherige Projektdokumentation nennt folgende Seitenverantwortlichkeiten:
 
+| Teammitglied | Seiten |
+| --- | --- |
+| Julia Zwickel | Dashboard, Impressum |
+| Laura Wiese | Noten, Module | 
+| Noemi Weß | Stundenplan, Klausuren |
+| Sascha Geprägs | Dokumente |
+| Tara Brandl | Krankmeldung, Abgaben, NOODLE für Hochschulen |
 
-NOODLE/
+Die ursprünglich geplante Login-Seite ist nicht Bestandteil der finalen Version.
 
-│
+## 2. Aufbau der Webseite
 
+| Datei | Inhalt und Funktion |
+| --- | --- |
+| `index.html` | Dashboard mit Studienfortschritt, nächster Vorlesung, Notenschnitt, Abgaben, Klausuren und Modulen. |
+| `pages/stundenplan.html` | Wochenplan mit acht interaktiven Informationsdialogen zu Lehrveranstaltungen. |
+| `pages/abgaben.html` | Offizielle Abgaben, Einreichungsformular, persönliche Aufgaben mit Statuswechsel und Formular zum Ergänzen von Aufgaben. |
+| `pages/noten.html` | Notenschnitt, bestandene Module, ECTS, Notentabelle und Demo-Formular zur Noteneingabe. |
+| `pages/module.html` | Modulübersicht, gegliedert nach drei Studienjahren mit aufklappbaren Bereichen. |
+| `pages/klausuren.html` | Klausurtermine und beispielhafter Lern- bzw. Vorbereitungsstand. |
+| `pages/dokumente.html` | Dokumentenübersicht nach Kursen und Unterordnern mit Beispieldateien, Suchfeld und Filtern als Demo. |
+| `pages/krankmeldung.html` | Krankmeldeformular, Ablaufbeschreibung, bedingter Klausurhinweis, bisherige Krankmeldungen und FAQ. |
+| `pages/tarife.html` | Lizenzmodelle Standard, Plus und Premium, Leistungsvergleich, Vorteile, Preisgestaltung, FAQ und Demo-Lizenzanfrage. |
+| `pages/impressum.html` | Teamvorstellung, Projektidee, Mission, Kontakt und Hinweis zum Studienprojekt. |
+
+### Ordnerstruktur
+
+```text
+NOODLE/ (Projektordner im ZIP: gridup/)
 ├── index.html
-
-│
-
+├── Projektdokumentation_README.md
 ├── css/
-
 │   └── style.css
-
-│
-
 ├── img/
+│   ├── img_JZ.jpeg
+│   ├── img_LW.jpeg
+│   ├── img_NW.jpeg
+│   ├── img_SG.jpeg
+│   ├── img_TB.jpeg
+│   ├── noodle_icon.png
+│   ├── noodle_logo_mit_icon.png
+│   └── noodle_schriftzug.png
+├── pages/
+│   ├── stundenplan.html
+│   ├── abgaben.html
+│   ├── noten.html
+│   ├── module.html
+│   ├── klausuren.html
+│   ├── dokumente.html
+│   ├── krankmeldung.html
+│   ├── tarife.html
+│   └── impressum.html
+└── .github/
+    └── workflows/
+        ├── main.yml
+        └── static.yml
+```
 
-│   ├── noodle\_logo\_mit\_icon.png
+Der interne `.git`-Verwaltungsordner ist hier nicht dargestellt. `static.yml` enthält die Konfiguration für das Deployment über GitHub Pages; aus dem Vorhandensein der Workflow-Dateien folgt kein Nachweis eines erfolgreichen Deployments oder einer automatisierten WCAG-Prüfung.
 
-│   └── teamfoto.jpg
+## 3. Technische Grundlagen und Entscheidungen
 
-│
+### 3.1 HTML – Struktur und Semantik
 
-└── pages/
+HTML beschreibt Inhalt und Struktur der Webseite. Neben allgemeinen Containern (`div`) verwenden wir semantische Elemente, damit Browser und assistive Technologien die Funktion der Seitenbereiche besser erkennen können.
 
-&#x20;   ├── stundenplan.html
+| Element | Verwendung im Projekt |
+| --- | --- |
+| `aside`, `nav` | Seitenspalte und Hauptnavigation |
+| `header`, `main`, `footer` | Kopfbereich, Hauptinhalt und Fußbereich |
+| `section`, `article` | Thematische Bereiche und eigenständige Inhaltskarten |
+| `table`, `th`, `td` | Tabellarische Daten, z. B. Noten und Abgaben |
+| `form`, `label`, `input`, `select`, `textarea` | Eingabeformulare und Beschriftungen |
+| `fieldset`, `legend` | Zusammengehörige Eingabefelder, z. B. bei der Krankmeldung |
+| `details`, `summary`, `dialog` | Native interaktive Bereiche |
 
-&#x20;   ├── abgaben.html
+Die Hauptnavigation besteht aus relativen Links (`a href`). Die aktuell ausgewählte Seite wird optisch über die Klasse `active` und semantisch über `aria-current="page"` gekennzeichnet. Die gemeinsame Grundstruktur wird in den HTML-Dateien wiederholt, da keine Templates oder Skripte eingesetzt werden. Änderungen an der Navigation müssen deshalb auf allen Seiten nachvollzogen werden.
 
-&#x20;   ├── noten.html
+### 3.2 CSS – zentrale Gestaltung
 
-&#x20;   ├── module.html
+Alle zehn HTML-Dateien verwenden dieselbe externe CSS-Datei. Dadurch werden Inhalt und Gestaltung getrennt und gemeinsame Designänderungen können zentral vorgenommen werden.
 
-&#x20;   ├── klausuren.html
+Einbindung in `index.html`:
 
-&#x20;   ├── dokumente.html
+```html
+<link rel="stylesheet" href="css/style.css">
+```
 
-&#x20;   ├── krankmeldung.html
+Einbindung in den HTML-Dateien unter `pages/`:
 
-&#x20;   ├── tarife.html
+```html
+<link rel="stylesheet" href="../css/style.css">
+```
 
-&#x20;   └── impressum.html
+Wichtige Entscheidungen:
 
-++++++++++++++++++++++++++++++++++++++++++
+| Technik | Zweck und Begründung |
+| --- | --- |
+| CSS-Variablen (`:root`, `var()`) | Wiederverwendbare Farben, Fokusfarben, Rahmen und Rundungen; erleichtern einheitliche Anpassungen. |
+| Flexbox | Anordnung von Seitenspalte, Hauptinhalt, Navigation und Bedienelementen. |
+| CSS Grid | Flexible Kartenraster, Formulare und mobile Navigation. |
+| Media Queries (`@media`) | Anpassung des Layouts an verschiedene Bildschirmbreiten. |
+| Wiederverwendbare Klassen (`.card`, `.btn`, `.pill`) | Einheitliches Erscheinungsbild ohne wiederholte Gestaltung in den HTML-Dateien. |
+| Pseudoklassen und Selektoren | Zustandsabhängige Gestaltung ohne JavaScript, z. B. `:checked`, `:target`, `:has()` und `:focus-visible`. |
 
+Das Design verwendet Dunkelblau für zentrale Übersichten und wichtige Bedienelemente, helle neutrale Flächen für Inhalte und Pastellfarben als gezielte Akzente. Statusangaben werden zusätzlich durch Text gekennzeichnet. Lokale Bilder, CSS-basierte Symbole und Systemschriften vermeiden zusätzliche Abhängigkeiten für die Darstellung.
 
+### 3.3 Responsive Design und Dark Mode
 
-CAMPUSFLOW - ANLEITUNG FUER VISUAL STUDIO CODE
+Am Desktop stehen die Seitenspalte und der Hauptinhalt nebeneinander. Bei schmaleren Bildschirmbreiten werden Karten und Formulare neu angeordnet. Ab einer maximalen Breite von 760 CSS-Pixeln steht die Navigation oberhalb des Inhalts und verwendet ein flexibles Grid mit Zeilenumbruch. Breite Datentabellen können innerhalb ihres Containers horizontal gescrollt werden, ohne die gesamte Seite zu verbreitern.
 
+Der Light-/Dark-Mode-Wechsel erfolgt über eine Checkbox (`#theme-toggle`). Der Geschwisterselektor `~` ermöglicht es, den Zustand der Checkbox auf den nachfolgenden `.app`-Container zu übertragen. Im Dark Mode werden unter anderem die CSS-Variablen für Text, Hintergrund, Rahmen und Fokus überschrieben.
 
+Der Wechsel benötigt kein JavaScript. Eine dauerhafte, seitenübergreifende Speicherung der Theme-Auswahl ist nicht implementiert.
 
-1\. Diesen Ordner in VS Code oeffnen (Datei > Ordner oeffnen).
+## 4. Technische Besonderheiten im Quellcode
 
-2\. index.html im Browser oeffnen.
+### 4.1 Aufklappbare Bereiche
 
-3\. Alle HTML-Dateien sind mit Einrueckungen und unsichtbaren HTML-Kommentaren versehen.
+**Dateien:** `dokumente.html`, `module.html`, `abgaben.html`, `krankmeldung.html`, `tarife.html`.
 
-4\. style.css enthaelt formatierte CSS-Regeln und Erklaerkommentare.
+`details` und `summary` bilden native aufklappbare Bereiche. Der Browser übernimmt das Öffnen und Schließen einschließlich der grundlegenden Tastaturbedienung. So lassen sich beispielsweise Kurse und Unterordner auf der Dokumentenseite platzsparend darstellen.
 
-5\. HTML-Kommentare: <!-- Text -->; CSS-Kommentare: /\* Text \*/.
+### 4.2 Modale Informationsfenster im Stundenplan
 
-&#x20;  Sie werden auf der Website nicht angezeigt, nur im Quellcode.
+**Datei:** `pages/stundenplan.html` · CSS: Abschnitte 09 und 26 sowie Theme-Regeln.
 
-6\. Farben stehen ganz oben in style.css unter :root.
+Ein Button mit `commandfor="info-wi-mo"` und `command="show-modal"` öffnet den zugehörigen nativen `<dialog id="info-wi-mo">`. `aria-labelledby` verknüpft den Dialog mit seiner Überschrift. Der Schließen-Button verwendet `command="close"` und erhält über `autofocus` den anfänglichen Fokus.
 
-7\. HTML-Seiten verweisen ueber <link rel="stylesheet" href="style.css"> auf das Design.
+Der modale Dialog verhindert, dass hinter dem geöffneten Fenster liegende Seitenbereiche normal bedient werden. Er kann auch per Escape geschlossen werden. Damit wird ein möglicher verdeckter Tastaturfokus gegenüber der früheren Popover-Lösung vermieden. Für `command` und `commandfor` ist ein aktueller, unterstützender Browser erforderlich.
 
-8\. Krankmeldung ist nur eine Demo. Keine echten sensiblen Daten eingeben.
+### 4.3 Statuswechsel bei persönlichen Aufgaben
 
+**Datei:** `pages/abgaben.html` · CSS: Abschnitte 10.4 und 10.5.
 
+Eine Checkbox wird über `id` und `for` mit ihrem Label verbunden. Die beiden Statusangaben „Offen“ und „Erledigt“ stehen im HTML. CSS bestimmt abhängig vom Checkboxzustand, welcher Text sichtbar ist:
 
-Keine JavaScript-Dateien, keine Frameworks.
+```css
+.persoenliche-aufgabe .status-erledigt,
+.persoenliche-aufgabe input:checked ~ .aufgaben-status .status-offen {
+    display: none;
+}
 
-+++++++++++++++++++++++++++++++++++++++++
+.persoenliche-aufgabe input:checked ~ .aufgaben-status .status-erledigt {
+    display: inline;
+}
 
+.persoenliche-tabelle tr:has(input:checked) td:first-child {
+    text-decoration: line-through;
+}
+```
 
+`:checked` erkennt die aktivierte Checkbox. `~` wählt das nachfolgende Statuslabel aus. `:has(input:checked)` erkennt eine Tabellenzeile mit aktivierter Checkbox und streicht deren erste Zelle durch. Der Aufgabenname bleibt durch die Klasse `sr-only` zusätzlich als Bestandteil der zugänglichen Beschriftung erhalten. Die doppelte sichtbare Beschriftung wurde entfernt; der Status bleibt anklickbar. Änderungen werden nicht dauerhaft gespeichert.
 
-CampusFlow – HTML/CSS-Studienprojekt
+### 4.4 Formularprüfung und Demo-Hinweise
 
+**Dateien:** `abgaben.html`, `noten.html`, `krankmeldung.html`, `tarife.html` · CSS: Abschnitte 15 und 26.
 
+Die Formulare verwenden native HTML-Eingabetypen, Beschriftungen und `required` für Pflichtfelder. Beim Absenden prüft der Browser die dafür vorgesehenen Eingaben. Eine serverseitige oder fachliche Validierung (z. B. ob ein Krankheitszeitraum plausibel ist) findet nicht statt.
 
-START: index.html im Browser öffnen.
+Beispiel aus der Krankmeldung (gekürzter Auszug):
 
-Alle Dateien im selben Ordner behalten.
+```html
+<form action="#krank-hinweis" method="get" class="demo-form krank-form">
+  <!-- Eingabefelder und Absende-Button -->
+</form>
+<p class="demo-hinweis" id="krank-hinweis" role="status" tabindex="-1">
+  Das Formular wurde geprüft. Es wurde keine Krankmeldung eingereicht und kein Nachweis hochgeladen.
+</p>
+```
 
-Keine Installation und kein Internet erforderlich.
+Das Formularziel verweist auf die ID des Hinweises. Nach dem Absenden kann CSS den passenden Hinweis über `:target` einblenden:
 
+```css
+.demo-hinweis,
+.tarif-anfrage-hinweis {
+    display: none;
+}
 
+.demo-hinweis:target,
+.tarif-anfrage-hinweis:target {
+    display: block;
+    margin-top: 16px;
+    padding: 12px;
+    background: #ddf6ef;
+    border-radius: 9px;
+}
+```
 
-WICHTIG: Alle Namen, Daten, Termine und Noten sind fiktiv.
+`role="status"` kennzeichnet die Meldung für assistive Technologien. `tabindex="-1"` ermöglicht eine gezielte Fokussierung, ohne den Hinweis in die normale Tab-Reihenfolge aufzunehmen. Die tatsächliche Screenreader-Ausgabe ist noch gesondert zu prüfen. Der Hinweis ist keine Bestätigung einer realen Übermittlung.
 
-Das Krankmeldungsformular sendet oder speichert keine Daten.
+### 4.5 Bedingter Hinweis bei Krankmeldungen
 
-Bitte nur Testdaten eingeben.
+**Datei:** `pages/krankmeldung.html` · CSS: Abschnitt 13.
 
+Die beiden Radiobuttons zur Frage „Ist eine Klausur betroffen?“ besitzen denselben Namen und erlauben dadurch nur eine Auswahl. Über `#krank-ja:checked ~ .krank-klausurhinweis` wird der ergänzende Hinweis zu den Prüfungsregelungen eingeblendet. Die Auswahl der Veranstaltungen erfolgt über Checkboxen; eine automatische Verknüpfung der Option „Alle Veranstaltungen“ mit den einzelnen Checkboxen ist nicht implementiert.
 
+## 5. Barrierefreiheit nach WCAG 2.2 (Level A und AA)
 
-Die vollständige Dokumentation und das ICP stehen in PROJEKTDOKUMENTATION.md.
+Bei der Entwicklung wurde [WCAG 2.2](https://www.w3.org/TR/WCAG22/) als Zielstandard berücksichtigt. Folgende Maßnahmen sind im Quellcode umgesetzt:
 
-+++++++++++++++++++++++++++++++++++++++++
+| Bereich | Technische Maßnahme | Relevante Kriterien |
+| --- | --- | --- |
+| Struktur und Orientierung | Semantische Elemente, Alternativtexte, Seitentitel, `lang="de"`, Sprunglink, aktive Navigation | 1.1.1, 1.3.1, 2.4.1, 2.4.2, 3.1.1, 3.2.3 |
+| Beschriftung und Eingabezweck | Verknüpfte Labels, ARIA-Beschreibungen, `sr-only`, `autocomplete` für Hochschule, Name und E-Mail | 1.3.5, 2.5.3, 3.3.2, 4.1.2 |
+| Kontraste | Abgestimmte Textfarben und kontrastreichere Rahmen für Eingabefelder im Light und Dark Mode | 1.4.3, 1.4.11 |
+| Tastaturbedienung | Sichtbarer Fokus, native Dialoge, fokussierbare Tabellencontainer | 2.1.1, 2.4.7, 2.4.11 |
+| Bedienflächen | Unter anderem 24 × 24 CSS-Pixel große Checkboxen bei persönlichen Aufgaben | 2.5.8 |
+| Responsive Darstellung | Umbruch der mobilen Navigation, flexible Raster und Textumbrüche | 1.4.10, 1.4.12 |
+| Statusmeldungen | `role="status"`, fokussierbare Demo-Hinweise | 4.1.3 |
 
+Die Zuordnung beschreibt umgesetzte Maßnahmen, nicht den abschließenden Nachweis der jeweiligen Erfolgskriterien. Eine vollständige Konformität mit WCAG 2.2 AA ist noch nicht bestätigt.
 
+## 6. Dokumentation und Lesbarkeit des Quellcodes
 
-\# CampusFlow – Projektdokumentation
+Die HTML-Dateien besitzen Kommentare zur Orientierung und zur Erklärung ausgewählter technischer Besonderheiten. Insbesondere `abgaben.html`, `krankmeldung.html` und `tarife.html` verwenden eine hierarchische Kommentierung mit Klassenbereichen, Hauptbereichen (`# ... #`), Unterbereichen (`## ... ##`) und Erklärungen zu einzelnen Tags.
 
+Die `css/style.css` enthält ein Inhaltsverzeichnis, eine Zuordnung zu den einzelnen Seiten sowie 26 nummerierte Hauptabschnitte mit Unterüberschriften.
 
+| Abschnitte | Gültigkeit und Inhalt |
+| --- | --- |
+| 01–06 | Allgemeine Grundlagen, Navigation, Layout und responsive Regeln |
+| 07–14 | Dashboard, Stundenplan, Abgaben, Noten, Klausuren, Krankmeldung, Tarife |
+| 15 | Theme-Umschalter, Dark Mode, Tarifkosten, FAQ und Demo-Hinweise |
+| 16–21 | Lizenzvergleich, Impressum, Module, Dokumente, Einreichung von Aufgaben, Noten |
+| 22–26 | Barrierefreiheit, Light Mode, Dark Mode und Layout-Ergänzungen |
 
-\## 1. Ausgangssituation
+Die Kennzeichnungen `ALLGEMEIN`, `GEMEINSAM`, Seitenname, `LIGHT MODE`, `DARK MODE`, `WCAG` und `RESERVE` erleichtern die Zuordnung. Mit `Strg + F` lassen sich Abschnittsnummern und Seitennamen direkt finden.
 
-Wir sind ein fünfköpfiges Team im ersten Semester Wirtschaftsinformatik. In vielen Studienportalen sind Informationen über verschiedene Bereiche verteilt. Unser Entwurf bündelt die wichtigsten Informationen auf einer übersichtlichen Startseite. Die Annahme, dass andere Studierende dieselben Probleme haben, muss durch Interviews überprüft werden.
+Die Reihenfolge der CSS-Regeln wurde bei der Formatierung bewusst beibehalten, damit sich durch die CSS-Kaskade keine unbeabsichtigten Designänderungen ergeben. Theme- und WCAG-Ergänzungen stehen deshalb teilweise in späteren Abschnitten. Als `RESERVE` gekennzeichnete ältere Bausteine wurden nicht gelöscht.
 
+## 7. Starten und Testen der Webseite
 
+### 7.1 Lokal starten
 
-\## 2. Ziel
+1. ZIP-Datei vollständig entpacken und die Ordnerstruktur beibehalten.
+2. Den Projektordner (`gridup`) in Visual Studio Code öffnen.
+3. `index.html` in einem aktuellen Browser öffnen. Alternativ die VS-Code-Erweiterung Live Server verwenden und `index.html` über „Open with Live Server“ starten.
+4. Über die Navigation die übrigen Seiten öffnen.
+5. Änderungen am Quellcode speichern und die Browseransicht neu laden.
 
-Ein verständlicher, responsiver Frontend-Prototyp für Studierende, umgesetzt ausschließlich mit HTML5 und CSS3. Die Navigation soll wenige Klicks benötigen, eine klare Hierarchie haben und auch auf kleinen Bildschirmen funktionieren.
+Für die Webseite sind keine Frameworks, Paketinstallation, JavaScript-Dateien oder Backend-Dienste erforderlich. Ein lokaler Webserver ist für die abschließende Prüfung der Formularnavigation empfehlenswert.
 
+### 7.2 Prüfstand
 
+Bei der Aktualisierung dieser README wurde der finale Quellcode erneut statisch geprüft:
 
-\## 3. Funktionen
+- Alle zehn HTML-Dateien laden das zentrale Stylesheet, enthalten genau eine Hauptüberschrift, eine deutsche Sprachangabe und einen Sprunglink. Alle Bild-Tags besitzen ein `alt`-Attribut.
+- 237 lokale Verweise in `href`, `src` und `action` wurden auf vorhandene Dateien bzw. Fragmentziele geprüft. Es wurden keine fehlenden Ziele gefunden. Das ersetzt keine tatsächliche Browsernavigation.
+- Die geprüften `aria-describedby`-, `aria-labelledby`-, `for`- und `commandfor`-Verweise besitzen passende IDs; innerhalb der Seiten wurden keine doppelten IDs gefunden.
+- Keine der zehn HTML-Dateien enthält einen `script`-Tag.
 
-\- Dashboard: Schnellzugriff auf alle Bereiche, nächste Vorlesung, nächste Abgaben.
+Aus der vorangegangenen WCAG-Optimierung sind Browser-Teilprüfungen für Light und Dark Mode, Bildschirmbreiten von 320, 640, 1280 und 1920 Pixeln, Textabstände, acht Stundenplan-Dialoge und fünf Demo-Hinweise dokumentiert. Die mobile Navigation wurde anschließend zusätzlich manuell bestätigt. Diese Browserprüfungen wurden bei der reinen README-Aktualisierung nicht erneut ausgeführt.
 
-\- Stundenplan: Tabelle mit Wochentagen, Zeiten, Kursen und Räumen.
+## 8. Grenzen des Prototyps
 
-\- Abgabenkalender: Statische Monatsansicht mit markierten Terminen.
-
-\- Notenübersicht: Beispielnoten, Status und rechnerisch passender einfacher Durchschnitt.
-
-\- Kurse: Kurzbeschreibung, Lehrperson, Raum, Sprechzeit und anklickbare Beispiel-E-Mail.
-
-\- Dokumente: Kurszentrierte Übersicht der Lehrveranstaltungen. Durch Aufklappen eines Kurses werden Unterordner wie Skripte, Übungsblätter, Prüfungsvorbereitung oder Vorlagen sichtbar. Die Unterordner zeigen anschließend die jeweiligen Beispieldateien mit Dateityp, Aktualisierungsdatum und Dateigröße.
-
-\- Krankmeldung: HTML-Formular mit Pflichtfeldern, Datumsauswahl und Demoseite. Keine Übermittlung, Speicherung oder Prüfung.
-
-
-
-\## 4. Projektdateien
-
-`index.html` Startseite; `stundenplan.html` Stundenplan; `abgaben.html` Kalender; `noten.html` Noten; `module.html` Kursübersicht; `dokumente.html` kurs- und ordnerbasierte Dokumentenübersicht; `krankmeldung.html` Formular; `bestaetigung.html` lokale Demonstrationsseite; `style.css` gemeinsames Design.
-
-
-
-\## 5. Technischer Aufbau
-
-HTML beschreibt den Inhalt: `header` für den Kopfbereich, `nav` für die Navigation, `main` für den Seiteninhalt, `section` für Gruppen, `article` für einzelne Kacheln, `table` für tabellarische Daten und `form` für Eingabefelder. Links (`a href`) verbinden die Seiten. `link rel="stylesheet"` lädt die CSS-Datei.
-
-
-
-CSS gestaltet die Elemente. `:root` enthält wiederverwendbare Farben. `.layout` erzeugt das zweispaltige Grundgerüst aus Seitenleiste und Inhalt. `.grid` ist ein Raster mit zwölf Spalten. `.wide`, `.small`, `.half` und `.full` legen fest, wie viel Platz eine Kachel einnimmt. `.card` bestimmt Rundungen, Abstand, Rand und Schatten. `.mint`, `.lilac`, `.cream` und `.pink` färben einzelne Kacheln. `@media` passt die Anordnung an schmalere Bildschirme an. `:hover` verändert die Farbe beim Überfahren mit der Maus.
-
-Für die Dokumentenseite werden native HTML-Elemente `details` und `summary` verwendet. Dadurch lassen sich Kurse, Unterordner und Dokumentinformationen ausschließlich mit HTML und CSS öffnen und schließen. Es werden keine JavaScript-Funktionen, externen Bibliotheken oder Upload-Schnittstellen eingesetzt. Die Kursnamen und Dozenten auf der Dokumentenseite orientieren sich an den Beispieldaten des Stundenplans, darunter Doz. Frey, Doz. Blodig, Doz. Schwenker, Doz. Keppler und Doz. Zwicker.
-
-
-
-\## 6. Designbegründung
-
-Das Referenzbild inspiriert die Grundaufteilung: feste Seitenleiste am Desktop, große Begrüßung und abgerundete Kacheln. Pastellfarben gliedern die Inhalte, ohne zu überladen. Türkis greift die Markenfarbe auf; dunkle Schrift sorgt für Kontrast. Der Prototyp verwendet keine externen Schriften, Skripte oder Bilder und läuft lokal im Browser.
-
-
-
-\## 7. Lokal starten und verändern
-
-1\. ZIP-Datei entpacken.
-
-2\. Alle HTML-Dateien und `style.css` im selben Ordner lassen.
-
-3\. `index.html` per Doppelklick im Browser öffnen.
-
-4\. In VS Code Texte innerhalb der HTML-Tags bearbeiten.
-
-5\. Farben oben in `style.css` unter `:root` ändern.
-
-6\. Für neue Kurse vorhandene Kacheln in `kurse.html` kopieren und Inhalte anpassen.
-
-7\. Änderungen speichern und die Browserseite neu laden.
-
-
-
-\## 8. Grenzen des Prototyps
-
-Die Website besitzt keine Anmeldung, Datenbank, Benutzerkonten, serverseitige Validierung oder Speicherung. Daten sind frei erfundene Beispiele und nicht aktuell. Ein echtes Einreichen von Krankmeldungen ist mit HTML/CSS allein nicht möglich. Die Demoseite ist keine Eingangsbestätigung der Hochschule. Beim Testen keine echten personenbezogenen Daten verwenden. Für ein Produkt braucht es unter anderem Authentifizierung, Rollenrechte, Datenschutzprüfung, sichere Übertragung, Hosting und Schnittstellen zu Hochschulsystemen.
-
-
-
-\## 9. Qualitätssicherung
-
-Prüfen: Alle Navigationslinks funktionieren; Darstellung am Smartphone und Desktop; Formulare markieren Pflichtfelder; Tabellen sind auf schmalen Bildschirmen horizontal scrollbar; E-Mail-Links öffnen das Mailprogramm; keine echten Daten werden verwendet. Eine formale Barrierefreiheitsprüfung und Nutzertests stehen noch aus.
-
-
-
-\## 10. Teamarbeit – Vorschlag
-
-Person 1: Dashboard und Navigation. Person 2: Stundenplan und Kalender. Person 3: Kurse und Noten. Person 4: Formular und Tests. Person 5: Dokumentation, ICP und Pitch. Alle fünf führen gemeinsam eine Abschlusskontrolle durch. Für die Abgabe sollte jede Person ihre tatsächlich erbrachten Beiträge dokumentieren.
-
-
-
-\## 11. Entwicklungsplan
-
-Phase 1: Problem durch 5–10 Studierendeninterviews validieren. Phase 2: Navigation und Entwurf testen. Phase 3: Statischen Prototyp fertigstellen. Phase 4: Nutzertests mit klaren Aufgaben und Zeitmessung. Phase 5: Für ein mögliches echtes Produkt Backend, Schnittstellen, Sicherheitskonzept und Datenschutz planen.
-
-
-
-\## 12. Elevator Pitch
-
-„Studierende wollen studieren, statt Informationen zu suchen. CampusFlow bringt Stundenplan, Abgaben, Noten, Kurse und wichtige Anträge in eine einzige verständliche Oberfläche. Hochschulen erhalten ein modernes, anpassbares Portal, das sich am tatsächlichen Studienalltag orientiert.“
-
-
-
-\## 13. Ideal Customer Profile (ICP)
-
-\### Zielkunde – Hochschule (B2B)
-
-Typ: Staatliche oder private Hochschule mit mehreren Studiengängen und einer bestehenden digitalen Lern- oder Campusverwaltung. Besonders interessant sind mittelgroße Hochschulen, die ihr Portal modernisieren möchten und ein Budget sowie technische Integrationsmöglichkeiten haben. Die Studierenden sind die Nutzenden, aber die Hochschule ist die zahlende Kundin.
-
-
-
-\### Entscheider und Beteiligte
-
-Wirtschaftliche Entscheidung: Hochschulleitung, Kanzleramt oder IT-Leitung (je nach Beschaffungsstruktur). Fachliche Beteiligte: Studienorganisation, Prüfungsamt, Lehrende, Datenschutzbeauftragte, IT-Sicherheit und Studierendenvertretung. Für einen Kauf sind IT-Integration, Ausschreibung/Beschaffung, Datenschutz, Barrierefreiheit und langfristiger Support entscheidend.
-
-
-
-\### Probleme und Nutzenhypothesen
-
-Probleme: verstreute Informationen, unklare Navigation, häufige Rückfragen, schlecht nutzbare mobile Ansicht. Nutzenhypothesen: weniger Suchzeit, schnellerer Zugriff auf Fristen, geringerer Supportaufwand, einheitlicher Auftritt. Diese Wirkungen sind noch nicht nachgewiesen und müssen getestet werden.
-
-
-
-\### Endnutzer-Persona (Beispiel)
-
-Mia, 19, studiert Wirtschaftsinformatik im ersten Semester. Sie nutzt vor allem ihr Smartphone, wechselt häufig zwischen Stundenplan, Lernmaterialien und Abgabefristen und möchte Informationen mit wenigen Klicks finden. Sie schätzt verständliche Bezeichnungen und klare Prioritäten. Die Persona ist eine Arbeitshypothese, keine empirische Studie.
-
-
-
-\### Kaufanlässe
-
-Ein geplanter Relaunch, Beschwerden über das aktuelle Portal, eine neue Digitalisierungsstrategie oder der Wunsch nach einer mobilfreundlichen Oberfläche.
-
-
-
-\### Gegenargumente
-
-„Wir haben bereits ein Campusmanagementsystem.“ Antwort: CampusFlow wäre perspektivisch eine nutzerfreundliche Oberfläche mit Schnittstellen, kein sofortiger Ersatz für alle Kernsysteme. „Was ist mit Datenschutz?“ Antwort: Die Demo verarbeitet keine Daten; ein Produkt benötigt ein geprüftes Datenschutz- und Sicherheitskonzept. „Was kostet die Integration?“ Antwort: Abhängig von vorhandenen Schnittstellen; muss individuell kalkuliert werden.
-
-
-
-\## 14. Geschäftsmodell – drei hypothetische Pakete
-
-\*\*Basis:\*\* Standarddesign, Grundnavigation, Dashboard und Standardmodule. Für Hochschulen mit geringem Anpassungsbedarf.
-
-
-
-\*\*Campus Plus:\*\* Basisfunktionen plus eigene Farben, Logo, Themes und konfigurierbare Startseite. Für Hochschulen mit eigenem Corporate Design.
-
-
-
-\*\*Campus Pro:\*\* Individuelle Funktionen, zusätzliche Workflows und geplante Anbindung an bestehende Hochschulsysteme nach technischer Prüfung. Für Hochschulen mit besonderen Prozessen.
-
-
-
-Die Pakete sind eine Produktidee, keine derzeit lieferbaren SaaS-Leistungen. Preise erst nach Gesprächen mit Hochschulen und Kostenkalkulation festlegen. Möglich sind einmalige Einrichtungsgebühr plus jährliche Lizenz/Support; Integrationsprojekte gesondert.
-
-
-
-\## 15. Messbare Erfolgskriterien
-
-Mit 5–10 Testpersonen typische Aufgaben durchführen lassen: „Finde den Raum der nächsten Vorlesung“, „Finde die nächste Abgabefrist“, „Finde die E-Mail einer Lehrperson“ und „Öffne das Skript für Grundlagen der Informatik über die Kursübersicht“. Erfolgsquote, benötigte Zeit, Fehlklicks und Zufriedenheit dokumentieren. Für einen überzeugenden Pitch die neue Oberfläche mit dem bisherigen Portal vergleichen, ohne ungetestete Verbesserungswerte zu behaupten.
-
-
-
-\## 16. Pitch-Aufbau (8 Folien)
-
-1\. Titel und Team. 2. Problem im Studienalltag. 3. Zielgruppe und Persona. 4. CampusFlow als Lösung. 5. Live-Demo mit drei Aufgaben. 6. Nutzen für Hochschule und Studierende. 7. Drei Pakete und offene Integrationsfragen. 8. Nächste Schritte und Pilotprojekt.
-
-
-
-\## 17. Rechtliche und organisatorische Fragen
-
-Bei einem echten Hochschulprodukt sind insbesondere DSGVO, mögliche besonders schützenswerte Angaben im Krankmeldeprozess, Rollen- und Zugriffskonzepte, Barrierefreiheit, Auftragsverarbeitung, Sicherheitsmaßnahmen, Hosting, Aufbewahrung/Löschung und institutionelle Beschaffungsregeln zu prüfen. Krankmeldungen sollten keine unnötigen Diagnosen abfragen.
-
-
-
-\## 18. Fazit
-
-CampusFlow zeigt, dass sich mit einfachen Webtechnologien ein verständliches Interface entwickeln lässt. Die Stärke des Semesterprojekts liegt im nutzerzentrierten Aufbau und einer klaren Demonstration. Die kommerzielle Umsetzung ist eine mögliche Weiterentwicklung und setzt technische, rechtliche und wirtschaftliche Validierung voraus.
-
-
-
-
-
-
-
-
-
+NOODLE demonstriert die Benutzeroberfläche und ausgewählte Interaktionen. Es gibt keine echte Anmeldung, keine Datenbank, keine serverseitige Verarbeitung und keine dauerhafte Speicherung von Aufgaben, Noten oder Krankmeldungen. Studienkennzahlen, Termine, Statuswerte und Lernfortschritte sind Beispieldaten und werden nicht dynamisch berechnet. Suche und Filter sind Demo-Funktionen; die Dokumentenübersicht enthält keine echten Download-Dateien. Lizenzmodelle sind ein Produktkonzept und keine bereits angebotene Softwareleistung.
