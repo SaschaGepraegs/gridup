@@ -1,255 +1,290 @@
 <!DOCTYPE html>
 <html lang="de">
- <head>
+
+<head>
   <meta charset="utf-8"/>
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta content="NOODLE – übersichtliche Lernplattform, HTML/CSS-Demo" name="description"/>
   <title>
-   Krankmeldung · NOODLE
+    Krankmeldung · NOODLE
   </title>
   <link href="../css/style.css" rel="stylesheet"/>
   <link href="../img/noodle_icon.png" rel="icon" type="image/png"/>
- </head>
- <body>
-    <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
   <input class="sr-only theme-toggle-input" type="checkbox" id="theme-toggle">
   <div class="app">
-   <aside class="sidebar">
-    <a class="brand" href="../index.html">
-     <img src="../img/noodle_logo_mit_icon.png" alt="NOODLE Logo" width="170" height="60"/>
-    </a>
-    <div class="brand-caption">
-     ALLES AUF EINEN BLICK!
-    </div>
-    <nav aria-label="Hauptnavigation">
-     <a class="navlink" href="../index.html">
-      <span class="navicon" aria-hidden="true">
-       ▦
-      </span>
-      <span>
-       Dashboard
-      </span>
-     </a>
-     <a class="navlink" href="stundenplan.html">
-      <span class="navicon" aria-hidden="true">
-       ▤
-      </span>
-      <span>
-       Stundenplan
-      </span>
-     </a>
-     <a class="navlink" href="abgaben.html">
-      <span class="navicon" aria-hidden="true">
-       ✓
-      </span>
-      <span>
-       Abgaben
-      </span>
-     </a>
-     <a class="navlink" href="noten.html">
-      <span class="navicon" aria-hidden="true">
-       ★
-      </span>
-      <span>
-       Noten
-      </span>
-     </a>
-     <a class="navlink" href="module.html">
-      <span class="navicon" aria-hidden="true">
-       ▣
-      </span>
-      <span>
-       Module
-      </span>
-     </a>
-     <a class="navlink" href="klausuren.html">
-      <span class="navicon" aria-hidden="true">
-       ◷
-      </span>
-      <span>
-       Klausuren
-      </span>
-     </a>
-     <a class="navlink" href="dokumente.html">
-      <span class="navicon" aria-hidden="true">
-       ▧
-      </span>
-      <span>
-       Dokumente
-      </span>
-     </a>
-     <a class="navlink active" href="krankmeldung.html" aria-current="page">
-      <span class="navicon" aria-hidden="true">
-       ✚
-      </span>
-      <span>
-       Krankmeldung
-      </span>
-     </a>
-     <a class="navlink" href="tarife.html">
-      <span class="navicon" aria-hidden="true">
-       ◇
-      </span>
-      <span>
-       NOODLE für Hochschulen
-      </span>
-     </a>
-    </nav>
-    <div class="sidebar-bottom">
-     <div class="avatar">
-      J
-     </div>
-     <div>
-      <strong>
-       Julia
-      </strong>
-      <small>
-       WI · Kurs A 2026
-      </small>
-     </div>
-    </div>
-   </aside>
-   <div class="mainwrap">
-    <header class="topbar">
-     <div class="mobile-brand">
-      noodle
-      <span>
-       .
-      </span>
-     </div>
-     <div class="search-area">
-      <label class="sr-only" for="global-search">
-       Zentrale Suche
-      </label>
-      <input aria-describedby="search-help" id="global-search" placeholder="Suche nach Modulen, Dokumenten, Aufgaben …" type="search"/>
-      <a class="search-link" href="dokumente.html#dok-suche">
-       Suche &amp; Filter
-       <span aria-hidden="true">
-        ↗
-       </span>
+    <aside class="sidebar">
+      <a class="brand" href="../index.html">
+        <img src="../img/noodle_logo_mit_icon.png" alt="NOODLE Logo" width="170" height="60"/>
       </a>
-     </div>
-     <div class="top-actions">
-      <span class="term">
-       Wintersemester 2026/27
-      </span>
-      <label class="theme-toggle" for="theme-toggle">
-       <span class="theme-toggle-track" aria-hidden="true"><span></span></span>
-       <span>Dunkel</span>
-      </label>
-      <a class="notification" href="abgaben.html#offizielle-abgaben" title="2 dringende Abgaben" aria-label="2 dringende Abgaben, zur Tabelle Offizielle Abgaben">
-       <svg class="notification-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
-        <path d="M10 21h4" />
-       </svg>
-       <span>
-        2
-       </span>
-      </a>
-     </div>
-    </header>
-    <main class="content" id="main-content" tabindex="-1">
-     <div class="page-heading">
-      <div>
-       <p class="eyebrow">
-        MEIN CAMPUS / KRANKMELDUNG
-       </p>
-       <h1>
-        Krankmeldung
-       </h1>
-       <p class="muted">
-        Einfaches Formular statt umständlicher E-Mails und unklarer Abläufe.
-       </p>
+      <div class="brand-caption">
+        ALLES AUF EINEN BLICK!
       </div>
-     </div>
-     <!-- Übersicht der Krankmeldungen -->
-     <div class="grid three krank-uebersicht">
-      <article class="card peach"><h2>Ausstehend</h2><p class="krank-anzahl">2</p></article>
-      <article class="card lavender"><h2>In Prüfung</h2><p class="krank-anzahl">1</p></article>
-      <article class="card mint"><h2>Bestätigt</h2><p class="krank-anzahl">1</p></article>
-     </div>
-     <!-- Krankmeldeformular und Ablauf -->
-     <div class="grid two krank-bereich">
-      <article class="card">
-       <h2>Krankmeldung erfassen</h2>
-       <p>* Pflichtfelder</p>
-       <form action="#krank-hinweis" method="get" class="demo-form krank-form">
-        <div class="form-grid">
-         <label>Krank von *<input type="date" required></label>
-         <label>Voraussichtlich krank bis *<input type="date" required></label>
+
+      <!-- Navigation der Seiten -->
+      <nav aria-label="Hauptnavigation">
+        <a class="navlink" href="../index.html">
+          <span class="navicon" aria-hidden="true">▦</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="navlink" href="stundenplan.html">
+          <span class="navicon" aria-hidden="true">▤</span>
+          <span>Stundenplan</span>
+        </a>
+        <a class="navlink" href="abgaben.html">
+          <span class="navicon" aria-hidden="true">✓</span>
+          <span>Abgaben</span>
+        </a>
+        <a class="navlink" href="noten.html">
+          <span class="navicon" aria-hidden="true">★</span>
+          <span>Noten</span>
+        </a>
+        <a class="navlink" href="module.html">
+          <span class="navicon" aria-hidden="true">▣</span>
+          <span>Module</span>
+        </a>
+        <a class="navlink" href="klausuren.html">
+          <span class="navicon" aria-hidden="true">◷</span>
+          <span>Klausuren</span>
+        </a>
+        <a class="navlink" href="dokumente.html">
+          <span class="navicon" aria-hidden="true">▧</span>
+          <span>Dokumente</span>
+        </a>
+        <a class="navlink active" href="krankmeldung.html" aria-current="page">
+          <span class="navicon" aria-hidden="true">✚</span>
+          <span>Krankmeldung</span>
+        </a>
+        <a class="navlink" href="tarife.html">
+          <span class="navicon" aria-hidden="true">◇</span>
+          <span>NOODLE für Hochschulen</span>
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="avatar">J</div>
+        <div>
+          <strong>Julia</strong>
+          <small>WI · Kurs A 2026</small>
         </div>
-        <fieldset class="krank-auswahl">
-         <legend>Betroffene Veranstaltungen</legend>
-         <p>Mehrfachauswahl möglich. Wählen Sie entweder alle Veranstaltungen oder einzelne Module.</p>
-         <label><input type="checkbox" id="krank-alle"> Alle Veranstaltungen</label>
-         <div class="krank-module">
-          <label><input type="checkbox"> Grundlagen der Informatik</label>
-          <label><input type="checkbox"> Einführung BWL</label>
-          <label><input type="checkbox"> Mathematik I</label>
-          <label><input type="checkbox"> Programmierung</label>
-          <label><input type="checkbox"> Präsentationstechniken</label>
-          <label><input type="checkbox"> Wirtschaftsinformatik</label>
-         </div>
-        </fieldset>
-        <fieldset class="krank-auswahl krank-klausur">
-         <legend>Ist eine Klausur betroffen?</legend>
-         <input type="radio" name="klausur" value="" id="krank-nein" checked><label for="krank-nein">Nein</label>
-         <input type="radio" name="klausur" value="" id="krank-ja"><label for="krank-ja">Ja</label>
-         <p class="krank-klausurhinweis">Bitte beachten Sie die gesonderten Prüfungsregelungen Ihrer Hochschule.</p>
-        </fieldset>
-        <label>Ärztlichen Nachweis auswählen (optional)
-         <input type="file" accept=".pdf,.png,.jpg,.jpeg" aria-describedby="krank-formate">
-        </label>
-        <p id="krank-formate">Unterstützte Formate: PDF, PNG, JPG, JPEG</p>
-        <label>Mitteilung an das Studiensekretariat (optional)
-         <textarea placeholder="Weitere organisatorische Informationen …" rows="4"></textarea>
-        </label>
-        <button class="btn dark" type="submit">Krankmeldung einreichen</button>
-       </form>
-      </article>
-      <article class="card mint krank-ablauf">
-       <h2>So funktioniert die Krankmeldung</h2>
-       <ol>
-        <li><h3>Arbeitgeber informieren</h3><p>Informiere deinen Arbeitgeber über deine Erkrankung und die voraussichtliche Dauer der Fehlzeit.</p></li>
-        <li><h3>Zeitraum angeben</h3><p>Beginn und voraussichtliches Ende der Erkrankung auswählen.</p></li>
-        <li><h3>Nachweis hinzufügen</h3><p>Falls erforderlich, einen ärztlichen Nachweis auswählen.</p></li>
-        <li><h3>Krankmeldung einreichen</h3><p>Die Meldung würde an das Studiensekretariat weitergeleitet.</p></li>
-        <li><h3>Bestätigung erhalten</h3><p>Den Bearbeitungsstand unter „Meine Krankmeldungen“ einsehen.</p></li>
-       </ol>
-      </article>
-     </div>
-     <!-- Bisherige Krankmeldungen -->
-     <article class="card">
-      <h2>Meine Krankmeldungen</h2>
-      <div class="tablewrap">
-       <table class="krank-tabelle">
-        <thead><tr><th scope="col">Zeitraum</th><th scope="col">Betroffene Module</th><th scope="col">Nachweis</th><th scope="col">Status</th></tr></thead>
-        <tbody>
-         <tr><td>04.–05.11.2026</td><td>Mathematik I, Programmierung</td><td>Vorhanden</td><td><span class="pill krank-status peach">Eingereicht</span></td></tr>
-         <tr><td>15.10.2026</td><td>Alle Veranstaltungen</td><td>Vorhanden</td><td><span class="pill krank-status mint">Bestätigt</span></td></tr>
-         <tr><td>02.10.2026</td><td>Einführung BWL</td><td>Fehlt</td><td><span class="pill krank-status danger">Nachweis fehlt</span></td></tr>
-         <tr><td>01.10.2026</td><td>Wirtschaftsinformatik</td><td>Vorhanden</td><td><span class="pill krank-status lavender">In Prüfung</span></td></tr>
-        </tbody>
-       </table>
       </div>
-     </article>
-     <!-- Häufig gestellte Fragen -->
-     <article class="card krank-faq">
-      <h2>Häufig gestellte Fragen</h2>
-      <details><summary>Was mache ich, wenn ich länger krank bin als angegeben?</summary><p>Der verlängerte Zeitraum müsste dem Studiensekretariat entsprechend den Vorgaben der Hochschule mitgeteilt werden.</p></details>
-      <details><summary>Muss ich einen ärztlichen Nachweis einreichen?</summary><p>Das richtet sich nach den Regelungen Ihrer Hochschule und der jeweiligen Veranstaltung.</p></details>
-      <details><summary>Was passiert, wenn ich eine Klausur verpasse?</summary><p>Bei Prüfungen sind die gesonderten Prüfungsregelungen Ihrer Hochschule zu beachten.</p></details>
-      <details><summary>Muss ich meine Diagnose angeben?</summary><p>Das Formular ist für organisatorische Informationen vorgesehen. Eine Diagnose sollte hier nicht eingetragen werden.</p></details>
-      <details><summary>Wo sehe ich den Status meiner Krankmeldung?</summary><p>Unter „Meine Krankmeldungen“ wird der vorgesehene Bearbeitungsstatus angezeigt.</p></details>
-     </article>
-     <footer class="footer">
-        <span>
-          NOODLE · HTML/CSS Studentenprojekt der DHBW Heidenheim · Keine echte Anmeldung, Speicherung oder Dateiübertragung.
-        </span>
-      <a href="impressum.html" class="footer-link">Impressum</a>
-     </footer>
-    </main>
-   </div>
+    </aside>
+    <div class="mainwrap">
+      <header class="topbar">
+        <div class="mobile-brand">
+          noodle
+          <span>.</span>
+        </div>
+        <div class="search-area">
+          <label class="sr-only" for="global-search">Zentrale Suche</label>
+          <input aria-describedby="search-help" id="global-search" placeholder="Suche nach Modulen, Dokumenten, Aufgaben …" type="search"/>
+          <a class="search-link" href="dokumente.html#dok-suche">
+            Suche &amp; Filter
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="top-actions">
+          <span class="term">Wintersemester 2026/27</span>
+          <label class="theme-toggle" for="theme-toggle">
+            <span class="theme-toggle-track" aria-hidden="true">
+              <span></span>
+            </span>
+            <span>Dunkel</span>
+          </label>
+          <a class="notification" href="abgaben.html#offizielle-abgaben" title="2 dringende Abgaben" aria-label="2 dringende Abgaben, zur Tabelle Offizielle Abgaben">
+            <svg class="notification-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+              <path d="M10 21h4" />
+            </svg>
+            <span>2</span>
+          </a>
+        </div>
+      </header>
+      <main class="content" id="main-content" tabindex="-1">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">MEIN CAMPUS / KRANKMELDUNG</p>
+            <h1>Krankmeldung</h1>
+            <p class="muted">Einfaches Formular statt umständlicher E-Mails und unklarer Abläufe.</p>
+          </div>
+        </div>
+
+        <!-- Übersicht der Krankmeldungen -->
+        <div class="grid three krank-uebersicht">
+          <article class="card peach">
+            <h2>Ausstehend</h2>
+            <p class="krank-anzahl">2</p>
+          </article>
+          <article class="card lavender">
+            <h2>In Prüfung</h2>
+            <p class="krank-anzahl">1</p>
+          </article>
+          <article class="card mint">
+            <h2>Bestätigt</h2>
+            <p class="krank-anzahl">1</p>
+          </article>
+        </div>
+
+        <!-- Krankmeldeformular und Ablauf -->
+        <div class="grid two krank-bereich">
+          <article class="card">
+            <h2>Krankmeldung erfassen</h2>
+            <p>* Pflichtfelder</p>
+            <form action="#krank-hinweis" method="get" class="demo-form krank-form">
+              <div class="form-grid">
+                <label>
+                  Krank von *
+                  <input type="date" required>
+                </label>
+                <label>
+                  Voraussichtlich krank bis *
+                  <input type="date" required>
+                </label>
+              </div>
+              <fieldset class="krank-auswahl">
+                <legend>Betroffene Veranstaltungen</legend>
+                <p>Mehrfachauswahl möglich. Wählen Sie entweder alle Veranstaltungen oder einzelne Module.</p>
+                <label><input type="checkbox" id="krank-alle"> Alle Veranstaltungen</label>
+                <div class="krank-module">
+                  <label><input type="checkbox"> Grundlagen der Informatik</label>
+                  <label><input type="checkbox"> Einführung BWL</label>
+                  <label><input type="checkbox"> Mathematik I</label>
+                  <label><input type="checkbox"> Programmierung</label>
+                  <label><input type="checkbox"> Präsentationstechniken</label>
+                  <label><input type="checkbox"> Wirtschaftsinformatik</label>
+                </div>
+              </fieldset>
+              <fieldset class="krank-auswahl krank-klausur">
+                <legend>Ist eine Klausur betroffen?</legend>
+                <input type="radio" name="klausur" value="" id="krank-nein" checked>
+                <label for="krank-nein">Nein</label>
+                <input type="radio" name="klausur" value="" id="krank-ja">
+                <label for="krank-ja">Ja</label>
+                <p class="krank-klausurhinweis">Bitte beachten Sie die gesonderten Prüfungsregelungen Ihrer Hochschule.</p>
+              </fieldset>
+              <label>
+                Ärztlichen Nachweis auswählen (optional)
+                <input type="file" accept=".pdf,.png,.jpg,.jpeg" aria-describedby="krank-formate">
+              </label>
+              <p id="krank-formate">Unterstützte Formate: PDF, PNG, JPG, JPEG</p>
+              <label>
+                Mitteilung an das Studiensekretariat (optional)
+                <textarea placeholder="Weitere organisatorische Informationen …" rows="4"></textarea>
+              </label>
+              <button class="btn dark" type="submit">Krankmeldung einreichen</button>
+            </form>
+          </article>
+          <article class="card mint krank-ablauf">
+            <h2>So funktioniert die Krankmeldung</h2>
+            <ol>
+              <li>
+                <h3>Arbeitgeber informieren</h3>
+                <p>Informiere deinen Arbeitgeber über deine Erkrankung und die voraussichtliche Dauer der Fehlzeit.</p>
+              </li>
+              <li>
+                <h3>Zeitraum angeben</h3>
+                <p>Beginn und voraussichtliches Ende der Erkrankung auswählen.</p>
+              </li>
+              <li>
+                <h3>Nachweis hinzufügen</h3>
+                <p>Falls erforderlich, einen ärztlichen Nachweis auswählen.</p>
+              </li>
+              <li>
+                <h3>Krankmeldung einreichen</h3>
+                <p>Die Meldung würde an das Studiensekretariat weitergeleitet.</p>
+              </li>
+              <li>
+                <h3>Bestätigung erhalten</h3>
+                <p>Den Bearbeitungsstand unter „Meine Krankmeldungen“ einsehen.</p>
+              </li>
+            </ol>
+          </article>
+        </div>
+
+        <!-- Bisherige Krankmeldungen -->
+        <article class="card">
+          <h2>Meine Krankmeldungen</h2>
+          <div class="tablewrap">
+            <table class="krank-tabelle">
+              <thead>
+                <tr>
+                  <th scope="col">Zeitraum</th>
+                  <th scope="col">Betroffene Module</th>
+                  <th scope="col">Nachweis</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>04.–05.11.2026</td>
+                  <td>Mathematik I, Programmierung</td>
+                  <td>Vorhanden</td>
+                  <td>
+                    <span class="pill krank-status peach">Eingereicht</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>15.10.2026</td>
+                  <td>Alle Veranstaltungen</td>
+                  <td>Vorhanden</td>
+                  <td>
+                    <span class="pill krank-status mint">Bestätigt</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>02.10.2026</td>
+                  <td>Einführung BWL</td>
+                  <td>Fehlt</td>
+                  <td>
+                    <span class="pill krank-status danger">Nachweis fehlt</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>01.10.2026</td>
+                  <td>Wirtschaftsinformatik</td>
+                  <td>Vorhanden</td>
+                  <td>
+                    <span class="pill krank-status lavender">In Prüfung</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Häufig gestellte Fragen -->
+        <article class="card krank-faq">
+          <h2>Häufig gestellte Fragen</h2>
+          <details>
+            <summary>Was mache ich, wenn ich länger krank bin als angegeben?</summary>
+            <p>Der verlängerte Zeitraum müsste dem Studiensekretariat entsprechend den Vorgaben der Hochschule mitgeteilt werden.</p>
+          </details>
+          <details>
+            <summary>Muss ich einen ärztlichen Nachweis einreichen?</summary>
+            <p>Das richtet sich nach den Regelungen Ihrer Hochschule und der jeweiligen Veranstaltung.</p>
+          </details>
+          <details>
+            <summary>Was passiert, wenn ich eine Klausur verpasse?</summary>
+            <p>Bei Prüfungen sind die gesonderten Prüfungsregelungen Ihrer Hochschule zu beachten.</p>
+          </details>
+          <details>
+            <summary>Muss ich meine Diagnose angeben?</summary>
+            <p>Das Formular ist für organisatorische Informationen vorgesehen. Eine Diagnose sollte hier nicht eingetragen werden.</p>
+          </details>
+          <details>
+            <summary>Wo sehe ich den Status meiner Krankmeldung?</summary>
+            <p>Unter „Meine Krankmeldungen“ wird der vorgesehene Bearbeitungsstatus angezeigt.</p>
+          </details>
+        </article>
+        <footer class="footer">
+          <span>NOODLE · HTML/CSS Studentenprojekt der DHBW Heidenheim · Keine echte Anmeldung, Speicherung oder Dateiübertragung.</span>
+          <a href="impressum.html" class="footer-link">Impressum</a>
+        </footer>
+      </main>
+    </div>
   </div>
- </body>
+</body>
+
 </html>

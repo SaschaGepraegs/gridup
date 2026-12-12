@@ -1,416 +1,586 @@
 <!DOCTYPE html>
 <html lang="de">
- <head>
+
+<head>
   <meta charset="utf-8"/>
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta content="NOODLE – übersichtliche Lernplattform, HTML/CSS-Demo" name="description"/>
   <title>
-   NOODLE für Hochschulen · NOODLE
+    NOODLE für Hochschulen · NOODLE
   </title>
   <link href="../css/style.css" rel="stylesheet"/>
   <link href="../img/noodle_icon.png" rel="icon" type="image/png"/>
- </head>
- <body>
-    <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
   <input class="sr-only theme-toggle-input" type="checkbox" id="theme-toggle">
   <div class="app">
-   <aside class="sidebar">
-    <a class="brand" href="../index.html">
-     <img src="../img/noodle_logo_mit_icon.png" alt="NOODLE Logo" width="170" height="60"/>
-    </a>
-    <div class="brand-caption">
-     ALLES AUF EINEN BLICK!
-    </div>
-    <nav aria-label="Hauptnavigation">
-     <a class="navlink" href="../index.html">
-      <span class="navicon" aria-hidden="true">
-       ▦
-      </span>
-      <span>
-       Dashboard
-      </span>
-     </a>
-     <a class="navlink" href="stundenplan.html">
-      <span class="navicon" aria-hidden="true">
-       ▤
-      </span>
-      <span>
-       Stundenplan
-      </span>
-     </a>
-     <a class="navlink" href="abgaben.html">
-      <span class="navicon" aria-hidden="true">
-       ✓
-      </span>
-      <span>
-       Abgaben
-      </span>
-     </a>
-     <a class="navlink" href="noten.html">
-      <span class="navicon" aria-hidden="true">
-       ★
-      </span>
-      <span>
-       Noten
-      </span>
-     </a>
-     <a class="navlink" href="module.html">
-      <span class="navicon" aria-hidden="true">
-       ▣
-      </span>
-      <span>
-       Module
-      </span>
-     </a>
-     <a class="navlink" href="klausuren.html">
-      <span class="navicon" aria-hidden="true">
-       ◷
-      </span>
-      <span>
-       Klausuren
-      </span>
-     </a>
-     <a class="navlink" href="dokumente.html">
-      <span class="navicon" aria-hidden="true">
-       ▧
-      </span>
-      <span>
-       Dokumente
-      </span>
-     </a>
-     <a class="navlink" href="krankmeldung.html">
-      <span class="navicon" aria-hidden="true">
-       ✚
-      </span>
-      <span>
-       Krankmeldung
-      </span>
-     </a>
-     <a class="navlink active" href="tarife.html" aria-current="page">
-      <span class="navicon" aria-hidden="true">
-       ◇
-      </span>
-      <span>
-       NOODLE für Hochschulen
-      </span>
-     </a>
-    </nav>
-    <div class="sidebar-bottom">
-     <div class="avatar">
-      J
-     </div>
-     <div>
-      <strong>
-       Julia
-      </strong>
-      <small>
-       WI · Kurs A 2026
-      </small>
-     </div>
-    </div>
-   </aside>
-   <div class="mainwrap">
-    <header class="topbar">
-     <div class="mobile-brand">
-      noodle
-      <span>
-       .
-      </span>
-     </div>
-     <div class="search-area">
-      <label class="sr-only" for="global-search">
-       Zentrale Suche
-      </label>
-      <input aria-describedby="search-help" id="global-search" placeholder="Suche nach Modulen, Dokumenten, Aufgaben …" type="search"/>
-      <a class="search-link" href="dokumente.html#dok-suche">
-       Suche &amp; Filter
-       <span aria-hidden="true">
-        ↗
-       </span>
+    <aside class="sidebar">
+      <a class="brand" href="../index.html">
+        <img src="../img/noodle_logo_mit_icon.png" alt="NOODLE Logo" width="170" height="60"/>
       </a>
-     </div>
-     <div class="top-actions">
-      <span class="term">
-       Wintersemester 2026/27
-      </span>
-      <label class="theme-toggle" for="theme-toggle">
-       <span class="theme-toggle-track" aria-hidden="true"><span></span></span>
-       <span>Dunkel</span>
-      </label>
-      <a class="notification" href="abgaben.html#offizielle-abgaben" title="2 dringende Abgaben" aria-label="2 dringende Abgaben, zur Tabelle Offizielle Abgaben">
-       <svg class="notification-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
-        <path d="M10 21h4" />
-       </svg>
-       <span>
-        2
-       </span>
-      </a>
-     </div>
-    </header>
-    <main class="content" id="main-content" tabindex="-1">
-     <div class="page-heading">
-      <div>
-       <p class="eyebrow">
-        MEIN CAMPUS / NOODLE FÜR HOCHSCHULEN
-       </p>
-       <h1>
-        NOODLE für Hochschulen
-       </h1>
-       <p class="muted">
-        Drei Lizenzmodelle für unterschiedliche Bedürfnisse und Budgets.
-       </p>
+      <div class="brand-caption">
+        ALLES AUF EINEN BLICK!
       </div>
-     </div>
-     <!-- Lizenzmodelle -->
-     <div class="grid three tarif-karten">
-      <article class="card plan">
-       <div class="tarif-kopf peach">
-        <h2>Standard</h2>
-        <p>Für kleine Bildungseinrichtungen</p>
-       </div>
-       <p class="tarif-preis">Preis auf Anfrage</p>
-       <ul class="tarif-leistungen">
-        <li><span aria-hidden="true">✓</span> Zentrales Dashboard</li>
-        <li><span aria-hidden="true">✓</span> Modulübersicht</li>
-        <li><span aria-hidden="true">✓</span> Stundenplan</li>
-        <li><span aria-hidden="true">✓</span> Dokumentenverwaltung</li>
-        <li><span aria-hidden="true">✓</span> Abgaben und Aufgabenverwaltung</li>
-       </ul>
-       <div class="tarif-abschluss">
-        <p><strong>Basis-Support</strong></p>
-        <a class="btn dark" href="#tarifvergleich">Tarife vergleichen</a>
-       </div>
-      </article>
-      <article class="card plan">
-       <div class="tarif-kopf lavender">
-        <h2>Plus</h2>
-        <p>Für wachsende Schulen und Hochschulen</p>
-       </div>
-       <p class="tarif-preis">Preis auf Anfrage</p>
-       <ul class="tarif-leistungen">
-        <li><span aria-hidden="true">✓</span> Alle Standard-Funktionen</li>
-        <li><span aria-hidden="true">✓</span> Klausurübersicht</li>
-        <li><span aria-hidden="true">✓</span> Notenübersicht</li>
-        <li><span aria-hidden="true">✓</span> Krankmeldung</li>
-        <li><span aria-hidden="true">✓</span> Lernfortschritt</li>
-        <li><span aria-hidden="true">✓</span> Erweiterte Organisationsansichten</li>
-       </ul>
-       <div class="tarif-abschluss">
-        <p><strong>Erweiterter Support</strong></p>
-        <a class="btn dark" href="#tarifvergleich">Tarife vergleichen</a>
-       </div>
-      </article>
-      <article class="card plan featured">
-       <div class="tarif-kopf mint">
-        <h2>Premium</h2>
-        <p>Für individuelle Campus-Plattformen</p>
-       </div>
-       <p class="tarif-preis">Preis auf Anfrage</p>
-       <ul class="tarif-leistungen">
-        <li><span aria-hidden="true">✓</span> Alle Plus-Funktionen</li>
-        <li><span aria-hidden="true">✓</span> Frei konfigurierbare Farben</li>
-        <li><span aria-hidden="true">✓</span> Eigenes Logo</li>
-        <li><span aria-hidden="true">✓</span> Schulbanner</li>
-        <li><span aria-hidden="true">✓</span> Individuelle Layout-Anpassungen</li>
-       </ul>
-       <div class="tarif-abschluss">
-        <p><strong>Individuelles Onboarding</strong></p>
-        <a class="btn dark" href="#tarifvergleich">Tarife vergleichen</a>
-       </div>
-      </article>
-     </div>
-     <!-- Vergleich der Lizenzmodelle -->
-     <article class="card" id="tarifvergleich">
-      <h2>Unsere Lizenzmodelle im Vergleich</h2>
-      <div class="tablewrap">
-       <table class="tarif-tabelle">
-        <thead>
-         <tr>
-          <th scope="col">Funktion</th>
-          <th scope="col" class="peach">Standard</th>
-          <th scope="col" class="lavender">Plus</th>
-          <th scope="col" class="mint">Premium</th>
-         </tr>
-        </thead>
-        <tbody>
-         <tr class="tarif-gruppe">
-          <th colspan="4" scope="rowgroup">Grundfunktionen</th>
-         </tr>
-         <tr>
-          <th scope="row">Zentrales Dashboard</th>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-         </tr>
-         <tr>
-          <th scope="row">Modulübersicht</th>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-         </tr>
-         <tr>
-          <th scope="row">Stundenplan</th>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-         </tr>
-         <tr>
-          <th scope="row">Dokumentenverwaltung</th>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-         </tr>
-         <tr>
-          <th scope="row">Abgaben und Aufgabenverwaltung</th>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-         </tr>
-        </tbody>
-        <tbody>
-         <tr class="tarif-gruppe">
-          <th colspan="4" scope="rowgroup">Erweiterte Funktionen</th>
-         </tr>
-         <tr>
-          <th scope="row">Klausurübersicht</th>
-          <td><span aria-hidden="true">–</span><span class="sr-only">Nicht enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-         </tr>
-         <tr>
-          <th scope="row">Notenübersicht</th>
-          <td><span aria-hidden="true">–</span><span class="sr-only">Nicht enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-         </tr>
-         <tr>
-          <th scope="row">Krankmeldung</th>
-          <td><span aria-hidden="true">–</span><span class="sr-only">Nicht enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-         </tr>
-         <tr>
-          <th scope="row">Lernfortschritt</th>
-          <td><span aria-hidden="true">–</span><span class="sr-only">Nicht enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-         </tr>
-         <tr>
-          <th scope="row">Erweiterte Organisationsansichten</th>
-          <td><span aria-hidden="true">–</span><span class="sr-only">Nicht enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-         </tr>
-        </tbody>
-        <tbody>
-         <tr class="tarif-gruppe">
-          <th colspan="4" scope="rowgroup">Individualisierung</th>
-         </tr>
-         <tr>
-          <th scope="row">Frei konfigurierbare Farben</th>
-          <td><span aria-hidden="true">–</span><span class="sr-only">Nicht enthalten</span></td>
-          <td><span aria-hidden="true">–</span><span class="sr-only">Nicht enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-         </tr>
-         <tr>
-          <th scope="row">Eigenes Logo</th>
-          <td><span aria-hidden="true">–</span><span class="sr-only">Nicht enthalten</span></td>
-          <td><span aria-hidden="true">–</span><span class="sr-only">Nicht enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-         </tr>
-         <tr>
-          <th scope="row">Schulbanner</th>
-          <td><span aria-hidden="true">–</span><span class="sr-only">Nicht enthalten</span></td>
-          <td><span aria-hidden="true">–</span><span class="sr-only">Nicht enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-         </tr>
-         <tr>
-          <th scope="row">Individuelle Layout-Anpassungen</th>
-          <td><span aria-hidden="true">–</span><span class="sr-only">Nicht enthalten</span></td>
-          <td><span aria-hidden="true">–</span><span class="sr-only">Nicht enthalten</span></td>
-          <td><span class="tarif-haken" aria-hidden="true">✓</span><span class="sr-only">Enthalten</span></td>
-         </tr>
-        </tbody>
-        <tbody>
-         <tr class="tarif-gruppe">
-          <th colspan="4" scope="rowgroup">Betreuung</th>
-         </tr>
-         <tr>
-          <th scope="row">Support / Onboarding</th>
-          <td>Basis-Support</td>
-          <td>Erweiterter Support</td>
-          <td>Individuelles Onboarding</td>
-         </tr>
-        </tbody>
-       </table>
+
+      <!-- Navigation der Seiten -->
+      <nav aria-label="Hauptnavigation">
+        <a class="navlink" href="../index.html">
+          <span class="navicon" aria-hidden="true">▦</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="navlink" href="stundenplan.html">
+          <span class="navicon" aria-hidden="true">▤</span>
+          <span>Stundenplan</span>
+        </a>
+        <a class="navlink" href="abgaben.html">
+          <span class="navicon" aria-hidden="true">✓</span>
+          <span>Abgaben</span>
+        </a>
+        <a class="navlink" href="noten.html">
+          <span class="navicon" aria-hidden="true">★</span>
+          <span>Noten</span>
+        </a>
+        <a class="navlink" href="module.html">
+          <span class="navicon" aria-hidden="true">▣</span>
+          <span>Module</span>
+        </a>
+        <a class="navlink" href="klausuren.html">
+          <span class="navicon" aria-hidden="true">◷</span>
+          <span>Klausuren</span>
+        </a>
+        <a class="navlink" href="dokumente.html">
+          <span class="navicon" aria-hidden="true">▧</span>
+          <span>Dokumente</span>
+        </a>
+        <a class="navlink" href="krankmeldung.html">
+          <span class="navicon" aria-hidden="true">✚</span>
+          <span>Krankmeldung</span>
+        </a>
+        <a class="navlink active" href="tarife.html" aria-current="page">
+          <span class="navicon" aria-hidden="true">◇</span>
+          <span>NOODLE für Hochschulen</span>
+        </a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="avatar">J</div>
+        <div>
+          <strong>Julia</strong>
+          <small>WI · Kurs A 2026</small>
+        </div>
       </div>
-     </article>
-          <!-- Vorteile für Hochschulen -->
-     <section class="card tarif-vorteile">
-      <h2>Vorteile für Hochschulen</h2>
-      <div class="grid three">
-       <div class="tarif-vorteil"><h3>Zentrale Verwaltung</h3><p>Studiengänge, Kurse und Berechtigungen zentral organisieren.</p></div>
-       <div class="tarif-vorteil"><h3>Automatische Zuordnung</h3><p>Relevante Module und Inhalte stehen Studierenden direkt in ihrer Übersicht zur Verfügung.</p></div>
-       <div class="tarif-vorteil"><h3>Zeitersparnis</h3><p>Weniger manuelle Einschreibungen und organisatorischer Aufwand.</p></div>
-       <div class="tarif-vorteil"><h3>Einheitliche Plattform</h3><p>Studieninhalte, Dokumente und Abgaben an einem zentralen Ort bereitstellen.</p></div>
-       <div class="tarif-vorteil"><h3>Studentenorientierung</h3><p>Persönliche Übersicht über relevante Studieninhalte und Fristen.</p></div>
-       <div class="tarif-vorteil"><h3>Flexible Lizenzmodelle</h3><p>Den Funktionsumfang passend zur Hochschule auswählen.</p></div>
-      </div>
-     </section>
-     <!-- Preisgestaltung -->
-     <section class="card tarif-kosten-bereich">
-      <h2>Wie setzen sich die Lizenzkosten zusammen?</h2>
-      <p class="tarif-kosten-einleitung">Die Preise werden im vorgesehenen Geschäftsmodell individuell kalkuliert. Folgende Faktoren sind dabei entscheidend:</p>
-      <div class="tablewrap">
-       <table class="tarif-kosten">
-        <thead><tr><th scope="col">Einflussfaktor</th><th scope="col">Bedeutung</th></tr></thead>
-        <tbody>
-         <tr><th scope="row">Studierendenanzahl</th><td>Anzahl der benötigten Nutzerlizenzen</td></tr>
-         <tr><th scope="row">Lizenzmodell</th><td>Umfang der enthaltenen Funktionen</td></tr>
-         <tr><th scope="row">Individualisierung</th><td>Aufwand für Design- und Layout-Anpassungen</td></tr>
-         <tr><th scope="row">Support</th><td>Umfang der Betreuung</td></tr>
-         <tr><th scope="row">Hosting</th><td>Bereitstellung und Betrieb der Plattform</td></tr>
-         <tr><th scope="row">Wartung</th><td>Pflege und Weiterentwicklung</td></tr>
-        </tbody>
-       </table>
-      </div>
-     </section>
-     <!-- Häufig gestellte Fragen -->
-     <section class="card tarif-faq">
-      <h2>Häufig gestellte Fragen</h2>
-      <details><summary>Können wir unser eigenes Hochschullogo verwenden?</summary><p>Im vorgesehenen Premium-Modell kann das Logo der Hochschule eingebunden werden.</p></details>
-      <details><summary>Kann NOODLE an unsere Hochschulfarben angepasst werden?</summary><p>Premium sieht individuelle Farben, Banner und Layout-Anpassungen vor.</p></details>
-      <details><summary>Müssen sich Studierende selbst in ihre Module einschreiben?</summary><p>Im geplanten Konzept richtet die Hochschule Studiengänge, Kurse und Berechtigungen zentral ein.</p></details>
-      <details><summary>Wie werden die Lizenzkosten berechnet?</summary><p>Die Kalkulation richtet sich nach Nutzeranzahl, Tarif und benötigten Zusatzleistungen.</p></details>
-      <details><summary>Kann NOODLE bereits gebucht werden?</summary><p>Nein. NOODLE ist derzeit ein Studienprojekt und demonstriert das Konzept einer Campus-Plattform.</p></details>
-     </section>
-     <!-- Lizenzanfrage -->
-     <section class="card" id="lizenzanfrage">
-      <h2>Interesse an NOODLE?</h2>
-      <p>Finden Sie das passende Lizenzmodell für Ihre Hochschule.</p>
-      <p>* Pflichtfelder</p>
-      <form class="demo-form" action="#tarif-anfrage-hinweis" method="get">
-       <div class="form-grid">
-        <label>Name der Hochschule *<input type="text" required placeholder="Name der Bildungseinrichtung"></label>
-        <label>Ansprechpartner/in *<input type="text" required placeholder="Vor- und Nachname"></label>
-        <label>E-Mail-Adresse *<input type="email" required placeholder="name@hochschule.de"></label>
-        <label>Studierendenanzahl<select><option value="">Bitte auswählen</option><option>Unter 500</option><option>500–999</option><option>1.000–5.000</option><option>Über 5.000</option></select></label>
-        <label>Gewünschter Tarif<select><option>Standard</option><option>Plus</option><option>Premium</option><option>Noch unentschlossen</option></select></label>
-       </div>
-       <label>Weitere Anforderungen<textarea rows="4" placeholder="Ihre Wünsche und Anforderungen …"></textarea></label>
-       <button class="btn dark" type="submit">Anfrage senden</button>
-      </form>
-      <p class="tarif-anfrage-hinweis" id="tarif-anfrage-hinweis">Das Formular wurde geprüft. Es wurde keine Anfrage übermittelt.</p>
-     </section>
-     <footer class="footer">
-          <span>
-      NOODLE · HTML/CSS Studentenprojekt der DHBW Heidenheim · Keine echte Anmeldung, Speicherung oder Dateiübertragung.
-          </span>
-      <a href="impressum.html" class="footer-link">Impressum</a>
-     </footer>
-    </main>
-   </div>
+    </aside>
+    <div class="mainwrap">
+      <header class="topbar">
+        <div class="mobile-brand">
+          noodle
+          <span>.</span>
+        </div>
+        <div class="search-area">
+          <label class="sr-only" for="global-search">Zentrale Suche</label>
+          <input aria-describedby="search-help" id="global-search" placeholder="Suche nach Modulen, Dokumenten, Aufgaben …" type="search"/>
+          <a class="search-link" href="dokumente.html#dok-suche">
+            Suche &amp; Filter
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="top-actions">
+          <span class="term">Wintersemester 2026/27</span>
+          <label class="theme-toggle" for="theme-toggle">
+            <span class="theme-toggle-track" aria-hidden="true">
+              <span></span>
+            </span>
+            <span>Dunkel</span>
+          </label>
+          <a class="notification" href="abgaben.html#offizielle-abgaben" title="2 dringende Abgaben" aria-label="2 dringende Abgaben, zur Tabelle Offizielle Abgaben">
+            <svg class="notification-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+              <path d="M10 21h4" />
+            </svg>
+            <span>2</span>
+          </a>
+        </div>
+      </header>
+      <main class="content" id="main-content" tabindex="-1">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">MEIN CAMPUS / NOODLE FÜR HOCHSCHULEN</p>
+            <h1>NOODLE für Hochschulen</h1>
+            <p class="muted">Drei Lizenzmodelle für unterschiedliche Bedürfnisse und Budgets.</p>
+          </div>
+        </div>
+
+        <!-- Lizenzmodelle -->
+        <div class="grid three tarif-karten">
+          <article class="card plan">
+            <div class="tarif-kopf peach">
+              <h2>Standard</h2>
+              <p>Für kleine Bildungseinrichtungen</p>
+            </div>
+            <p class="tarif-preis">Preis auf Anfrage</p>
+            <ul class="tarif-leistungen">
+              <li><span aria-hidden="true">✓</span> Zentrales Dashboard</li>
+              <li><span aria-hidden="true">✓</span> Modulübersicht</li>
+              <li><span aria-hidden="true">✓</span> Stundenplan</li>
+              <li><span aria-hidden="true">✓</span> Dokumentenverwaltung</li>
+              <li><span aria-hidden="true">✓</span> Abgaben und Aufgabenverwaltung</li>
+            </ul>
+            <div class="tarif-abschluss">
+              <p>
+                <strong>Basis-Support</strong>
+              </p>
+              <a class="btn dark" href="#tarifvergleich">Tarife vergleichen</a>
+            </div>
+          </article>
+          <article class="card plan">
+            <div class="tarif-kopf lavender">
+              <h2>Plus</h2>
+              <p>Für wachsende Schulen und Hochschulen</p>
+            </div>
+            <p class="tarif-preis">Preis auf Anfrage</p>
+            <ul class="tarif-leistungen">
+              <li><span aria-hidden="true">✓</span> Alle Standard-Funktionen</li>
+              <li><span aria-hidden="true">✓</span> Klausurübersicht</li>
+              <li><span aria-hidden="true">✓</span> Notenübersicht</li>
+              <li><span aria-hidden="true">✓</span> Krankmeldung</li>
+              <li><span aria-hidden="true">✓</span> Lernfortschritt</li>
+              <li><span aria-hidden="true">✓</span> Erweiterte Organisationsansichten</li>
+            </ul>
+            <div class="tarif-abschluss">
+              <p>
+                <strong>Erweiterter Support</strong>
+              </p>
+              <a class="btn dark" href="#tarifvergleich">Tarife vergleichen</a>
+            </div>
+          </article>
+          <article class="card plan featured">
+            <div class="tarif-kopf mint">
+              <h2>Premium</h2>
+              <p>Für individuelle Campus-Plattformen</p>
+            </div>
+            <p class="tarif-preis">Preis auf Anfrage</p>
+            <ul class="tarif-leistungen">
+              <li><span aria-hidden="true">✓</span> Alle Plus-Funktionen</li>
+              <li><span aria-hidden="true">✓</span> Frei konfigurierbare Farben</li>
+              <li><span aria-hidden="true">✓</span> Eigenes Logo</li>
+              <li><span aria-hidden="true">✓</span> Schulbanner</li>
+              <li><span aria-hidden="true">✓</span> Individuelle Layout-Anpassungen</li>
+            </ul>
+            <div class="tarif-abschluss">
+              <p>
+                <strong>Individuelles Onboarding</strong>
+              </p>
+              <a class="btn dark" href="#tarifvergleich">Tarife vergleichen</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Vergleich der Lizenzmodelle -->
+        <article class="card" id="tarifvergleich">
+          <h2>Unsere Lizenzmodelle im Vergleich</h2>
+          <div class="tablewrap">
+            <table class="tarif-tabelle">
+              <thead>
+                <tr>
+                  <th scope="col">Funktion</th>
+                  <th scope="col" class="peach">Standard</th>
+                  <th scope="col" class="lavender">Plus</th>
+                  <th scope="col" class="mint">Premium</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="tarif-gruppe">
+                  <th colspan="4" scope="rowgroup">Grundfunktionen</th>
+                </tr>
+                <tr>
+                  <th scope="row">Zentrales Dashboard</th>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Modulübersicht</th>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Stundenplan</th>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Dokumentenverwaltung</th>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Abgaben und Aufgabenverwaltung</th>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr class="tarif-gruppe">
+                  <th colspan="4" scope="rowgroup">Erweiterte Funktionen</th>
+                </tr>
+                <tr>
+                  <th scope="row">Klausurübersicht</th>
+                  <td>
+                    <span aria-hidden="true">–</span>
+                    <span class="sr-only">Nicht enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Notenübersicht</th>
+                  <td>
+                    <span aria-hidden="true">–</span>
+                    <span class="sr-only">Nicht enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Krankmeldung</th>
+                  <td>
+                    <span aria-hidden="true">–</span>
+                    <span class="sr-only">Nicht enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Lernfortschritt</th>
+                  <td>
+                    <span aria-hidden="true">–</span>
+                    <span class="sr-only">Nicht enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Erweiterte Organisationsansichten</th>
+                  <td>
+                    <span aria-hidden="true">–</span>
+                    <span class="sr-only">Nicht enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr class="tarif-gruppe">
+                  <th colspan="4" scope="rowgroup">Individualisierung</th>
+                </tr>
+                <tr>
+                  <th scope="row">Frei konfigurierbare Farben</th>
+                  <td>
+                    <span aria-hidden="true">–</span>
+                    <span class="sr-only">Nicht enthalten</span>
+                  </td>
+                  <td>
+                    <span aria-hidden="true">–</span>
+                    <span class="sr-only">Nicht enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Eigenes Logo</th>
+                  <td>
+                    <span aria-hidden="true">–</span>
+                    <span class="sr-only">Nicht enthalten</span>
+                  </td>
+                  <td>
+                    <span aria-hidden="true">–</span>
+                    <span class="sr-only">Nicht enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Schulbanner</th>
+                  <td>
+                    <span aria-hidden="true">–</span>
+                    <span class="sr-only">Nicht enthalten</span>
+                  </td>
+                  <td>
+                    <span aria-hidden="true">–</span>
+                    <span class="sr-only">Nicht enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Individuelle Layout-Anpassungen</th>
+                  <td>
+                    <span aria-hidden="true">–</span>
+                    <span class="sr-only">Nicht enthalten</span>
+                  </td>
+                  <td>
+                    <span aria-hidden="true">–</span>
+                    <span class="sr-only">Nicht enthalten</span>
+                  </td>
+                  <td>
+                    <span class="tarif-haken" aria-hidden="true">✓</span>
+                    <span class="sr-only">Enthalten</span>
+                  </td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr class="tarif-gruppe">
+                  <th colspan="4" scope="rowgroup">Betreuung</th>
+                </tr>
+                <tr>
+                  <th scope="row">Support / Onboarding</th>
+                  <td>Basis-Support</td>
+                  <td>Erweiterter Support</td>
+                  <td>Individuelles Onboarding</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Vorteile für Hochschulen -->
+        <section class="card tarif-vorteile">
+          <h2>Vorteile für Hochschulen</h2>
+          <div class="grid three">
+            <div class="tarif-vorteil">
+              <h3>Zentrale Verwaltung</h3>
+              <p>Studiengänge, Kurse und Berechtigungen zentral organisieren.</p>
+            </div>
+            <div class="tarif-vorteil">
+              <h3>Automatische Zuordnung</h3>
+              <p>Relevante Module und Inhalte stehen Studierenden direkt in ihrer Übersicht zur Verfügung.</p>
+            </div>
+            <div class="tarif-vorteil">
+              <h3>Zeitersparnis</h3>
+              <p>Weniger manuelle Einschreibungen und organisatorischer Aufwand.</p>
+            </div>
+            <div class="tarif-vorteil">
+              <h3>Einheitliche Plattform</h3>
+              <p>Studieninhalte, Dokumente und Abgaben an einem zentralen Ort bereitstellen.</p>
+            </div>
+            <div class="tarif-vorteil">
+              <h3>Studentenorientierung</h3>
+              <p>Persönliche Übersicht über relevante Studieninhalte und Fristen.</p>
+            </div>
+            <div class="tarif-vorteil">
+              <h3>Flexible Lizenzmodelle</h3>
+              <p>Den Funktionsumfang passend zur Hochschule auswählen.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Preisgestaltung -->
+        <section class="card tarif-kosten-bereich">
+          <h2>Wie setzen sich die Lizenzkosten zusammen?</h2>
+          <p class="tarif-kosten-einleitung">Die Preise werden im vorgesehenen Geschäftsmodell individuell kalkuliert. Folgende Faktoren sind dabei entscheidend:</p>
+          <div class="tablewrap">
+            <table class="tarif-kosten">
+              <thead>
+                <tr>
+                  <th scope="col">Einflussfaktor</th>
+                  <th scope="col">Bedeutung</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Studierendenanzahl</th>
+                  <td>Anzahl der benötigten Nutzerlizenzen</td>
+                </tr>
+                <tr>
+                  <th scope="row">Lizenzmodell</th>
+                  <td>Umfang der enthaltenen Funktionen</td>
+                </tr>
+                <tr>
+                  <th scope="row">Individualisierung</th>
+                  <td>Aufwand für Design- und Layout-Anpassungen</td>
+                </tr>
+                <tr>
+                  <th scope="row">Support</th>
+                  <td>Umfang der Betreuung</td>
+                </tr>
+                <tr>
+                  <th scope="row">Hosting</th>
+                  <td>Bereitstellung und Betrieb der Plattform</td>
+                </tr>
+                <tr>
+                  <th scope="row">Wartung</th>
+                  <td>Pflege und Weiterentwicklung</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Häufig gestellte Fragen -->
+        <section class="card tarif-faq">
+          <h2>Häufig gestellte Fragen</h2>
+          <details>
+            <summary>Können wir unser eigenes Hochschullogo verwenden?</summary>
+            <p>Im vorgesehenen Premium-Modell kann das Logo der Hochschule eingebunden werden.</p>
+          </details>
+          <details>
+            <summary>Kann NOODLE an unsere Hochschulfarben angepasst werden?</summary>
+            <p>Premium sieht individuelle Farben, Banner und Layout-Anpassungen vor.</p>
+          </details>
+          <details>
+            <summary>Müssen sich Studierende selbst in ihre Module einschreiben?</summary>
+            <p>Im geplanten Konzept richtet die Hochschule Studiengänge, Kurse und Berechtigungen zentral ein.</p>
+          </details>
+          <details>
+            <summary>Wie werden die Lizenzkosten berechnet?</summary>
+            <p>Die Kalkulation richtet sich nach Nutzeranzahl, Tarif und benötigten Zusatzleistungen.</p>
+          </details>
+          <details>
+            <summary>Kann NOODLE bereits gebucht werden?</summary>
+            <p>Nein. NOODLE ist derzeit ein Studienprojekt und demonstriert das Konzept einer Campus-Plattform.</p>
+          </details>
+        </section>
+
+        <!-- Lizenzanfrage -->
+        <section class="card" id="lizenzanfrage">
+          <h2>Interesse an NOODLE?</h2>
+          <p>Finden Sie das passende Lizenzmodell für Ihre Hochschule.</p>
+          <p>* Pflichtfelder</p>
+          <form class="demo-form" action="#tarif-anfrage-hinweis" method="get">
+            <div class="form-grid">
+              <label>
+                Name der Hochschule *
+                <input type="text" required placeholder="Name der Bildungseinrichtung">
+              </label>
+              <label>
+                Ansprechpartner/in *
+                <input type="text" required placeholder="Vor- und Nachname">
+              </label>
+              <label>
+                E-Mail-Adresse *
+                <input type="email" required placeholder="name@hochschule.de">
+              </label>
+              <label>
+                Studierendenanzahl
+                <select>
+                  <option value="">Bitte auswählen</option>
+                  <option>Unter 500</option>
+                  <option>500–999</option>
+                  <option>1.000–5.000</option>
+                  <option>Über 5.000</option>
+                </select>
+              </label>
+              <label>
+                Gewünschter Tarif
+                <select>
+                  <option>Standard</option>
+                  <option>Plus</option>
+                  <option>Premium</option>
+                  <option>Noch unentschlossen</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Weitere Anforderungen
+              <textarea rows="4" placeholder="Ihre Wünsche und Anforderungen …"></textarea>
+            </label>
+            <button class="btn dark" type="submit">Anfrage senden</button>
+          </form>
+          <p class="tarif-anfrage-hinweis" id="tarif-anfrage-hinweis">Das Formular wurde geprüft. Es wurde keine Anfrage übermittelt.</p>
+        </section>
+        <footer class="footer">
+          <span>NOODLE · HTML/CSS Studentenprojekt der DHBW Heidenheim · Keine echte Anmeldung, Speicherung oder Dateiübertragung.</span>
+          <a href="impressum.html" class="footer-link">Impressum</a>
+        </footer>
+      </main>
+    </div>
   </div>
- </body>
+</body>
+
 </html>
