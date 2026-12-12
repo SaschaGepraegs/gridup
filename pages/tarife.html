@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 
-<head>
+<head> <!-- Unsichtbare Daten der Seite -->
   <meta charset="utf-8"/>
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta content="NOODLE – übersichtliche Lernplattform, HTML/CSS-Demo" name="description"/>
@@ -15,7 +15,10 @@
 <body>
   <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
   <input class="sr-only theme-toggle-input" type="checkbox" id="theme-toggle">
+
+  <!-- Klasse App ######################################## -->
   <div class="app">
+    <!-- Klasse Seitenspalte -------------------------------------------------- -->
     <aside class="sidebar">
       <a class="brand" href="../index.html">
         <img src="../img/noodle_logo_mit_icon.png" alt="NOODLE Logo" width="170" height="60"/>
@@ -63,6 +66,8 @@
           <span>NOODLE für Hochschulen</span>
         </a>
       </nav>
+
+      <!-- Navigation der Seiten - unten -->
       <div class="sidebar-bottom">
         <div class="avatar">J</div>
         <div>
@@ -71,8 +76,11 @@
         </div>
       </div>
     </aside>
+
+    <!-- Klasse Hauptinhalt -------------------------------------------------- -->
     <div class="mainwrap">
-      <header class="topbar">
+      <!-- Topleiste -->
+      <header class="topbar"> <!-- [header] -> semantische Bedeutung (Kennzeichnet den Kopfbereich für Browser und Screenreader) -->
         <div class="mobile-brand">
           noodle
           <span>.</span>
@@ -102,6 +110,8 @@
           </a>
         </div>
       </header>
+
+      <!-- Inhalt der Seite -->
       <main class="content" id="main-content" tabindex="-1">
         <div class="page-heading">
           <div>
@@ -111,8 +121,9 @@
           </div>
         </div>
 
-        <!-- Lizenzmodelle -->
+        <!-- # Lizenzmodelle # -->
         <div class="grid three tarif-karten">
+          <!-- ## Standard ## -->
           <article class="card plan">
             <div class="tarif-kopf peach">
               <h2>Standard</h2>
@@ -133,6 +144,7 @@
               <a class="btn dark" href="#tarifvergleich">Tarife vergleichen</a>
             </div>
           </article>
+          <!-- ## Plus ## -->
           <article class="card plan">
             <div class="tarif-kopf lavender">
               <h2>Plus</h2>
@@ -154,6 +166,7 @@
               <a class="btn dark" href="#tarifvergleich">Tarife vergleichen</a>
             </div>
           </article>
+          <!-- ## Premium ## -->
           <article class="card plan featured">
             <div class="tarif-kopf mint">
               <h2>Premium</h2>
@@ -176,7 +189,7 @@
           </article>
         </div>
 
-        <!-- Vergleich der Lizenzmodelle -->
+        <!-- # Vergleich der Lizenzmodelle # -->
         <article class="card" id="tarifvergleich">
           <h2>Unsere Lizenzmodelle im Vergleich</h2>
           <div class="tablewrap">
@@ -189,15 +202,16 @@
                   <th scope="col" class="mint">Premium</th>
                 </tr>
               </thead>
+              <!-- ## Grundfunktionen ## -->
               <tbody>
                 <tr class="tarif-gruppe">
-                  <th colspan="4" scope="rowgroup">Grundfunktionen</th>
+                  <th colspan="4" scope="rowgroup">Grundfunktionen</th> <!-- [colspan] Überschrift erstreckt sich über vier Spalten; scope="rowgroup" -> Zuordnung zur Zeilengruppe -->
                 </tr>
                 <tr>
                   <th scope="row">Zentrales Dashboard</th>
                   <td>
                     <span class="tarif-haken" aria-hidden="true">✓</span>
-                    <span class="sr-only">Enthalten</span>
+                    <span class="sr-only">Enthalten</span> <!-- Haken ist rein visuell; Text ist für Screenreader verfügbar -->
                   </td>
                   <td>
                     <span class="tarif-haken" aria-hidden="true">✓</span>
@@ -269,6 +283,7 @@
                   </td>
                 </tr>
               </tbody>
+              <!-- ## Erweiterte Funktionen ## -->
               <tbody>
                 <tr class="tarif-gruppe">
                   <th colspan="4" scope="rowgroup">Erweiterte Funktionen</th>
@@ -349,6 +364,7 @@
                   </td>
                 </tr>
               </tbody>
+              <!-- ## Individualisierung ## -->
               <tbody>
                 <tr class="tarif-gruppe">
                   <th colspan="4" scope="rowgroup">Individualisierung</th>
@@ -414,6 +430,7 @@
                   </td>
                 </tr>
               </tbody>
+              <!-- ## Betreuung ## -->
               <tbody>
                 <tr class="tarif-gruppe">
                   <th colspan="4" scope="rowgroup">Betreuung</th>
@@ -429,7 +446,7 @@
           </div>
         </article>
 
-        <!-- Vorteile für Hochschulen -->
+        <!-- # Vorteile für Hochschulen # -->
         <section class="card tarif-vorteile">
           <h2>Vorteile für Hochschulen</h2>
           <div class="grid three">
@@ -460,7 +477,7 @@
           </div>
         </section>
 
-        <!-- Preisgestaltung -->
+        <!-- # Preisgestaltung # -->
         <section class="card tarif-kosten-bereich">
           <h2>Wie setzen sich die Lizenzkosten zusammen?</h2>
           <p class="tarif-kosten-einleitung">Die Preise werden im vorgesehenen Geschäftsmodell individuell kalkuliert. Folgende Faktoren sind dabei entscheidend:</p>
@@ -502,11 +519,11 @@
           </div>
         </section>
 
-        <!-- Häufig gestellte Fragen -->
+        <!-- # Häufig gestellte Fragen # -->
         <section class="card tarif-faq">
           <h2>Häufig gestellte Fragen</h2>
-          <details>
-            <summary>Können wir unser eigenes Hochschullogo verwenden?</summary>
+          <details> <!-- [details] Aufklappbarer Bereich -->
+            <summary>Können wir unser eigenes Hochschullogo verwenden?</summary> <!-- [summary] Anklickbare Überschrift, die den Bereich öffnet oder schließt -->
             <p>Im vorgesehenen Premium-Modell kann das Logo der Hochschule eingebunden werden.</p>
           </details>
           <details>
@@ -527,7 +544,7 @@
           </details>
         </section>
 
-        <!-- Lizenzanfrage -->
+        <!-- # Lizenzanfrage # -->
         <section class="card" id="lizenzanfrage">
           <h2>Interesse an NOODLE?</h2>
           <p>Finden Sie das passende Lizenzmodell für Ihre Hochschule.</p>
@@ -572,6 +589,7 @@
             </label>
             <button class="btn dark" type="submit">Anfrage senden</button>
           </form>
+          <!-- Demo-Hinweis wird nach dem Absenden über den CSS-Selektor :target eingeblendet -->
           <p class="tarif-anfrage-hinweis" id="tarif-anfrage-hinweis">Das Formular wurde geprüft. Es wurde keine Anfrage übermittelt.</p>
         </section>
         <footer class="footer">

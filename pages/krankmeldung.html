@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 
-<head>
+<head> <!-- Unsichtbare Daten der Seite -->
   <meta charset="utf-8"/>
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta content="NOODLE – übersichtliche Lernplattform, HTML/CSS-Demo" name="description"/>
@@ -15,7 +15,10 @@
 <body>
   <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
   <input class="sr-only theme-toggle-input" type="checkbox" id="theme-toggle">
+
+  <!-- Klasse App ######################################## -->
   <div class="app">
+    <!-- Klasse Seitenspalte -------------------------------------------------- -->
     <aside class="sidebar">
       <a class="brand" href="../index.html">
         <img src="../img/noodle_logo_mit_icon.png" alt="NOODLE Logo" width="170" height="60"/>
@@ -63,6 +66,8 @@
           <span>NOODLE für Hochschulen</span>
         </a>
       </nav>
+
+      <!-- Navigation der Seiten - unten -->
       <div class="sidebar-bottom">
         <div class="avatar">J</div>
         <div>
@@ -71,8 +76,11 @@
         </div>
       </div>
     </aside>
+
+    <!-- Klasse Hauptinhalt -------------------------------------------------- -->
     <div class="mainwrap">
-      <header class="topbar">
+      <!-- Topleiste -->
+      <header class="topbar"> <!-- [header] -> semantische Bedeutung (Kennzeichnet den Kopfbereich für Browser und Screenreader) -->
         <div class="mobile-brand">
           noodle
           <span>.</span>
@@ -102,6 +110,8 @@
           </a>
         </div>
       </header>
+
+      <!-- Inhalt der Seite -->
       <main class="content" id="main-content" tabindex="-1">
         <div class="page-heading">
           <div>
@@ -111,7 +121,7 @@
           </div>
         </div>
 
-        <!-- Übersicht der Krankmeldungen -->
+        <!-- # Übersicht der Krankmeldungen # -->
         <div class="grid three krank-uebersicht">
           <article class="card peach">
             <h2>Ausstehend</h2>
@@ -127,8 +137,9 @@
           </article>
         </div>
 
-        <!-- Krankmeldeformular und Ablauf -->
+        <!-- # Krankmeldeformular und Ablauf # -->
         <div class="grid two krank-bereich">
+          <!-- ## Krankmeldung erfassen ## -->
           <article class="card">
             <h2>Krankmeldung erfassen</h2>
             <p>* Pflichtfelder</p>
@@ -143,10 +154,10 @@
                   <input type="date" required>
                 </label>
               </div>
-              <fieldset class="krank-auswahl">
-                <legend>Betroffene Veranstaltungen</legend>
+              <fieldset class="krank-auswahl"> <!-- [fieldset] Gruppiert zusammengehörige Eingabefelder -->
+                <legend>Betroffene Veranstaltungen</legend> <!-- [legend] Beschriftung der Feldgruppe -->
                 <p>Mehrfachauswahl möglich. Wählen Sie entweder alle Veranstaltungen oder einzelne Module.</p>
-                <label><input type="checkbox" id="krank-alle"> Alle Veranstaltungen</label>
+                <label><input type="checkbox" id="krank-alle"> Alle Veranstaltungen</label> <!-- [checkbox] Mehrfachauswahl möglich -->
                 <div class="krank-module">
                   <label><input type="checkbox"> Grundlagen der Informatik</label>
                   <label><input type="checkbox"> Einführung BWL</label>
@@ -158,10 +169,11 @@
               </fieldset>
               <fieldset class="krank-auswahl krank-klausur">
                 <legend>Ist eine Klausur betroffen?</legend>
-                <input type="radio" name="klausur" value="" id="krank-nein" checked>
+                <input type="radio" name="klausur" value="" id="krank-nein" checked> <!-- [radio] Gleicher name -> nur eine Auswahl; checked -> Nein vorausgewählt -->
                 <label for="krank-nein">Nein</label>
                 <input type="radio" name="klausur" value="" id="krank-ja">
                 <label for="krank-ja">Ja</label>
+                <!-- Hinweis wird über CSS bei Auswahl von Ja eingeblendet -->
                 <p class="krank-klausurhinweis">Bitte beachten Sie die gesonderten Prüfungsregelungen Ihrer Hochschule.</p>
               </fieldset>
               <label>
@@ -176,6 +188,8 @@
               <button class="btn dark" type="submit">Krankmeldung einreichen</button>
             </form>
           </article>
+
+          <!-- ## Ablauf der Krankmeldung ## -->
           <article class="card mint krank-ablauf">
             <h2>So funktioniert die Krankmeldung</h2>
             <ol>
@@ -203,7 +217,7 @@
           </article>
         </div>
 
-        <!-- Bisherige Krankmeldungen -->
+        <!-- # Tabelle der bisherigen Krankmeldungen # -->
         <article class="card">
           <h2>Meine Krankmeldungen</h2>
           <div class="tablewrap">
@@ -254,11 +268,11 @@
           </div>
         </article>
 
-        <!-- Häufig gestellte Fragen -->
+        <!-- # Häufig gestellte Fragen # -->
         <article class="card krank-faq">
           <h2>Häufig gestellte Fragen</h2>
-          <details>
-            <summary>Was mache ich, wenn ich länger krank bin als angegeben?</summary>
+          <details> <!-- [details] Aufklappbarer Bereich -->
+            <summary>Was mache ich, wenn ich länger krank bin als angegeben?</summary> <!-- [summary] Anklickbare Überschrift, die den Bereich öffnet oder schließt -->
             <p>Der verlängerte Zeitraum müsste dem Studiensekretariat entsprechend den Vorgaben der Hochschule mitgeteilt werden.</p>
           </details>
           <details>
