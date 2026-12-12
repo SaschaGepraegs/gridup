@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
- <head>
+ <head> <!-- Unsichtbare Daten der Seite -->
   <meta charset="utf-8"/>
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
   <meta content="NOODLE – übersichtliche Lernplattform, HTML/CSS-Demo" name="description"/>
@@ -13,7 +13,10 @@
  <body>
     <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
   <input class="sr-only theme-toggle-input" type="checkbox" id="theme-toggle">
+  
+  <!-- Klasse App ######################################## -->
   <div class="app">
+   <!-- Klasse Seitenspalte -------------------------------------------------- -->
    <aside class="sidebar">
     <a class="brand" href="../index.html">
      <img src="../img/noodle_logo_mit_icon.png" alt="NOODLE Logo" width="170" height="60"/>
@@ -21,6 +24,7 @@
     <div class="brand-caption">
      ALLES AUF EINEN BLICK!
     </div>
+    <!-- Navigation der Seiten -->
     <nav aria-label="Hauptnavigation">
      <a class="navlink" href="../index.html">
       <span class="navicon" aria-hidden="true">
@@ -95,6 +99,7 @@
       </span>
      </a>
     </nav>
+    <!-- Navigation der Seiten - unten -->
     <div class="sidebar-bottom">
      <div class="avatar">
       J
@@ -109,8 +114,11 @@
      </div>
     </div>
    </aside>
+
+   <!-- Klasse Hauptinhalt -------------------------------------------------- -->
    <div class="mainwrap">
-    <header class="topbar">
+    <!-- Topleiste -->
+    <header class="topbar"> <!-- [header] -> semantische Bedeutung (Kennzeichnet den Kopfbereich für Browser und Screenreader) -->
      <div class="mobile-brand">
       noodle
       <span>
@@ -148,6 +156,7 @@
       </a>
      </div>
     </header>
+    <!-- Inhalt der Seite -->
     <main class="content" id="main-content" tabindex="-1">
      <div class="page-heading">
       <div>
@@ -162,7 +171,7 @@
        </p>
       </div>
      </div>
-     <!-- Übersicht der offiziellen Abgaben -->
+      <!-- # Übersicht der offiziellen Abgaben # -->
      <div class="grid three abgaben-uebersicht">
       <article class="card peach">
        <h2>Ausstehend</h2>
@@ -177,6 +186,7 @@
        <p class="abgaben-anzahl">1</p>
       </article>
      </div>
+      <!-- # Tabelle der offiziellen Abgaben # -->
      <article class="card">
       <h2 id="offizielle-abgaben">Offizielle Abgaben</h2>
       <div class="tablewrap">
@@ -200,8 +210,8 @@
         <tbody>
          <tr>
           <td>
-           <details class="abgaben-details">
-            <summary>Präsentation Wirtschaftsinformatik</summary>
+           <details class="abgaben-details"> <!-- [<details] Aufklapbare Bereich -->
+            <summary>Präsentation Wirtschaftsinformatik</summary> <!-- [<summary>] Anklickbare Überschrift, die ihn öffnet oder schließt -->
             <p>Eine Präsentation zu einem Thema der Wirtschaftsinformatik vorbereiten.</p>
            </details>
           </td>
@@ -280,7 +290,7 @@
        </table>
       </div>
      </article>
-     <!-- Einreichung offizieller Aufgaben -->
+      <!-- # Einreichung offizieller Aufgaben # -->
      <details class="card abgaben-einreichung">
       <summary><h2>Aufgabe einreichen</h2></summary>
       <p>* Pflichtfelder</p>
@@ -303,7 +313,7 @@
        <button class="btn dark" type="submit">Aufgabe einreichen</button>
       </form>
      </details>
-     <!-- Persönliche Aufgaben -->
+      <!-- # Persönliche Aufgaben # -->
      <article class="card">
       <h2>Meine persönlichen Aufgaben</h2>
       <div class="tablewrap">
@@ -355,8 +365,9 @@
        </table>
       </div>
      </article>
-     <!-- Formular und Hinweise -->
+      <!-- # Formular und Hinweise # -->
      <div class="grid two abgaben-formular">
+        <!-- ## Aufgaben ergänzen ## -->
       <article class="card">
        <h2>
         Meine persönliche Aufgabe ergänzen
@@ -408,6 +419,7 @@
         </button>
        </form>
       </article>
+        <!-- ## Infos ## -->
       <article class="card mint">
        <h2>
         So funktioniert es später
