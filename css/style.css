@@ -2148,6 +2148,7 @@ input[type=range] {
 }
 
 .aufgaben-status {
+    position: relative;
     font-weight: 600;
 }
 
