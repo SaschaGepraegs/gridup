@@ -243,7 +243,6 @@ Die `css/style.css` enthält ein Inhaltsverzeichnis, eine Zuordnung zu den einze
 
 Die Kennzeichnungen `ALLGEMEIN`, `GEMEINSAM`, Seitenname, `LIGHT MODE`, `DARK MODE`, `WCAG` und `RESERVE` erleichtern die Zuordnung. Mit `Strg + F` lassen sich Abschnittsnummern und Seitennamen direkt finden.
 
-Die Reihenfolge der CSS-Regeln wurde bei der Formatierung bewusst beibehalten, damit sich durch die CSS-Kaskade keine unbeabsichtigten Designänderungen ergeben. Theme- und WCAG-Ergänzungen stehen deshalb teilweise in späteren Abschnitten. Als `RESERVE` gekennzeichnete ältere Bausteine wurden nicht gelöscht.
 
 ## 7. Starten und Testen der Webseite
 
