@@ -1747,6 +1747,7 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
 #theme-toggle:checked ~ .app .dok-row,
 #theme-toggle:checked ~ .app .dok-course,
 #theme-toggle:checked ~ .app .dok-folder,
+#theme-toggle:checked ~ .app .demo-hinweis,
 #theme-toggle:checked ~ .app .tarif-anfrage-hinweis,
 #theme-toggle:checked ~ .app .k-hinweis,
 #theme-toggle:checked ~ .app .k-hinweis-grau,
@@ -1912,7 +1913,9 @@ input[type=range] { accent-color: #08786d; width: 100%; margin: 20px 0; }
 .tarif-faq details { border-bottom: 1px solid var(--line); padding: 14px 0; }
 .tarif-faq summary { cursor: pointer; font-weight: 600; }
 .tarif-faq details p { margin: 10px 0 0; }
+.demo-hinweis,
 .tarif-anfrage-hinweis { display: none; }
+.demo-hinweis:target,
 .tarif-anfrage-hinweis:target {
     display: block;
     margin-top: 16px;
