@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
+
  <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -10,17 +11,23 @@
   <link href="../css/style.css" rel="stylesheet"/>
   <link href="../img/noodle_icon.png" rel="icon" type="image/png"/>
  </head>
+
  <body>
     <a class="skip-link" href="#main-content">Zum Hauptinhalt springen</a>
   <input class="sr-only theme-toggle-input" type="checkbox" id="theme-toggle">
+
   <div class="app">
+    <!-- Linke Navigationsleiste-->
    <aside class="sidebar">
     <a class="brand" href="../index.html">
      <img src="../img/noodle_logo_mit_icon.png" alt="NOODLE Logo" width="170" height="60"/>
     </a>
+
     <div class="brand-caption">
      ALLES AUF EINEN BLICK!
     </div>
+
+    <!--Navigation der Seiten-->
     <nav aria-label="Hauptnavigation">
      <a class="navlink" href="../index.html">
       <span class="navicon" aria-hidden="true">
@@ -30,6 +37,7 @@
        Dashboard
       </span>
      </a>
+
      <a class="navlink" href="stundenplan.html">
       <span class="navicon" aria-hidden="true">
        ▤
@@ -38,6 +46,7 @@
        Stundenplan
       </span>
      </a>
+
      <a class="navlink" href="abgaben.html">
       <span class="navicon" aria-hidden="true">
        ✓
@@ -46,6 +55,7 @@
        Abgaben
       </span>
      </a>
+
      <a class="navlink" href="noten.html">
       <span class="navicon" aria-hidden="true">
        ★
@@ -54,6 +64,7 @@
        Noten
       </span>
      </a>
+
      <a class="navlink" href="module.html">
       <span class="navicon" aria-hidden="true">
        ▣
@@ -62,6 +73,7 @@
        Module
       </span>
      </a>
+
      <a class="navlink active" href="klausuren.html" aria-current="page">
       <span class="navicon" aria-hidden="true">
        ◷
@@ -70,6 +82,7 @@
        Klausuren
       </span>
      </a>
+
      <a class="navlink" href="dokumente.html">
       <span class="navicon" aria-hidden="true">
        ▧
@@ -78,6 +91,7 @@
        Dokumente
       </span>
      </a>
+
      <a class="navlink" href="krankmeldung.html">
       <span class="navicon" aria-hidden="true">
        ✚
@@ -86,6 +100,7 @@
        Krankmeldung
       </span>
      </a>
+
      <a class="navlink" href="tarife.html">
       <span class="navicon" aria-hidden="true">
        ◇
@@ -95,6 +110,8 @@
       </span>
      </a>
     </nav>
+
+    <!--Benutzerinfo-->
     <div class="sidebar-bottom">
      <div class="avatar">
       J
@@ -109,7 +126,11 @@
      </div>
     </div>
    </aside>
+
+   <!--Rechter Hauptbereich-->
    <div class="mainwrap">
+
+    <!--Topleiste-->
     <header class="topbar">
      <div class="mobile-brand">
       noodle
@@ -117,6 +138,7 @@
        .
       </span>
      </div>
+
      <div class="search-area">
       <label class="sr-only" for="global-search">
        Zentrale Suche
@@ -130,6 +152,7 @@
        </span>
       </a>
      </div>
+
      <div class="top-actions">
       <span class="term">
        Wintersemester 2026/27
@@ -149,9 +172,8 @@
       </a>
      </div>
     </header>
+    <!--Inhalt der Seite-->
     <main class="content" id="main-content" tabindex="-1">
-
-
 
         <div class="klausur-inhalt">
     <!-- Klausurenübersicht -->
@@ -162,21 +184,25 @@
             <p class="muted">Prüfungstermine und persönlicher Lernfortschritt auf einen Blick.</p>
         </div>
 
+        <!--Übersicht der Klausuren und des Lernfortschritts-->
         <div class="k-statistik">
             <div class="k-stat">
                 <b>Offene Klausuren</b>
                 <strong>3</strong>
             </div>
+
             <div class="k-stat">
                 <b>Gesamtlernfortschritt</b>
                 <strong>37 %</strong>
             </div>
+
             <div class="k-stat">
                 <b>Nächste Prüfung</b>
                 <strong>1 Tag</strong>
             </div>
         </div>
 
+        <!--Anstehende Klausuren-->
         <article class="k-klausur k-naechste">
             <div class="k-termin">
                 <h2>Grundlagen der BWL</h2>
@@ -185,6 +211,7 @@
                     <span class="k-tage">in 1 Tag</span>
                 </div>
             </div>
+
             <div class="k-lernstand">
                 <div class="k-ring" role="progressbar" aria-label="Lernstand" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" style="--progress:35%">
                     <span>35 %</span>
@@ -194,6 +221,7 @@
                     <div>56 von 160 Lernkarten beherrscht</div>
                 </div>
             </div>
+
             <a class="k-knopf" role="link" aria-disabled="true">Lernkarten öffnen</a>
         </article>
 
@@ -205,6 +233,7 @@
                     <span class="k-tage">in 5 Tagen</span>
                 </div>
             </div>
+
             <div class="k-lernstand">
                 <div class="k-ring" role="progressbar" aria-label="Lernstand" aria-valuemin="0" aria-valuemax="100" aria-valuenow="15" style="--progress:15%">
                     <span>15 %</span>
@@ -214,6 +243,7 @@
                     <div>18 von 120 Lernkarten beherrscht</div>
                 </div>
             </div>
+
             <a class="k-knopf" role="link" aria-disabled="true">Lernkarten öffnen</a>
         </article>
 
@@ -225,6 +255,7 @@
                     <span class="k-tage">in 6 Tagen</span>
                 </div>
             </div>
+            
             <div class="k-lernstand">
                 <div class="k-ring" role="progressbar" aria-label="Lernstand" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" style="--progress:60%">
                     <span>60 %</span>
@@ -234,13 +265,13 @@
                     <div>72 von 120 Lernkarten beherrscht</div>
                 </div>
             </div>
+
             <a class="k-knopf" role="link" aria-disabled="true">Lernkarten öffnen</a>
         </article>
-
-        
     </section>
 </div>
        
+    <!--Footer-->
      <footer class="footer">
         <span>
       NOODLE · HTML/CSS Studentenprojekt der DHBW Heidenheim · Keine echte Anmeldung, Speicherung oder Dateiübertragung.
