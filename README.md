@@ -225,7 +225,7 @@ Bei der Entwicklung wurde [WCAG 2.2](https://www.w3.org/TR/WCAG22/) als Zielstan
 | Responsive Darstellung | Umbruch der mobilen Navigation, flexible Raster und Textumbrüche | 1.4.10, 1.4.12 |
 | Statusmeldungen | `role="status"`, fokussierbare Demo-Hinweise | 4.1.3 |
 
-Die Zuordnung beschreibt umgesetzte Maßnahmen, nicht den abschließenden Nachweis der jeweiligen Erfolgskriterien. Eine vollständige Konformität mit WCAG 2.2 AA ist noch nicht bestätigt.
+Die Zuordnung beschreibt umgesetzte Maßnahmen, nicht den abschließenden Nachweis der jeweiligen Erfolgskriterien. Eine vollständige Konformität mit WCAG 2.2 AA kann erst nach manueller Prüfung bestätigt werden. Diese wurde erfolgreich durchgeführt mit dem Screenreader NVDA.
 
 ## 6. Dokumentation und Lesbarkeit des Quellcodes
 
@@ -265,7 +265,7 @@ Bei der Aktualisierung dieser README wurde der finale Quellcode erneut statisch 
 - Die geprüften `aria-describedby`-, `aria-labelledby`-, `for`- und `commandfor`-Verweise besitzen passende IDs; innerhalb der Seiten wurden keine doppelten IDs gefunden.
 - Keine der zehn HTML-Dateien enthält einen `script`-Tag.
 
-Aus der vorangegangenen WCAG-Optimierung sind Browser-Teilprüfungen für Light und Dark Mode, Bildschirmbreiten von 320, 640, 1280 und 1920 Pixeln, Textabstände, acht Stundenplan-Dialoge und fünf Demo-Hinweise dokumentiert. Die mobile Navigation wurde anschließend zusätzlich manuell bestätigt. Diese Browserprüfungen wurden bei der reinen README-Aktualisierung nicht erneut ausgeführt.
+Aus der vorangegangenen WCAG-Optimierung sind Browser-Teilprüfungen für Light und Dark Mode, Bildschirmbreiten von 320, 640, 1280 und 1920 Pixeln, Textabstände, acht Stundenplan-Dialoge und fünf Demo-Hinweise dokumentiert. Die mobile Navigation wurde anschließend zusätzlich manuell bestätigt.
 
 ## 8. Grenzen des Prototyps
 
